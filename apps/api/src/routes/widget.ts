@@ -265,7 +265,13 @@ const sessionRoute = createRoute({
 	tags: ["Widget"],
 	request: {
 		query: z.object({ agentId: z.string().min(1) }),
-		body: { content: { "application/json": { schema: VisitorHelloSchema } } },
+		// loader.js sends text/plain so browsers skip the CORS preflight.
+		body: {
+			content: {
+				"application/json": { schema: VisitorHelloSchema },
+				"text/plain": { schema: VisitorHelloSchema },
+			},
+		},
 	},
 	responses: {
 		200: {
@@ -273,6 +279,10 @@ const sessionRoute = createRoute({
 				"application/json": { schema: StartWidgetSessionResponseSchema },
 			},
 			description: "Visitor upserted, conversation created, WS URL ready",
+		},
+		400: {
+			content: { "application/json": { schema: ErrorSchema } },
+			description: "Invalid input",
 		},
 		404: {
 			content: { "application/json": { schema: ErrorSchema } },
@@ -287,7 +297,9 @@ const sessionRoute = createRoute({
 
 widgetApp.openapi(sessionRoute, async (c) => {
 	const { agentId } = c.req.valid("query");
-	const { externalId, userAgent } = c.req.valid("json");
+	const body = VisitorHelloSchema.safeParse(await c.req.json().catch(() => null));
+	if (!body.success) return c.json({ error: "Invalid input" }, 400);
+	const { externalId, userAgent } = body.data;
 
 	const [rl, cached] = await Promise.all([
 		consumeToken(

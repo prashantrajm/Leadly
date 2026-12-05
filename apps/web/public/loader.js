@@ -193,7 +193,6 @@
         apiBase + "/api/widget/session?agentId=" + encodeURIComponent(agentId),
         {
           method: "POST",
-          headers: { "content-type": "application/json" },
           body: JSON.stringify({
             externalId: getOrCreateVisitorId(),
             userAgent: navigator.userAgent,
@@ -275,6 +274,20 @@
       console.error("[Leadly]", err);
     }
   }
+
+  var warmed = false;
+  function warmUp() {
+    if (warmed) return;
+    warmed = true;
+    var link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = new URL(apiBase).origin;
+    link.crossOrigin = "anonymous";
+    (document.head || document.documentElement).appendChild(link);
+  }
+  button.addEventListener("pointerenter", warmUp);
+  button.addEventListener("focus", warmUp);
+  button.addEventListener("touchstart", warmUp, { passive: true });
 
   button.addEventListener("click", function () {
     state.open = !state.open;

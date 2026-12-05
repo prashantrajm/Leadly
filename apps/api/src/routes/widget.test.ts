@@ -377,4 +377,29 @@ describe("POST /widget/session", () => {
 		const res = await start(kv.ns, "x", "does-not-exist");
 		expect(res.status).toBe(404);
 	});
+
+	it("accepts a text/plain body (no CORS preflight)", async () => {
+		const kv = makeFakeKv();
+		const res = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+			body: JSON.stringify({ externalId: `ext-${tag}-session-plain` }),
+		});
+		expect(res.status).toBe(200);
+	});
+
+	it("returns 400 when the body is missing or invalid", async () => {
+		const kv = makeFakeKv();
+		const noBody = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+		});
+		const badBody = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+			body: JSON.stringify({ externalId: "" }),
+		});
+		expect(noBody.status).toBe(400);
+		expect(badBody.status).toBe(400);
+	});
 });
