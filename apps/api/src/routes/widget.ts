@@ -9,6 +9,8 @@
 //                                           returns visitor token
 //   POST /api/widget/conversation           creates Conversation, returns
 //                                           conversationId + ws URL
+//   POST /api/widget/session                visitor + conversation in one
+//                                           call; what loader.js uses
 //
 // Rate-limit on the conversation-creation endpoint — anyone with the
 // public agentId can hit it, so we cap per (agentId, externalId) before
@@ -18,7 +20,9 @@ import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import {
 	ErrorSchema,
 	StartWidgetConversationResponseSchema,
+	StartWidgetSessionResponseSchema,
 	VisitorHelloSchema,
+	type WidgetConfig,
 	WidgetConfigSchema,
 } from "@leadly/schemas";
 import { getPrisma } from "../lib/prisma";
@@ -32,6 +36,51 @@ export const widgetApp = new OpenAPIHono<AppEnv>();
 
 const CONFIG_TTL_SECONDS = 60;
 const cacheKey = (agentId: string) => `widget:config:${agentId}`;
+
+type CachedAgent = WidgetConfig & { organizationId?: string };
+
+async function readCachedAgent(
+	kv: KVNamespace,
+	agentId: string,
+): Promise<CachedAgent | null> {
+	const raw = await kv.get(cacheKey(agentId));
+	return raw ? (JSON.parse(raw) as CachedAgent) : null;
+}
+
+async function loadAgent(
+	env: AppEnv["Bindings"],
+	agentId: string,
+): Promise<Required<CachedAgent> | null> {
+	const prisma = getPrisma(env.DATABASE_URL);
+	const agent = await prisma.agent.findUnique({
+		where: { id: agentId },
+		select: {
+			id: true,
+			organizationId: true,
+			name: true,
+			greeting: true,
+			accentColor: true,
+			identityPolicy: true,
+		},
+	});
+	if (!agent) return null;
+	const cached = {
+		agentId: agent.id,
+		organizationId: agent.organizationId,
+		name: agent.name,
+		greeting: agent.greeting,
+		accentColor: agent.accentColor,
+		identityPolicy: agent.identityPolicy,
+	};
+	await env.WIDGET_CACHE.put(cacheKey(agentId), JSON.stringify(cached), {
+		expirationTtl: CONFIG_TTL_SECONDS,
+	});
+	return cached;
+}
+
+function toPublicConfig({ organizationId: _, ...config }: CachedAgent): WidgetConfig {
+	return config;
+}
 
 const getConfigRoute = createRoute({
 	method: "get",
@@ -55,39 +104,13 @@ const getConfigRoute = createRoute({
 widgetApp.openapi(getConfigRoute, async (c) => {
 	const { agentId } = c.req.valid("query");
 
-	// 1. KV cache hit — return immediately. KV is eventually consistent;
-	//    a stale config for 60s after a settings change is the design's
-	//    accepted bound (§5.6).
-	const cached = await c.env.WIDGET_CACHE.get(cacheKey(agentId));
-	if (cached) {
-		return c.json(JSON.parse(cached), 200);
-	}
-
-	// 2. Cache miss — read from Postgres + write through to KV.
-	const prisma = getPrisma(c.env.DATABASE_URL);
-	const agent = await prisma.agent.findUnique({
-		where: { id: agentId },
-		select: {
-			id: true,
-			name: true,
-			greeting: true,
-			accentColor: true,
-			identityPolicy: true,
-		},
-	});
+	// KV is eventually consistent; a stale config for 60s after a settings
+	// change is the design's accepted bound (§5.6).
+	const agent =
+		(await readCachedAgent(c.env.WIDGET_CACHE, agentId)) ??
+		(await loadAgent(c.env, agentId));
 	if (!agent) return c.json({ error: "Agent not found" }, 404);
-
-	const config = {
-		agentId: agent.id,
-		name: agent.name,
-		greeting: agent.greeting,
-		accentColor: agent.accentColor,
-		identityPolicy: agent.identityPolicy,
-	};
-	await c.env.WIDGET_CACHE.put(cacheKey(agentId), JSON.stringify(config), {
-		expirationTtl: CONFIG_TTL_SECONDS,
-	});
-	return c.json(config, 200);
+	return c.json(toPublicConfig(agent), 200);
 });
 
 // ---------- POST /visitor ----------
@@ -232,6 +255,92 @@ widgetApp.openapi(startRoute, async (c) => {
 
 	const wsUrl = buildWsUrl(c.req.url, conv.id);
 	return c.json({ conversationId: conv.id, wsUrl }, 200);
+});
+
+// ---------- POST /session ----------
+
+const sessionRoute = createRoute({
+	method: "post",
+	path: "/session",
+	tags: ["Widget"],
+	request: {
+		query: z.object({ agentId: z.string().min(1) }),
+		body: { content: { "application/json": { schema: VisitorHelloSchema } } },
+	},
+	responses: {
+		200: {
+			content: {
+				"application/json": { schema: StartWidgetSessionResponseSchema },
+			},
+			description: "Visitor upserted, conversation created, WS URL ready",
+		},
+		404: {
+			content: { "application/json": { schema: ErrorSchema } },
+			description: "Agent not found",
+		},
+		429: {
+			content: { "application/json": { schema: ErrorSchema } },
+			description: "Rate limit exceeded",
+		},
+	},
+});
+
+widgetApp.openapi(sessionRoute, async (c) => {
+	const { agentId } = c.req.valid("query");
+	const { externalId, userAgent } = c.req.valid("json");
+
+	const [rl, cached] = await Promise.all([
+		consumeToken(
+			{
+				kv: c.env.WIDGET_CACHE,
+				bucket: "rl:widget:session",
+				windowSeconds: 60,
+				max: 30,
+			},
+			`${agentId}:${externalId}`,
+		),
+		readCachedAgent(c.env.WIDGET_CACHE, agentId),
+	]);
+	if (!rl.allowed) return c.json({ error: "Rate limit exceeded" }, 429);
+
+	const organizationId =
+		cached?.organizationId ?? (await loadAgent(c.env, agentId))?.organizationId;
+	if (!organizationId) return c.json({ error: "Agent not found" }, 404);
+
+	const prisma = getPrisma(c.env.DATABASE_URL);
+	const visitor = await prisma.visitor.upsert({
+		where: { agentId_externalId: { agentId, externalId } },
+		create: {
+			organizationId,
+			agentId,
+			externalId,
+			userAgent: userAgent ?? null,
+		},
+		update: {
+			lastSeenAt: new Date(),
+			...(userAgent ? { userAgent } : {}),
+		},
+		select: { id: true },
+	});
+	const conv = await prisma.conversation.create({
+		data: { organizationId, agentId, visitorId: visitor.id },
+		select: { id: true },
+	});
+
+	const token = await signWidgetToken(c.env.BETTER_AUTH_SECRET, {
+		visitorId: visitor.id,
+		agentId,
+		conversationId: conv.id,
+	});
+	return c.json(
+		{
+			visitorId: visitor.id,
+			conversationId: conv.id,
+			token,
+			wsUrl: buildWsUrl(c.req.url, conv.id),
+		},
+		200,
+	);
 });
 
 // ---------- helpers ----------

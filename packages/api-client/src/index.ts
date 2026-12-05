@@ -49,6 +49,7 @@ import type {
 	OrgSlugAvailability,
 	SetAgentCredentialOverride,
 	StartWidgetConversationResponse,
+	StartWidgetSessionResponse,
 	TakeOverResponse,
 	UpdateAgent,
 	UpdateKbArticle,
@@ -485,6 +486,16 @@ export function createLeadlyClient(opts: ClientOptions) {
 					"POST",
 					`/api/widget/conversation`,
 					{},
+				),
+			startSession: (
+				agentId: string,
+				body: { externalId: string; userAgent?: string },
+			) =>
+				request<StartWidgetSessionResponse>(
+					"POST",
+					`/api/widget/session`,
+					body,
+					{ agentId },
 				),
 		},
 	};

@@ -70,17 +70,23 @@ conversationsApp.get("/:id/ws", async (c) => {
 		// Confirm the token actually belongs to this conversation. A leaked
 		// token from agent A must not be usable to attach to a conversation
 		// hosted on agent B even if conversationIds collide unpredictably.
-		const prisma = getPrisma(c.env.DATABASE_URL);
-		const conv = await prisma.conversation.findUnique({
-			where: { id: conversationId },
-			select: { agentId: true, visitorId: true },
-		});
-		if (
-			!conv ||
-			conv.agentId !== verified.payload.a ||
-			conv.visitorId !== verified.payload.v
-		) {
-			return c.text("Token does not match conversation", 403);
+		if (verified.payload.c !== undefined) {
+			if (verified.payload.c !== conversationId) {
+				return c.text("Token does not match conversation", 403);
+			}
+		} else {
+			const prisma = getPrisma(c.env.DATABASE_URL);
+			const conv = await prisma.conversation.findUnique({
+				where: { id: conversationId },
+				select: { agentId: true, visitorId: true },
+			});
+			if (
+				!conv ||
+				conv.agentId !== verified.payload.a ||
+				conv.visitorId !== verified.payload.v
+			) {
+				return c.text("Token does not match conversation", 403);
+			}
 		}
 	}
 

@@ -189,8 +189,8 @@
     setStatus("Connecting...");
 
     try {
-      var visitorRes = await fetch(
-        apiBase + "/api/widget/visitor?agentId=" + encodeURIComponent(agentId),
+      var sessionRes = await fetch(
+        apiBase + "/api/widget/session?agentId=" + encodeURIComponent(agentId),
         {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -200,23 +200,12 @@
           }),
         },
       );
-      if (!visitorRes.ok) throw new Error("visitor " + visitorRes.status);
-      var visitor = await visitorRes.json();
-      state.visitorToken = visitor.token;
+      if (!sessionRes.ok) throw new Error("session " + sessionRes.status);
+      var session = await sessionRes.json();
+      state.visitorToken = session.token;
+      state.conversationId = session.conversationId;
 
-      var convRes = await fetch(apiBase + "/api/widget/conversation", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          authorization: "Bearer " + state.visitorToken,
-        },
-        body: JSON.stringify({}),
-      });
-      if (!convRes.ok) throw new Error("conversation " + convRes.status);
-      var conv = await convRes.json();
-      state.conversationId = conv.conversationId;
-
-      var wsUrl = new URL(conv.wsUrl);
+      var wsUrl = new URL(session.wsUrl);
       wsUrl.searchParams.set("token", state.visitorToken);
       var ws = new WebSocket(wsUrl.toString());
       state.ws = ws;
