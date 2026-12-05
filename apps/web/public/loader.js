@@ -40,6 +40,8 @@
     ws: null,
     open: false,
     connecting: false,
+    failed: false,
+    queue: [],
     currentAgentTurn: null,
   };
 
@@ -68,6 +70,8 @@
     ".lw-agent{align-self:flex-start;background:#fff;border:1px solid rgba(15,23,42,.08);color:#111827}" +
     ".lw-user{align-self:flex-end;background:var(--leadly-accent,#2563eb);color:#fff}" +
     ".lw-status{font-size:12px;color:#64748b;text-align:center;padding:8px 12px}" +
+    ".lw-status[data-retry='true']{cursor:pointer;text-decoration:underline}" +
+    ".lw-pending{opacity:.6}" +
     ".lw-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(15,23,42,.1);background:#fff}" +
     ".lw-input{flex:1;min-width:0;border:1px solid rgba(15,23,42,.16);border-radius:999px;padding:10px 13px;font:inherit;font-size:14px;outline:none}" +
     ".lw-input:focus{border-color:var(--leadly-accent,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--leadly-accent,#2563eb) 18%,transparent)}" +
@@ -81,8 +85,8 @@
     '<div class="lw-messages"></div>' +
     '<div class="lw-status">Loading...</div>' +
     '<form class="lw-form">' +
-    '<input class="lw-input" type="text" maxlength="4000" placeholder="Write a message..." disabled />' +
-    '<button class="lw-send" type="submit" disabled>Send</button>' +
+    '<input class="lw-input" type="text" maxlength="4000" placeholder="Write a message..." />' +
+    '<button class="lw-send" type="submit">Send</button>' +
     "</form>" +
     "</section>" +
     '<button class="lw-button" type="button" aria-label="Open chat">' +
@@ -104,19 +108,43 @@
   function setStatus(text) {
     statusEl.textContent = text || "";
     statusEl.style.display = text ? "block" : "none";
+    statusEl.dataset.retry = "false";
   }
 
-  function setReady(ready) {
-    input.disabled = !ready;
-    send.disabled = !ready;
-    endButton.disabled = !ready;
+  function setConnected(connected) {
+    endButton.disabled = !connected || !!state.ended;
+  }
+
+  function markFailed(message) {
+    state.connecting = false;
+    state.failed = true;
+    state.ws = null;
+    setConnected(false);
+    setStatus(message);
+    statusEl.dataset.retry = "true";
   }
 
   function markEnded(message) {
     state.ended = true;
-    setReady(false);
-    endButton.disabled = true;
+    state.queue = [];
+    input.disabled = true;
+    send.disabled = true;
+    setConnected(false);
     setStatus(message || "Chat ended.");
+  }
+
+  function flushQueue(ws) {
+    var batch = "";
+    while (state.queue.length) {
+      var next = state.queue[0];
+      var joined = batch ? batch + "\n" + next.text : next.text;
+      if (joined.length > 4000 && batch) break;
+      batch = joined;
+      next.el.classList.remove("lw-pending");
+      state.queue.shift();
+    }
+    if (batch) ws.send(JSON.stringify({ type: "user_msg", text: batch }));
+    if (state.queue.length) flushQueue(ws);
   }
 
   function appendMessage(role, text, id) {
@@ -154,9 +182,10 @@
 
   async function startConversation() {
     if (state.ws && state.ws.readyState === WebSocket.OPEN) return;
-    if (state.connecting) return;
+    if (state.connecting || state.ended) return;
     state.connecting = true;
-    setReady(false);
+    state.failed = false;
+    setConnected(false);
     setStatus("Connecting...");
 
     try {
@@ -192,9 +221,11 @@
       var ws = new WebSocket(wsUrl.toString());
       state.ws = ws;
 
+      var opened = false;
       ws.addEventListener("open", function () {
+        opened = true;
         state.connecting = false;
-        setReady(true);
+        setConnected(true);
         setStatus("");
         ws.send(
           JSON.stringify({
@@ -202,6 +233,7 @@
             visitorToken: state.visitorToken,
           }),
         );
+        flushQueue(ws);
       });
 
       ws.addEventListener("message", function (event) {
@@ -242,21 +274,15 @@
       });
 
       ws.addEventListener("close", function () {
-        state.connecting = false;
-        if (state.ended) return;
-        setReady(false);
-        setStatus("Chat disconnected. Reopen to reconnect.");
-      });
-
-      ws.addEventListener("error", function () {
-        state.connecting = false;
-        setReady(false);
-        setStatus("Could not connect.");
+        if (state.ws !== ws || state.ended) return;
+        markFailed(
+          opened
+            ? "Chat disconnected. Tap to reconnect."
+            : "Couldn't connect. Tap to retry.",
+        );
       });
     } catch (err) {
-      state.connecting = false;
-      setReady(false);
-      setStatus("Could not start chat.");
+      markFailed("Couldn't connect. Tap to retry.");
       console.error("[Leadly]", err);
     }
   }
@@ -271,10 +297,20 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var text = input.value.trim();
-    if (!text || !state.ws || state.ws.readyState !== WebSocket.OPEN) return;
-    appendMessage("user", text);
+    if (!text || state.ended) return;
+    var el = appendMessage("user", text);
     input.value = "";
-    state.ws.send(JSON.stringify({ type: "user_msg", text: text }));
+    if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+      state.ws.send(JSON.stringify({ type: "user_msg", text: text }));
+      return;
+    }
+    el.classList.add("lw-pending");
+    state.queue.push({ text: text, el: el });
+    startConversation();
+  });
+
+  statusEl.addEventListener("click", function () {
+    if (state.failed) startConversation();
   });
 
   endButton.addEventListener("click", function () {
