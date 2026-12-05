@@ -70,4 +70,17 @@ describe("widget token", () => {
 		);
 		expect(r.ok).toBe(true);
 	});
+
+	it("round-trips an optional conversation id", async () => {
+		const bound = await signWidgetToken(SECRET, {
+			visitorId: "v1",
+			agentId: "a1",
+			conversationId: "c1",
+		});
+		const unbound = await signWidgetToken(SECRET, { visitorId: "v1", agentId: "a1" });
+		const r1 = await verifyWidgetToken(SECRET, bound);
+		const r2 = await verifyWidgetToken(SECRET, unbound);
+		expect(r1.ok && r1.payload.c).toBe("c1");
+		expect(r2.ok && r2.payload.c).toBeUndefined();
+	});
 });

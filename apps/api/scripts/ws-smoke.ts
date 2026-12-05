@@ -49,38 +49,22 @@ async function main() {
 	});
 	console.log(`[smoke] seeded org + agent (${agent.id})`);
 
-	// 3. Drive the widget handshake exactly as a real iframe would.
-	//    POST /api/widget/visitor — upsert + token
-	const visitorRes = await fetch(
-		`${HTTP}/api/widget/visitor?agentId=${agent.id}`,
+	// 3. Drive the widget handshake exactly as loader.js does.
+	const sessionRes = await fetch(
+		`${HTTP}/api/widget/session?agentId=${agent.id}`,
 		{
 			method: "POST",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({ externalId: `ext-${tag}`, userAgent: "smoke" }),
 		},
 	);
-	if (!visitorRes.ok) {
-		console.error("[smoke] /widget/visitor failed:", visitorRes.status, await visitorRes.text());
+	if (!sessionRes.ok) {
+		console.error("[smoke] /widget/session failed:", sessionRes.status, await sessionRes.text());
 		process.exit(1);
 	}
-	const { token } = (await visitorRes.json()) as { visitorId: string; token: string };
-
-	//    POST /api/widget/conversation — create conv + ws url
-	const convRes = await fetch(`${HTTP}/api/widget/conversation`, {
-		method: "POST",
-		headers: {
-			"content-type": "application/json",
-			authorization: `Bearer ${token}`,
-		},
-		body: JSON.stringify({}),
-	});
-	if (!convRes.ok) {
-		console.error("[smoke] /widget/conversation failed:", convRes.status, await convRes.text());
-		process.exit(1);
-	}
-	const { conversationId } = (await convRes.json()) as {
+	const { token, conversationId } = (await sessionRes.json()) as {
+		token: string;
 		conversationId: string;
-		wsUrl: string;
 	};
 	console.log(`[smoke] handshake done, conversationId=${conversationId}`);
 

@@ -306,3 +306,100 @@ describe("POST /widget/conversation", () => {
 	);
 });
 
+
+// ---------- POST /session ----------
+
+describe("POST /widget/session", () => {
+	const start = (kv: KVNamespace, externalId: string, id = agentId) =>
+		makeApp(kv).request(`/widget/session?agentId=${id}`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ externalId }),
+		});
+
+	it("creates visitor + conversation and returns a conversation-bound token", async () => {
+		const kv = makeFakeKv();
+		const res = await start(kv.ns, `ext-${tag}-session`);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as {
+			visitorId: string;
+			conversationId: string;
+			token: string;
+			wsUrl: string;
+		};
+		expect(body.wsUrl).toContain(`/api/conversations/${body.conversationId}/ws`);
+
+		const verified = await verifyWidgetToken(SECRET, body.token);
+		expect(verified.ok).toBe(true);
+		if (verified.ok) {
+			expect(verified.payload.v).toBe(body.visitorId);
+			expect(verified.payload.a).toBe(agentId);
+			expect(verified.payload.c).toBe(body.conversationId);
+		}
+
+		const conv = await prisma.conversation.findUnique({
+			where: { id: body.conversationId },
+		});
+		expect(conv?.visitorId).toBe(body.visitorId);
+		expect(conv?.agentId).toBe(agentId);
+	});
+
+	it("reuses the visitor and starts a fresh conversation on repeat calls", async () => {
+		const kv = makeFakeKv();
+		const ext = `ext-${tag}-session-repeat`;
+		const a = (await (await start(kv.ns, ext)).json()) as {
+			visitorId: string;
+			conversationId: string;
+		};
+		const b = (await (await start(kv.ns, ext)).json()) as {
+			visitorId: string;
+			conversationId: string;
+		};
+		expect(b.visitorId).toBe(a.visitorId);
+		expect(b.conversationId).not.toBe(a.conversationId);
+	});
+
+	it("caches organizationId for the next call but never exposes it via /config", async () => {
+		const kv = makeFakeKv();
+		await start(kv.ns, `ext-${tag}-session-cache`);
+		const cached = JSON.parse(kv.store.get(`widget:config:${agentId}`)?.value ?? "{}");
+		expect(cached.organizationId).toBeDefined();
+
+		const config = (await (
+			await makeApp(kv.ns).request(`/widget/config?agentId=${agentId}`)
+		).json()) as Record<string, unknown>;
+		expect(config.organizationId).toBeUndefined();
+		expect(config.agentId).toBe(agentId);
+	});
+
+	it("returns 404 for unknown agent", async () => {
+		const kv = makeFakeKv();
+		const res = await start(kv.ns, "x", "does-not-exist");
+		expect(res.status).toBe(404);
+	});
+
+	it("accepts a text/plain body (no CORS preflight)", async () => {
+		const kv = makeFakeKv();
+		const res = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+			body: JSON.stringify({ externalId: `ext-${tag}-session-plain` }),
+		});
+		expect(res.status).toBe(200);
+	});
+
+	it("returns 400 when the body is missing or invalid", async () => {
+		const kv = makeFakeKv();
+		const noBody = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+		});
+		const badBody = await makeApp(kv.ns).request(`/widget/session?agentId=${agentId}`, {
+			method: "POST",
+			headers: { "content-type": "text/plain;charset=UTF-8" },
+			body: JSON.stringify({ externalId: "" }),
+		});
+		expect(noBody.status).toBe(400);
+		expect(badBody.status).toBe(400);
+	});
+});

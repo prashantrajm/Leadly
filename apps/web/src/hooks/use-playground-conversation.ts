@@ -3,15 +3,10 @@
 // dashboard user is "impersonating" a visitor for testing purposes.
 //
 // Flow:
-//   1. POST /api/widget/visitor?agentId=…       — get a visitor token
-//   2. POST /api/widget/conversation            — get a conversationId + wsUrl
-//        (Bearer = the visitor token from step 1)
-//   3. open WebSocket, send widget_hello, exchange user_msg / agent_token frames
-//
-// We deliberately don't use api-client here because (a) startConversation
-// doesn't accept a custom Bearer header, and (b) the playground's auth
-// model is "session cookie + visitor JWT," not "session cookie alone."
+//   1. POST /api/widget/session?agentId=…  — visitor token + conversationId + wsUrl
+//   2. open WebSocket, send widget_hello, exchange user_msg / agent_token frames
 
+import type { StartWidgetSessionResponse } from "@leadly/schemas";
 import {
 	parseServerFrame,
 	type ServerFrame,
@@ -64,10 +59,10 @@ export function usePlaygroundConversation(agentId: string) {
 		currentAgentTurnIdRef.current = null;
 
 		try {
-			// 1. Visitor (synthetic externalId — playground sessions don't dedupe).
+			// Synthetic externalId — playground sessions don't dedupe.
 			const externalId = `pg-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-			const visitorRes = await fetch(
-				`${API_BASE}/api/widget/visitor?agentId=${encodeURIComponent(agentId)}`,
+			const sessionRes = await fetch(
+				`${API_BASE}/api/widget/session?agentId=${encodeURIComponent(agentId)}`,
 				{
 					method: "POST",
 					credentials: "include",
@@ -78,35 +73,20 @@ export function usePlaygroundConversation(agentId: string) {
 					}),
 				},
 			);
-			if (!visitorRes.ok) {
-				throw new Error(`visitor ${visitorRes.status}: ${await visitorRes.text()}`);
+			if (!sessionRes.ok) {
+				throw new Error(
+					`session ${sessionRes.status}: ${await sessionRes.text()}`,
+				);
 			}
-			const { token } = (await visitorRes.json()) as {
-				visitorId: string;
-				token: string;
-			};
-
-			// 2. Conversation (Bearer = visitor token, not the session cookie).
-			const convRes = await fetch(`${API_BASE}/api/widget/conversation`, {
-				method: "POST",
-				credentials: "include",
-				headers: {
-					"content-type": "application/json",
-					authorization: `Bearer ${token}`,
-				},
-				body: JSON.stringify({}),
-			});
-			if (!convRes.ok) {
-				throw new Error(`conversation ${convRes.status}: ${await convRes.text()}`);
-			}
-			const { conversationId: convId, wsUrl } = (await convRes.json()) as {
-				conversationId: string;
-				wsUrl: string;
-			};
+			const {
+				token,
+				conversationId: convId,
+				wsUrl,
+			} = (await sessionRes.json()) as StartWidgetSessionResponse;
 			setConversationId(convId);
 
-			// 3. WebSocket — visitor token rides in the URL since browsers can't
-			// set headers on WS Upgrade.
+			// Visitor token rides in the URL since browsers can't set headers on
+			// WS Upgrade.
 			const u = new URL(wsUrl);
 			u.searchParams.set("token", token);
 			const ws = new WebSocket(u.toString());

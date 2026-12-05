@@ -36,3 +36,15 @@ export const StartWidgetConversationResponseSchema = z
 export type StartWidgetConversationResponse = z.infer<
 	typeof StartWidgetConversationResponseSchema
 >;
+
+export const StartWidgetSessionResponseSchema = z
+	.object({
+		visitorId: Cuid,
+		conversationId: Cuid,
+		token: z.string(),
+		wsUrl: z.string(),
+	})
+	.openapi("StartWidgetSessionResponse");
+export type StartWidgetSessionResponse = z.infer<
+	typeof StartWidgetSessionResponseSchema
+>;

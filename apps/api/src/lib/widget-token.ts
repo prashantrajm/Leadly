@@ -8,6 +8,7 @@
 // Payload binds:
 //   • v   — visitor id (Cuid from prisma)
 //   • a   — agent id (the visitor's home agent; cross-agent reuse rejected)
+//   • c   — conversation id (optional)
 //   • exp — unix-seconds expiry (24h from issue)
 //
 // Sign with HMAC-SHA256 using BETTER_AUTH_SECRET. Reusing the existing
@@ -20,17 +21,19 @@ const TOKEN_TTL_SECONDS = 24 * 60 * 60;
 export type WidgetTokenPayload = {
 	v: string; // visitorId
 	a: string; // agentId
+	c?: string; // conversationId
 	exp: number;
 };
 
 export async function signWidgetToken(
 	secret: string,
-	payload: { visitorId: string; agentId: string },
+	payload: { visitorId: string; agentId: string; conversationId?: string },
 	now: () => number = Date.now,
 ): Promise<string> {
 	const body: WidgetTokenPayload = {
 		v: payload.visitorId,
 		a: payload.agentId,
+		...(payload.conversationId ? { c: payload.conversationId } : {}),
 		exp: Math.floor(now() / 1000) + TOKEN_TTL_SECONDS,
 	};
 	const encoded = base64UrlEncode(new TextEncoder().encode(JSON.stringify(body)));
@@ -66,6 +69,7 @@ export async function verifyWidgetToken(
 	if (
 		typeof payload.v !== "string" ||
 		typeof payload.a !== "string" ||
+		(payload.c !== undefined && typeof payload.c !== "string") ||
 		typeof payload.exp !== "number"
 	) {
 		return { ok: false, reason: "malformed" };

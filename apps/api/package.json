@@ -39,6 +39,6 @@
     "@types/bun": "latest",
     "dotenv-cli": "latest",
     "prisma": "latest",
-    "wrangler": "^4.4.0"
+    "wrangler": "^4.171.0"
   }
 }
