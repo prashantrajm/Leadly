@@ -45,8 +45,7 @@ export async function consumeToken(
 	}
 
 	cell.count += 1;
-	// expirationTtl is seconds. Round up so we never expire a counter mid-window.
-	const ttl = Math.max(1, Math.ceil((cell.resetAt - now) / 1000));
+	const ttl = Math.max(60, Math.ceil((cell.resetAt - now) / 1000));
 	await opts.kv.put(key, JSON.stringify(cell), { expirationTtl: ttl });
 
 	return {
