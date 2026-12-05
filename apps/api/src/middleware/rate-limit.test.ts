@@ -20,6 +20,11 @@ function makeFakeKv() {
 			v: string,
 			opts?: { expirationTtl?: number },
 		) => {
+			if (opts?.expirationTtl !== undefined && opts.expirationTtl < 60) {
+				throw new Error(
+					`KV PUT failed: 400 Invalid expiration_ttl of ${opts.expirationTtl}. Expiration TTL must be at least 60.`,
+				);
+			}
 			store.set(k, {
 				value: v,
 				expiresAt: opts?.expirationTtl
@@ -93,6 +98,23 @@ describe("consumeToken", () => {
 		clock += 61_000;
 		const r = await consumeToken(opts, "v1");
 		expect(r.allowed).toBe(true);
+	});
+
+	it("counts a second request later in the same window", async () => {
+		const kv = makeFakeKv().ns;
+		let clock = 1_700_000_000_000;
+		const opts = {
+			kv,
+			bucket: "rl:test",
+			windowSeconds: 60,
+			max: 5,
+			now: () => clock,
+		};
+		await consumeToken(opts, "v1");
+		clock += 5_000;
+		const r = await consumeToken(opts, "v1");
+		expect(r.allowed).toBe(true);
+		expect(r.remaining).toBe(3);
 	});
 
 	it("returns remaining = max - count on a fresh allowed request", async () => {
