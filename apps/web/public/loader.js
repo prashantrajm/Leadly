@@ -19,14 +19,18 @@
   ).replace(/\/api\/?$/, "");
 
   var visitorStorageKey = "leadly:visitor:" + agentId;
-  var visitorExternalId = localStorage.getItem(visitorStorageKey);
-  if (!visitorExternalId) {
-    visitorExternalId =
-      "v-" +
-      Date.now().toString(36) +
-      "-" +
-      Math.random().toString(36).slice(2, 10);
-    localStorage.setItem(visitorStorageKey, visitorExternalId);
+
+  function getOrCreateVisitorId() {
+    var id = localStorage.getItem(visitorStorageKey);
+    if (!id) {
+      id =
+        "v-" +
+        Date.now().toString(36) +
+        "-" +
+        Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(visitorStorageKey, id);
+    }
+    return id;
   }
 
   var state = {
@@ -162,7 +166,7 @@
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            externalId: visitorExternalId,
+            externalId: getOrCreateVisitorId(),
             userAgent: navigator.userAgent,
           }),
         },
