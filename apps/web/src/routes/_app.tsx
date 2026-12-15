@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
 import { NoWorkspace } from "@/components/dashboard/no-workspace";
+import { LandingPage } from "@/components/landing/landing-page";
 import { PageTitle } from "@/components/dashboard/page-title";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useCurrentOrg } from "@/hooks/use-current-org";
@@ -15,18 +16,25 @@ export const Route = createFileRoute("/_app")({
 	beforeLoad: async ({ location }) => {
 		// Better Auth is the source of truth — call it in beforeLoad so the
 		// guard runs on every dashboard route, including refresh and direct
-		// navigation. If unauthenticated, bounce to /auth and remember where
-		// we were headed.
+		// navigation. Signed-out visitors see the landing page at / and are
+		// sent to /auth from anywhere else, remembering where they were headed.
 		const session = await getCachedSession();
 		if (!session.data?.user) {
+			if (location.pathname === "/") return { signedIn: false };
 			throw redirect({
 				to: "/auth",
 				search: { redirect: location.pathname },
 			});
 		}
+		return { signedIn: true };
 	},
-	component: DashboardLayout,
+	component: AppRoot,
 });
+
+function AppRoot() {
+	const { signedIn } = Route.useRouteContext();
+	return signedIn ? <DashboardLayout /> : <LandingPage />;
+}
 
 function DashboardLayout() {
 	const { currentOrg, isLoading } = useCurrentOrg();
