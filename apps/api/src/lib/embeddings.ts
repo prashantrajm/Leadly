@@ -3,10 +3,9 @@
 // requires a column-shape change + reindex.
 
 import { embed, embedMany } from "ai";
-import { openRouter, type ProviderEnv } from "../services/llm/providers";
-import { createRegistry } from "../services/llm/registry";
+import { openAI, openRouter, type ProviderEnv } from "../services/llm/providers";
+import { createRegistry, getEmbeddingSource } from "../services/llm/registry";
 
-export const EMBEDDING_MODEL_ID = openRouter.embeddings.model;
 export const EMBEDDING_DIM = openRouter.embeddings.dimensions;
 
 export type EmbeddingsClient = {
@@ -15,8 +14,11 @@ export type EmbeddingsClient = {
 };
 
 export function makeEmbeddingsClient(env: ProviderEnv): EmbeddingsClient {
+	const source = getEmbeddingSource(env);
+	if (!source) throw new Error("No embedding provider configured");
+	const provider = source === openRouter.id ? openRouter : openAI;
 	const model = createRegistry(env).embeddingModel(
-		`${openRouter.id}:${EMBEDDING_MODEL_ID}`,
+		`${source}:${provider.embeddings.model}`,
 	);
 
 	return {
@@ -38,7 +40,7 @@ function assertDim(v: number[]) {
 	if (v.length !== EMBEDDING_DIM) {
 		throw new Error(
 			`Embedding dimension mismatch: got ${v.length}, expected ${EMBEDDING_DIM}. ` +
-				`Check EMBEDDING_MODEL_ID matches the kb_chunk.embedding column shape.`,
+				`Check the embedding model matches the kb_chunk.embedding column shape.`,
 		);
 	}
 }
