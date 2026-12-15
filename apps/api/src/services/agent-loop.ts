@@ -11,7 +11,6 @@
 // writes. That isolation is what lets us test the prompt assembly with
 // snapshot tests and runTurn with the AI SDK's MockLanguageModelV3.
 
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import {
 	hasToolCall,
 	type LanguageModel,
@@ -215,8 +214,7 @@ export type RunTurnResult = {
 };
 
 // Run a single agent turn against a LanguageModel. The caller supplies the
-// model — production wiring uses OpenRouter (see makeOpenRouterModel below);
-// tests use MockLanguageModelV3.
+// model from the registry or a MockLanguageModelV3 in tests.
 //
 // Tool execution lives outside this function: the AI SDK invokes registered
 // tools as part of streamText, but the *post-execution side-effects* (like
@@ -269,17 +267,4 @@ export async function runTurn(args: RunTurnArgs): Promise<RunTurnResult> {
 	} finally {
 		await flushLangSmithTraces();
 	}
-}
-
-// ---------- model factory ----------
-
-// Production helper that gives the DO a LanguageModel bound to OpenRouter
-// using the agent's chosen model id. Tests skip this and pass a mock model
-// directly to runTurn, so this fn is a one-liner for clarity.
-export function makeOpenRouterModel(
-	apiKey: string,
-	modelId: string,
-): LanguageModel {
-	const provider = createOpenRouter({ apiKey });
-	return provider(modelId);
 }

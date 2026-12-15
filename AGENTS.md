@@ -6,12 +6,12 @@ You're working on **Leadly**, an open-source AI inbound-support platform. This f
 
 ## What Leadly is, in one paragraph
 
-A visitor on a customer's website clicks a chat bubble. A small iframe loads, opens a WebSocket, and starts a conversation with an AI agent. The agent's behaviour is defined per-customer (greeting, persona, KB articles, identity capture policy). Every turn: embed user message → pgvector top-k from the agent's KB → assemble system prompt → stream tokens via OpenRouter → broadcast frames back over the WS. Tools (capture_contact, request_handoff, end_conversation) flip durable state and signal observers. The dashboard owner can take over any live conversation; the visitor sees the operator as the same agent. v1 is chat-only — voice is v2.
+A visitor on a customer's website clicks a chat bubble. A small iframe loads, opens a WebSocket, and starts a conversation with an AI agent. The agent's behaviour is defined per-customer (greeting, persona, KB articles, identity capture policy). Every turn: embed user message → pgvector top-k from the agent's KB → assemble system prompt → stream tokens via the AI SDK registry → broadcast frames back over the WS. Tools (capture_contact, request_handoff, end_conversation) flip durable state and signal observers. The dashboard owner can take over any live conversation; the visitor sees the operator as the same agent. v1 is chat-only — voice is v2.
 
 ## Hard architectural commits
 
 - **Cloudflare end-to-end.** Workers + Durable Objects + Workflows + R2 + KV. No portability layer; self-hosters use Cloudflare too.
-- **Single LLM provider: OpenRouter** via `@openrouter/ai-sdk-provider` + AI SDK v6. No `@ai-sdk/openai`, no MCP. Embeddings + chat both go through OpenRouter.
+- **LLM providers:** `apps/api/src/services/llm/providers.ts` defines the catalog. `registry.ts` builds an AI SDK v6 registry from configured deployment secrets. Chat, summaries and embeddings use the registry. OpenRouter is available now; direct OpenAI and Anthropic support is planned. No MCP.
 - **One Durable Object per `Conversation`**, addressed by `conversationId`. WebSocket Hibernation. The DO owns the live history buffer; finalized turns persist to Postgres at boundaries.
 - **Postgres + pgvector via Prisma Accelerate.** 1536-dim embeddings, HNSW index, top-k=5 cosine retrieval. The HNSW index lives in raw migration SQL because Prisma can't express it; **every new Prisma migration must re-add the index** (drift detection drops it).
 - **Zod schemas in `packages/schemas` are the API contract.** Every Hono route validates with one; the typed client and dashboard forms reuse the exact same schemas. Types come from `z.infer`.
@@ -88,6 +88,6 @@ docs/
 ## When making changes, keep these invariants
 
 - **The WS protocol is stable.** Add new frame types; don't rename. Pinned widget tabs depend on it.
-- **LLM keys live only in deployment secrets.** `OPENROUTER_API_KEY` is a wrangler secret; never store provider keys in the database or return them over the API.
+- **LLM keys live only in deployment secrets.** Use `OPENROUTER_API_KEY` now, with `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` planned as Wrangler secrets; never store provider keys in the database or return them over the API.
 - **Every non-auth table carries `organizationId`** so multi-tenant filtering stays trivial. Don't relax that for "convenience."
 - **Tool execute() functions stay pure-ish** — they mutate DB rows and return JSON. WS broadcasts and workflow triggers are the DO's job, not the executor's.

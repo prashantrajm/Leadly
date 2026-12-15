@@ -23,9 +23,9 @@ import {
 import {
 	assembleSystemPrompt,
 	buildHistory,
-	makeOpenRouterModel,
 	runTurn,
 } from "../services/agent-loop";
+import { resolveChatModel } from "../services/llm/registry";
 import { ReplyStream } from "../services/natural-messaging";
 import { retrieveForQuery } from "../lib/retrieval";
 import { getPrisma } from "../lib/prisma";
@@ -533,8 +533,8 @@ export class ConversationDO extends DurableObject<Bindings> {
 
 		const startedAt = Date.now();
 		try {
-			const model = makeOpenRouterModel(
-				this.env.OPENROUTER_API_KEY,
+			const { model, provider } = resolveChatModel(
+				this.env,
 				loaded.agent.defaultModel,
 			);
 			const result = await runTurn({
@@ -558,7 +558,7 @@ export class ConversationDO extends DurableObject<Bindings> {
 					conversationId,
 					role: "agent" as const,
 					text: bubble.text,
-					llmProvider: "openrouter",
+					llmProvider: provider,
 					model: loaded.agent.defaultModel,
 					createdAt: new Date(persistedAt + i),
 					...(i === 0 && {

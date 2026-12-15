@@ -15,7 +15,7 @@ import {
 	generateObject,
 } from "../lib/langsmith";
 import { getPrisma } from "../lib/prisma";
-import { makeOpenRouterModel } from "../services/agent-loop";
+import { resolveChatModel } from "../services/llm/registry";
 import { asStringRecord } from "../lib/json";
 import { buildAnalysisRequest } from "../services/conversation-analysis";
 import { parseLeadFields, planExtraction } from "../services/lead-capture";
@@ -99,8 +99,8 @@ export class ConversationSummarizeWorkflow extends WorkflowEntrypoint<
 		// schema accepts; we don't have to parse / validate the response
 		// ourselves because the AI SDK round-trips through the schema for us.
 		const summary = await step.do("generate-summary", async () => {
-			const model = makeOpenRouterModel(
-				this.env.OPENROUTER_API_KEY,
+			const { model } = resolveChatModel(
+				this.env,
 				conv.agent.defaultModel,
 			);
 
