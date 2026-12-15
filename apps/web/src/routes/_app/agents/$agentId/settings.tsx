@@ -29,13 +29,6 @@ import {
 	PageToolbar,
 } from "@/components/ui/page";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -466,35 +459,19 @@ function PersonaTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Model — provider + model
+// Model — OpenRouter model id
 // ---------------------------------------------------------------------------
-
-const PROVIDER_OPTIONS = [
-	{ value: "openai", label: "OpenAI" },
-	{ value: "anthropic", label: "Anthropic" },
-	{ value: "google", label: "Google" },
-	{ value: "mistral", label: "Mistral" },
-	{ value: "groq", label: "Groq" },
-	{ value: "openrouter", label: "OpenRouter" },
-	{ value: "other", label: "Other" },
-] as const;
 
 function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 	const queryClient = useQueryClient();
 
 	const form = useForm<UpdateAgent>({
 		resolver: zodResolver(UpdateAgentSchema),
-		defaultValues: {
-			defaultProvider: agent.defaultProvider,
-			defaultModel: agent.defaultModel,
-		},
+		defaultValues: { defaultModel: agent.defaultModel },
 	});
 
 	useEffect(() => {
-		form.reset({
-			defaultProvider: agent.defaultProvider,
-			defaultModel: agent.defaultModel,
-		});
+		form.reset({ defaultModel: agent.defaultModel });
 	}, [agent, form]);
 
 	const mutation = useMutation({
@@ -510,7 +487,7 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 			<PageSectionHeader>
 				<PageSectionTitle>Default model</PageSectionTitle>
 				<PageSectionDescription>
-					Provider + model id used for every turn.
+					The OpenRouter model this agent uses for every turn.
 				</PageSectionDescription>
 			</PageSectionHeader>
 			<PageSectionContent>
@@ -519,34 +496,6 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 						onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
 						className="space-y-5"
 					>
-						<FormField
-							control={form.control}
-							name="defaultProvider"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Provider</FormLabel>
-									<Select
-										value={field.value ?? agent.defaultProvider}
-										onValueChange={field.onChange}
-									>
-										<FormControl>
-											<SelectTrigger className="max-w-xs">
-												<SelectValue />
-											</SelectTrigger>
-										</FormControl>
-										<SelectContent>
-											{PROVIDER_OPTIONS.map((p) => (
-												<SelectItem key={p.value} value={p.value}>
-													{p.label}
-												</SelectItem>
-											))}
-										</SelectContent>
-									</Select>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-
 						<FormField
 							control={form.control}
 							name="defaultModel"
@@ -562,8 +511,8 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 										/>
 									</FormControl>
 									<FormDescription>
-										Provider-specific model id. For OpenRouter use the
-										full id (org/model:variant).
+										The full OpenRouter id (org/model:variant), as listed on
+										openrouter.ai/models.
 									</FormDescription>
 									<FormMessage />
 								</FormItem>
