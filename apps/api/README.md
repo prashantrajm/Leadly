@@ -22,6 +22,8 @@ Declared in `wrangler.jsonc`. The shape lives in `src/types.ts` (`Bindings`).
 |---|---|
 | `DATABASE_URL` | Prisma Accelerate URL with pgvector enabled |
 | `BETTER_AUTH_SECRET` | Better Auth signing key (also signs widget tokens) |
+| `LEADLY_ADMIN_EMAIL` | The only email that can sign up without an invitation; becomes the workspace owner |
+| `LEADLY_ORG_NAME` | Workspace name, used when the workspace is first created (default `Leadly`) |
 | `OPENROUTER_API_KEY` | The OpenRouter key every agent uses for chat, summaries and embeddings |
 | `MEDIA_BUCKET` | R2 bucket for KB uploads |
 | `WIDGET_CACHE` | KV for widget-config caching + per-visitor rate limits |

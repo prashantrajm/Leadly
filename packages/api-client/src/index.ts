@@ -30,7 +30,6 @@ import type {
 	CreateAgent,
 	CreateInvitation,
 	CreateKbArticle,
-	CreateOrganization,
 	EndConversation,
 	HumanMessage,
 	InboxCounts,
@@ -123,8 +122,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 		// ---------- orgs ----------
 		orgs: {
 			list: () => request<Organization[]>("GET", "/api/orgs"),
-			create: (body: CreateOrganization) =>
-				request<Organization>("POST", "/api/orgs", body),
 			get: (orgId: string) =>
 				request<OrganizationWithMembers>("GET", `/api/orgs/${orgId}`),
 			update: (orgId: string, body: UpdateOrganization) =>
@@ -153,8 +150,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 					`/api/orgs/${orgId}/members/${userId}`,
 					body,
 				),
-			delete: (orgId: string) =>
-				request<{ success: true }>("DELETE", `/api/orgs/${orgId}`),
 		},
 
 		// ---------- invitations ----------

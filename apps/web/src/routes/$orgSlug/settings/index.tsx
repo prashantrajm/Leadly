@@ -40,11 +40,9 @@ import {
 	SettingsRowTitle,
 } from "@/components/ui/settings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DeleteWorkspaceCard } from "@/components/dashboard/delete-workspace-card";
 import { MembersSettings } from "@/components/dashboard/members-settings";
 import { useCurrentOrg } from "@/hooks/use-current-org";
 import { api, LeadlyApiError } from "@/lib/api";
-import { useSession } from "@/lib/auth-client";
 
 export const Route = createFileRoute("/$orgSlug/settings/")({
 	component: OrgSettings,
@@ -86,7 +84,6 @@ function OrgSettings() {
 				<PageContent width="narrow">
 					<TabsContent value="general">
 						<GeneralTab orgId={currentOrg.id} />
-						<OwnerDangerZone org={currentOrg} />
 					</TabsContent>
 					<TabsContent value="members">
 						<MembersSettings orgId={currentOrg.id} />
@@ -95,19 +92,6 @@ function OrgSettings() {
 			</Tabs>
 		</Page>
 	);
-}
-
-// Only owners can delete the workspace (the API enforces it too).
-function OwnerDangerZone({ org }: { org: Organization }) {
-	const { data: session } = useSession();
-	const q = useQuery({
-		queryKey: ["org", org.id],
-		queryFn: () => api.orgs.get(org.id),
-	});
-	const isOwner =
-		q.data?.memberships.find((m) => m.userId === session?.user?.id)?.role ===
-		"owner";
-	return isOwner ? <DeleteWorkspaceCard org={org} /> : null;
 }
 
 // ---------------------------------------------------------------------------

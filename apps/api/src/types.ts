@@ -18,6 +18,8 @@ export type Bindings = {
 	OPENROUTER_API_KEY: string;
 	LANGCHAIN_TRACING?: string;
 	LANGCHAIN_API_KEY?: string;
+	LEADLY_ADMIN_EMAIL?: string;
+	LEADLY_ORG_NAME?: string;
 	MEDIA_BUCKET: R2Bucket;
 	WIDGET_CACHE: KVNamespace;
 	KB_REEMBED: Workflow;

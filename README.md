@@ -36,10 +36,10 @@
 - Analytics (KPIs, time series, most-cited articles) and a visitors view.
 - Light and dark themes.
 
-**Teams & workspaces**
-- Multiple workspaces per user, each at its own URL (`/<workspace>/…`).
+**Teams**
+- One workspace per deployment. The `LEADLY_ADMIN_EMAIL` account is its owner; sign-up is otherwise invite-only.
 - Invite teammates by link. Pending invitations also appear in the app for verified emails.
-- Owner / admin / member roles. Owners can change roles, delete the workspace, or delete their account.
+- Owner / admin / member roles. Owners can change roles or delete their account.
 
 **Platform**
 - Drop-in widget: one `<script>` tag, with snippets for HTML, React/Next.js, Shopify and WordPress.
@@ -94,7 +94,9 @@ leadly/
 bun install
 
 # 1. API secrets: copy apps/api/.dev.vars.example → apps/api/.dev.vars and fill in
-#    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY
+#    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY,
+#              LEADLY_ADMIN_EMAIL (you; the only email that can sign up without an invite)
+#    Optional: LEADLY_ORG_NAME (workspace name, default "Leadly")
 #    Optional: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google sign-in),
 #              LANGCHAIN_TRACING / LANGCHAIN_API_KEY (LangSmith tracing)
 
@@ -109,7 +111,7 @@ bun dev:api      # wrangler dev on :8787
 bun dev:web      # Vite on :3000
 ```
 
-Open http://localhost:3000, sign up, and create your first workspace and agent.
+Open http://localhost:3000, sign up with your `LEADLY_ADMIN_EMAIL`, and create your first agent.
 
 ### Deploying
 

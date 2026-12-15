@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CreateWorkspaceDialog } from "@/components/dashboard/create-workspace-dialog";
+import { NoWorkspace } from "@/components/dashboard/no-workspace";
 import { enterDashboard } from "@/lib/dashboard-entry";
 
 export const Route = createFileRoute("/dashboard/")({
@@ -10,14 +10,6 @@ export const Route = createFileRoute("/dashboard/")({
 			searchStr: location.searchStr,
 			pathname: location.pathname,
 		}),
-	// Only reached when the user has no workspace yet.
-	component: FirstWorkspace,
+	// Only reached when the user isn't in the workspace yet.
+	component: NoWorkspace,
 });
-
-function FirstWorkspace() {
-	return (
-		<main className="min-h-screen bg-background">
-			<CreateWorkspaceDialog open firstWorkspace />
-		</main>
-	);
-}
