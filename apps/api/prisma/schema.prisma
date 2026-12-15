@@ -12,7 +12,7 @@ datasource db {
 }
 
 // ---------------------------------------------------------------------------
-// Enums (shared across auth.prisma / domain.prisma / byok.prisma)
+// Enums (shared across auth.prisma / domain.prisma)
 // ---------------------------------------------------------------------------
 
 enum MembershipRole {

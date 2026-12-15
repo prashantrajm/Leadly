@@ -16,7 +16,6 @@ import {
 } from "../lib/langsmith";
 import { getPrisma } from "../lib/prisma";
 import { makeOpenRouterModel } from "../services/agent-loop";
-import { resolveCredentialForAgent } from "../services/credential-resolver";
 import { asStringRecord } from "../lib/json";
 import { buildAnalysisRequest } from "../services/conversation-analysis";
 import { parseLeadFields, planExtraction } from "../services/lead-capture";
@@ -100,16 +99,8 @@ export class ConversationSummarizeWorkflow extends WorkflowEntrypoint<
 		// schema accepts; we don't have to parse / validate the response
 		// ourselves because the AI SDK round-trips through the schema for us.
 		const summary = await step.do("generate-summary", async () => {
-			// Use the same credential the conversation's agent would use for
-			// chat — keeps usage consistent in the customer's OpenRouter
-			// dashboard and respects per-agent BYOK overrides.
-			const resolved = await resolveCredentialForAgent(
-				this.env,
-				conv.agentId,
-				conv.organizationId,
-			);
 			const model = makeOpenRouterModel(
-				resolved.apiKey,
+				this.env.OPENROUTER_API_KEY,
 				conv.agent.defaultModel,
 			);
 

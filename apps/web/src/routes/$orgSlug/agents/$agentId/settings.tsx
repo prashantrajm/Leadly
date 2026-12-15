@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UpdateAgentSchema, type UpdateAgent } from "@leadly/schemas";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SaveIcon, SpinnerIcon } from "@/components/icons";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -44,7 +44,6 @@ import {
 	LeadFieldDefinitionsEditor,
 	type LeadFieldErrors,
 } from "@/components/dashboard/lead-field-definitions";
-import { useCurrentOrg, useOrgPath } from "@/hooks/use-current-org";
 import { cleanLeadFields } from "@/lib/lead-fields";
 import { api, LeadlyApiError } from "@/lib/api";
 import type { Agent } from "@leadly/api-client";
@@ -467,7 +466,7 @@ function PersonaTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Model — provider + model + BYOK override
+// Model — provider + model
 // ---------------------------------------------------------------------------
 
 const PROVIDER_OPTIONS = [
@@ -481,10 +480,7 @@ const PROVIDER_OPTIONS = [
 ] as const;
 
 function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
-	const orgPath = useOrgPath();
 	const queryClient = useQueryClient();
-	const { currentOrg } = useCurrentOrg();
-	const orgId = currentOrg?.id;
 
 	const form = useForm<UpdateAgent>({
 		resolver: zodResolver(UpdateAgentSchema),
@@ -509,197 +505,84 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 		},
 	});
 
-	const credentialsQuery = useQuery({
-		queryKey: ["byok", orgId],
-		queryFn: () => (orgId ? api.byok.list(orgId) : Promise.resolve([])),
-		enabled: Boolean(orgId),
-	});
-
-	const [selectedCredentialId, setSelectedCredentialId] = useState<string>("");
-
-	const setOverrideMutation = useMutation({
-		mutationFn: () =>
-			api.byok.setAgentOverride(agentId, {
-				credentialId: selectedCredentialId,
-			}),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["agent", agentId] });
-		},
-	});
-
-	const clearOverrideMutation = useMutation({
-		mutationFn: () => api.byok.clearAgentOverride(agentId),
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["agent", agentId] });
-		},
-	});
-
 	return (
-		<>
-			<PageSection>
-				<PageSectionHeader>
-					<PageSectionTitle>Default model</PageSectionTitle>
-					<PageSectionDescription>
-						Provider + model id used for every turn unless overridden below.
-					</PageSectionDescription>
-				</PageSectionHeader>
-				<PageSectionContent>
-					<Form {...form}>
-						<form
-							onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
-							className="space-y-5"
-						>
-							<FormField
-								control={form.control}
-								name="defaultProvider"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Provider</FormLabel>
-										<Select
-											value={field.value ?? agent.defaultProvider}
-											onValueChange={field.onChange}
-										>
-											<FormControl>
-												<SelectTrigger className="max-w-xs">
-													<SelectValue />
-												</SelectTrigger>
-											</FormControl>
-											<SelectContent>
-												{PROVIDER_OPTIONS.map((p) => (
-													<SelectItem key={p.value} value={p.value}>
-														{p.label}
-													</SelectItem>
-												))}
-											</SelectContent>
-										</Select>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="defaultModel"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>Model id</FormLabel>
+		<PageSection>
+			<PageSectionHeader>
+				<PageSectionTitle>Default model</PageSectionTitle>
+				<PageSectionDescription>
+					Provider + model id used for every turn.
+				</PageSectionDescription>
+			</PageSectionHeader>
+			<PageSectionContent>
+				<Form {...form}>
+					<form
+						onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
+						className="space-y-5"
+					>
+						<FormField
+							control={form.control}
+							name="defaultProvider"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Provider</FormLabel>
+									<Select
+										value={field.value ?? agent.defaultProvider}
+										onValueChange={field.onChange}
+									>
 										<FormControl>
-											<Input
-												className="font-mono"
-												placeholder="tencent/hy3-preview:free"
-												{...field}
-												value={field.value ?? ""}
-											/>
+											<SelectTrigger className="max-w-xs">
+												<SelectValue />
+											</SelectTrigger>
 										</FormControl>
-										<FormDescription>
-											Provider-specific model id. For OpenRouter use the
-											full id (org/model:variant).
-										</FormDescription>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							{mutation.isError && <ErrorRow err={mutation.error} />}
-
-							<div className="flex justify-end">
-								<SaveButton
-									pending={mutation.isPending}
-									disabled={!form.formState.isDirty}
-								/>
-							</div>
-						</form>
-					</Form>
-				</PageSectionContent>
-			</PageSection>
-
-			<PageSection>
-				<PageSectionHeader>
-					<PageSectionTitle>BYOK override</PageSectionTitle>
-					<PageSectionDescription>
-						Run this agent on a specific bring-your-own-key credential
-						instead of the org default. Add credentials in{" "}
-						<Link
-							to={orgPath("/settings")}
-							className="font-medium text-accent-blue underline-offset-4 hover:underline"
-						>
-							Org settings → API keys
-						</Link>
-						.
-					</PageSectionDescription>
-				</PageSectionHeader>
-				<PageSectionContent>
-					{credentialsQuery.isLoading ? (
-						<Skeleton className="h-10 w-full max-w-sm rounded-md" />
-					) : !credentialsQuery.data ||
-					  credentialsQuery.data.length === 0 ? (
-						<p className="text-sm text-muted-foreground">
-							No credentials in this org yet.
-						</p>
-					) : (
-						<>
-							<div className="space-y-1.5">
-								<Label className="text-xs">Use credential</Label>
-								<Select
-									value={selectedCredentialId}
-									onValueChange={setSelectedCredentialId}
-								>
-									<SelectTrigger className="max-w-sm">
-										<SelectValue placeholder="Pick a credential…" />
-									</SelectTrigger>
-									<SelectContent>
-										{credentialsQuery.data.map((c) => (
-											<SelectItem key={c.id} value={c.id}>
-												{c.label} ·{" "}
-												<span className="font-mono text-xs">
-													{c.provider}
-												</span>
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
-							</div>
-
-							{(setOverrideMutation.isError ||
-								clearOverrideMutation.isError) && (
-								<ErrorRow
-									err={
-										setOverrideMutation.error ?? clearOverrideMutation.error
-									}
-								/>
+										<SelectContent>
+											{PROVIDER_OPTIONS.map((p) => (
+												<SelectItem key={p.value} value={p.value}>
+													{p.label}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+									<FormMessage />
+								</FormItem>
 							)}
+						/>
 
-							<div className="flex flex-wrap gap-2">
-								<Button
-									variant="accent"
-									onClick={() => setOverrideMutation.mutate()}
-									size="sm"
-									disabled={
-										!selectedCredentialId || setOverrideMutation.isPending
-									}
-								>
-									{setOverrideMutation.isPending && (
-										<SpinnerIcon className="mr-2 size-4 animate-spin" />
-									)}
-									Set override
-								</Button>
-								<Button
-									variant="outline"
-									size="sm"
-									onClick={() => clearOverrideMutation.mutate()}
-									disabled={clearOverrideMutation.isPending}
-								>
-									{clearOverrideMutation.isPending && (
-										<SpinnerIcon className="mr-2 size-4 animate-spin" />
-									)}
-									Clear override
-								</Button>
-							</div>
-						</>
-					)}
-				</PageSectionContent>
-			</PageSection>
-		</>
+						<FormField
+							control={form.control}
+							name="defaultModel"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Model id</FormLabel>
+									<FormControl>
+										<Input
+											className="font-mono"
+											placeholder="tencent/hy3-preview:free"
+											{...field}
+											value={field.value ?? ""}
+										/>
+									</FormControl>
+									<FormDescription>
+										Provider-specific model id. For OpenRouter use the
+										full id (org/model:variant).
+									</FormDescription>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						{mutation.isError && <ErrorRow err={mutation.error} />}
+
+						<div className="flex justify-end">
+							<SaveButton
+								pending={mutation.isPending}
+								disabled={!form.formState.isDirty}
+							/>
+						</div>
+					</form>
+				</Form>
+			</PageSectionContent>
+		</PageSection>
+
 	);
 }
 

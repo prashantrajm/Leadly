@@ -40,7 +40,6 @@
 - Multiple workspaces per user, each at its own URL (`/<workspace>/…`).
 - Invite teammates by link. Pending invitations also appear in the app for verified emails.
 - Owner / admin / member roles. Owners can change roles, delete the workspace, or delete their account.
-- Bring your own key (BYOK): workspace provider keys are encrypted at rest with AES-256-GCM and only ever shown masked.
 
 **Platform**
 - Drop-in widget: one `<script>` tag, with snippets for HTML, React/Next.js, Shopify and WordPress.
@@ -95,8 +94,7 @@ leadly/
 bun install
 
 # 1. API secrets: copy apps/api/.dev.vars.example → apps/api/.dev.vars and fill in
-#    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY,
-#              SECRETS_ENCRYPTION_KEY (generate with `openssl rand -base64 32`)
+#    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY
 #    Optional: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google sign-in),
 #              LANGCHAIN_TRACING / LANGCHAIN_API_KEY (LangSmith tracing)
 

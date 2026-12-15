@@ -167,27 +167,6 @@ exports.Prisma.VerificationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.OrgLlmCredentialScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  provider: 'provider',
-  label: 'label',
-  ciphertext: 'ciphertext',
-  iv: 'iv',
-  tag: 'tag',
-  maskedSuffix: 'maskedSuffix',
-  isDefault: 'isDefault',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
-exports.Prisma.AgentLlmOverrideScalarFieldEnum = {
-  id: 'id',
-  agentId: 'agentId',
-  credentialId: 'credentialId',
-  createdAt: 'createdAt'
-};
-
 exports.Prisma.OrganizationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -388,16 +367,6 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
-exports.LlmProvider = exports.$Enums.LlmProvider = {
-  openai: 'openai',
-  anthropic: 'anthropic',
-  google: 'google',
-  mistral: 'mistral',
-  groq: 'groq',
-  openrouter: 'openrouter',
-  other: 'other'
-};
-
 exports.MembershipRole = exports.$Enums.MembershipRole = {
   owner: 'owner',
   admin: 'admin',
@@ -408,6 +377,16 @@ exports.AgentIdentityPolicy = exports.$Enums.AgentIdentityPolicy = {
   optional: 'optional',
   required_before_chat: 'required_before_chat',
   identified_only: 'identified_only'
+};
+
+exports.LlmProvider = exports.$Enums.LlmProvider = {
+  openai: 'openai',
+  anthropic: 'anthropic',
+  google: 'google',
+  mistral: 'mistral',
+  groq: 'groq',
+  openrouter: 'openrouter',
+  other: 'other'
 };
 
 exports.KbArticleSource = exports.$Enums.KbArticleSource = {
@@ -449,8 +428,6 @@ exports.Prisma.ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
-  OrgLlmCredential: 'OrgLlmCredential',
-  AgentLlmOverride: 'AgentLlmOverride',
   Organization: 'Organization',
   Membership: 'Membership',
   Invitation: 'Invitation',

@@ -91,7 +91,7 @@ PRs that break these will be asked to change:
 
 1. **The WebSocket protocol is stable.** Add new frame types in `packages/wire`; don't rename or remove existing ones, because embedded widgets depend on them.
 2. **Every non-auth table carries `organizationId`**, and every query is scoped by it.
-3. **BYOK plaintext never leaves the encryption boundary.** Routes return `maskedSuffix` only, and `decryptForOrg` is the single read path.
+3. **LLM keys live only in deployment secrets.** `OPENROUTER_API_KEY` is a wrangler secret; never store provider keys in the database or return them over the API.
 4. **Tool `execute()` functions stay pure-ish.** They mutate DB rows and return JSON. WebSocket broadcasts and workflow triggers belong in the Durable Object.
 5. **Every route validates with a Zod schema** from `packages/schemas`.
 

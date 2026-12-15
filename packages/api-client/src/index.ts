@@ -30,7 +30,6 @@ import type {
 	CreateAgent,
 	CreateInvitation,
 	CreateKbArticle,
-	CreateLlmCredential,
 	CreateOrganization,
 	EndConversation,
 	HumanMessage,
@@ -45,9 +44,7 @@ import type {
 	MyInvitation,
 	Organization,
 	OrganizationWithMembers,
-	OrgLlmCredentialPublic,
 	OrgSlugAvailability,
-	SetAgentCredentialOverride,
 	StartWidgetConversationResponse,
 	StartWidgetSessionResponse,
 	TakeOverResponse,
@@ -425,40 +422,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 					`/api/orgs/${orgId}/analytics/timeseries`,
 					undefined,
 					params,
-				),
-		},
-
-		// ---------- byok ----------
-		byok: {
-			list: (orgId: string) =>
-				request<OrgLlmCredentialPublic[]>(
-					"GET",
-					`/api/orgs/${orgId}/credentials`,
-				),
-			create: (orgId: string, body: CreateLlmCredential) =>
-				request<OrgLlmCredentialPublic>(
-					"POST",
-					`/api/orgs/${orgId}/credentials`,
-					body,
-				),
-			delete: (orgId: string, credentialId: string) =>
-				request<{ success: true }>(
-					"DELETE",
-					`/api/orgs/${orgId}/credentials/${credentialId}`,
-				),
-			setAgentOverride: (
-				agentId: string,
-				body: SetAgentCredentialOverride,
-			) =>
-				request<{ success: true }>(
-					"POST",
-					`/api/agents/${agentId}/credential-override`,
-					body,
-				),
-			clearAgentOverride: (agentId: string) =>
-				request<{ success: true }>(
-					"DELETE",
-					`/api/agents/${agentId}/credential-override`,
 				),
 		},
 

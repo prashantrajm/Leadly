@@ -22,8 +22,7 @@ Declared in `wrangler.jsonc`. The shape lives in `src/types.ts` (`Bindings`).
 |---|---|
 | `DATABASE_URL` | Prisma Accelerate URL with pgvector enabled |
 | `BETTER_AUTH_SECRET` | Better Auth signing key (also signs widget tokens) |
-| `OPENROUTER_API_KEY` | Platform / fallback LLM key |
-| `SECRETS_ENCRYPTION_KEY` | 32-byte base64 root for BYOK envelope encryption |
+| `OPENROUTER_API_KEY` | The OpenRouter key every agent uses for chat, summaries and embeddings |
 | `MEDIA_BUCKET` | R2 bucket for KB uploads |
 | `WIDGET_CACHE` | KV for widget-config caching + per-visitor rate limits |
 | `KB_REEMBED` | Workflow — re-chunks + re-embeds an article |
@@ -37,7 +36,6 @@ Prisma multi-file schema under `prisma/`:
 - `schema.prisma` — generator + datasource + every shared enum
 - `auth.prisma` — Better Auth tables (User / Session / Account / Verification)
 - `domain.prisma` — Org / Membership / Agent / KbArticle / KbChunk / Visitor / Lead / Conversation / Turn / DailyStat
-- `byok.prisma` — OrgLlmCredential / AgentLlmOverride
 
 ```bash
 bun run migrate         # prisma migrate dev (creates a new migration)
@@ -111,13 +109,6 @@ Conversations (inbox)
 Analytics
   GET    /api/agents/:agentId/analytics/summary          windowDays 1..90         [agent-access]
   GET    /api/agents/:agentId/analytics/timeseries       windowDays 1..90         [agent-access]
-
-BYOK
-  GET    /api/orgs/:orgId/credentials                    list (masked only)       [member]
-  POST   /api/orgs/:orgId/credentials                    store new                [admin]
-  DELETE /api/orgs/:orgId/credentials/:id                delete                   [admin]
-  POST   /api/agents/:agentId/credential-override        set per-agent            [agent-access]
-  DELETE /api/agents/:agentId/credential-override        clear                    [agent-access]
 ```
 
 ## WebSocket protocol
