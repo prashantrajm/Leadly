@@ -21,6 +21,7 @@ import type {
 	Agent,
 	AnalyticsSummary,
 	AnalyticsTimeseries,
+	AuthProviders,
 	CaptureLead,
 	Conversation,
 	ConversationListItem,
@@ -118,6 +119,9 @@ export function createLeadlyClient(opts: ClientOptions) {
 	}
 
 	return {
+		// ---------- auth providers (public) ----------
+		authProviders: () => request<AuthProviders>("GET", "/api/auth-providers"),
+
 		// ---------- orgs ----------
 		orgs: {
 			list: () => request<Organization[]>("GET", "/api/orgs"),

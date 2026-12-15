@@ -3,6 +3,7 @@ import { authMiddleware } from "../middleware/auth";
 import type { AppEnv } from "../types";
 import { agentsApp, orgAgentsApp } from "./agents";
 import { analyticsApp, orgAnalyticsApp } from "./analytics";
+import { authProvidersApp } from "./auth-providers";
 import {
 	agentConversationsApp,
 	conversationsApp,
@@ -32,6 +33,7 @@ apiApp.get("/health", (c) => {
 // what the iframe on a customer's site calls; the conversation WS upgrade
 // is what the widget connects to after it has a conversationId.
 apiApp.route("/widget", widgetApp);
+apiApp.route("/auth-providers", authProvidersApp);
 apiApp.route("/conversations", conversationsApp);
 
 // Authenticated route groups. authMiddleware runs at the mount so each child

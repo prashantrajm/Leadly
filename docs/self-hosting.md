@@ -55,12 +55,11 @@ bunx wrangler deploy --minify
 cd apps/web
 VITE_API_URL="https://<your-api-host>/api" \
 VITE_WIDGET_LOADER_URL="https://<your-dashboard-host>/loader.js" \
-VITE_GOOGLE_SIGN_IN=false \
 bun run build
 bunx wrangler deploy
 ```
 
-Set `VITE_GOOGLE_SIGN_IN=true` only if you configured the Google secrets.
+The sign-in page shows "Continue with Google" automatically when the API has `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` set.
 
 ## 5. Claim your workspace
 
