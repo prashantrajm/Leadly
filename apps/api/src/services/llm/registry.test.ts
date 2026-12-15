@@ -27,11 +27,21 @@ test("the registry exposes the existing 1536-dimensional embedding model", () =>
 
 test("missing or blank secrets never register a provider", () => {
 	for (const key of [undefined, "", "  "]) {
-		const registry = createRegistry({ OPENROUTER_API_KEY: key });
-		expect(() => registry.languageModel("openrouter:example")).toThrow(
+		expect(() => createRegistry({ OPENROUTER_API_KEY: key })).toThrow(
+			`No LLM provider configured. Set at least one deployment secret: ${providers.map((p) => p.envKey).join(", ")}.`,
+		);
+	}
+});
+
+test("each provider can be the only configured provider", () => {
+	for (const provider of providers) {
+		const registry = createRegistry({ [provider.envKey]: "test-only" });
+		const id = `${provider.id}:${provider.defaultModel}` as const;
+		expect(registry.languageModel(id).modelId).toBe(provider.defaultModel);
+		expect(() => registry.languageModel("missing:example")).toThrow(
 			"No such provider",
 		);
-		expect(() => registry.embeddingModel("openrouter:example")).toThrow(
+		expect(() => registry.embeddingModel("missing:example")).toThrow(
 			"No such provider",
 		);
 	}

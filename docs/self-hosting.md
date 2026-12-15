@@ -1,12 +1,12 @@
 # Self-hosting Leadly
 
-Each deployment of Leadly runs one workspace for one organization. You bring your own Cloudflare account, Postgres database and OpenRouter key; there is no paid tier and nothing phones home.
+Each deployment of Leadly runs one workspace for one organization. You bring your own Cloudflare account, Postgres database and LLM provider keys; there is no paid tier and nothing phones home.
 
 ## What you need
 
 - A [Cloudflare](https://dash.cloudflare.com) account (Workers, Durable Objects, Workflows, KV, R2)
 - A Postgres database with the `vector` extension, reachable through a Prisma Accelerate URL (Prisma Postgres works; see [prisma-postgress-in-cloudflare.md](prisma-postgress-in-cloudflare.md))
-- An [OpenRouter](https://openrouter.ai/keys) API key. Every agent uses it for chat, summaries and embeddings.
+- At least one API key from [OpenRouter](https://openrouter.ai/keys), [OpenAI](https://platform.openai.com/api-keys) or [Anthropic](https://console.anthropic.com/settings/keys). For knowledge-base search, include OpenRouter or OpenAI.
 - [Bun](https://bun.sh) on the machine you deploy from
 
 ## 1. Create the Cloudflare resources
@@ -28,9 +28,17 @@ Secrets (`bunx wrangler secret put <NAME>` from `apps/api`):
 |---|---|
 | `DATABASE_URL` | Your Prisma Accelerate URL |
 | `BETTER_AUTH_SECRET` | A long random string (`openssl rand -base64 32`). Also signs widget tokens. |
-| `OPENROUTER_API_KEY` | Your OpenRouter key |
+| `OPENROUTER_API_KEY` | OpenRouter chat, summaries and embeddings |
+| `OPENAI_API_KEY` | OpenAI chat, summaries and embeddings |
+| `ANTHROPIC_API_KEY` | Anthropic chat and summaries only |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional, for Google sign-in |
 | `LANGCHAIN_API_KEY` | Optional, for LangSmith tracing |
+
+**Set at least one provider secret.** For example, run `bunx wrangler secret put OPENAI_API_KEY` and paste the key at the prompt. For local development, copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and leave unused keys blank. If all keys are missing or blank, the first request that builds the LLM registry fails with `No LLM provider configured`. Keys belong only in deployment secrets, never in the database, dashboard or API responses.
+
+**Knowledge-base embeddings are deployment-wide**, independent of each agent's chat provider. Leadly uses OpenRouter when its key is set, otherwise direct OpenAI. This is a configuration choice, not a retry on provider errors. Both routes use `text-embedding-3-small` (`openai/text-embedding-3-small` on OpenRouter) at **1536 dimensions** to match the pgvector column and index. With only Anthropic configured, chat and summaries work but KB indexing and semantic search are unavailable. Add either embedding provider to use the KB with Anthropic chat.
+
+To extend the catalog, see [Adding a provider](adding-a-provider.md).
 
 Plain variables (Cloudflare dashboard → the `leadly-api` Worker → Settings → Variables; they survive deploys):
 
