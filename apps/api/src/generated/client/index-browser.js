@@ -379,16 +379,6 @@ exports.AgentIdentityPolicy = exports.$Enums.AgentIdentityPolicy = {
   identified_only: 'identified_only'
 };
 
-exports.LlmProvider = exports.$Enums.LlmProvider = {
-  openai: 'openai',
-  anthropic: 'anthropic',
-  google: 'google',
-  mistral: 'mistral',
-  groq: 'groq',
-  openrouter: 'openrouter',
-  other: 'other'
-};
-
 exports.KbArticleSource = exports.$Enums.KbArticleSource = {
   manual: 'manual',
   upload: 'upload'

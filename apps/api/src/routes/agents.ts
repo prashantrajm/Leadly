@@ -11,6 +11,7 @@ import { slugify } from "@leadly/utils";
 import { requireAgentAccess, requireOrgMember } from "../middleware/org";
 import { getPrisma } from "../lib/prisma";
 import { parseLeadFields } from "../services/lead-capture";
+import { configuredProviders } from "../services/llm/providers";
 import { invalidateWidgetConfigCache } from "./widget";
 import type { AppEnv } from "../types";
 
@@ -88,6 +89,11 @@ const createAgentRoute = createRoute({
 orgAgentsApp.openapi(createAgentRoute, async (c) => {
 	const { orgId } = c.req.valid("param");
 	const input = c.req.valid("json");
+	const configured = configuredProviders(c.env);
+	const provider = input.defaultProvider
+		? configured.find((p) => p.id === input.defaultProvider)
+		: configured[0];
+	if (!provider) return c.json(providerError(input.defaultProvider), 400);
 	const prisma = getPrisma(c.env.DATABASE_URL);
 
 	const slug = await pickAvailableAgentSlug(
@@ -106,12 +112,8 @@ orgAgentsApp.openapi(createAgentRoute, async (c) => {
 			...(input.identityPolicy !== undefined && {
 				identityPolicy: input.identityPolicy,
 			}),
-			...(input.defaultProvider !== undefined && {
-				defaultProvider: input.defaultProvider,
-			}),
-			...(input.defaultModel !== undefined && {
-				defaultModel: input.defaultModel,
-			}),
+			defaultProvider: provider.id,
+			defaultModel: input.defaultModel ?? provider.defaultModel,
 			...(input.systemPromptOverlay !== undefined && {
 				systemPromptOverlay: input.systemPromptOverlay,
 			}),
@@ -214,6 +216,14 @@ const patchAgentRoute = createRoute({
 agentsApp.openapi(patchAgentRoute, async (c) => {
 	const { agentId } = c.req.valid("param");
 	const patch = c.req.valid("json");
+	const id = patch.defaultProvider;
+	if (id !== undefined) {
+		const provider = configuredProviders(c.env).find((p) => p.id === id);
+		if (!provider) return c.json(providerError(id), 400);
+		if (id !== c.get("agent").defaultProvider) {
+			patch.defaultModel ??= provider.defaultModel;
+		}
+	}
 	const prisma = getPrisma(c.env.DATABASE_URL);
 	const updated = await prisma.agent.update({
 		where: { id: agentId },
@@ -268,6 +278,14 @@ agentsApp.openapi(deleteAgentRoute, async (c) => {
 
 // ---------- helpers ----------
 
+function providerError(id?: string) {
+	return {
+		error: id
+			? `Provider "${id}" is not configured on this deployment.`
+			: "No LLM provider is configured on this deployment.",
+	};
+}
+
 function toWire(a: {
 	id: string;
 	organizationId: string;
@@ -276,14 +294,7 @@ function toWire(a: {
 	greeting: string;
 	accentColor: string;
 	identityPolicy: "optional" | "required_before_chat" | "identified_only";
-	defaultProvider:
-		| "openai"
-		| "anthropic"
-		| "google"
-		| "mistral"
-		| "groq"
-		| "openrouter"
-		| "other";
+	defaultProvider: string;
 	defaultModel: string;
 	systemPromptOverlay: string | null;
 	fallbackMessage: string;

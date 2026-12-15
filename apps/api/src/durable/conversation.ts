@@ -25,6 +25,7 @@ import {
 	buildHistory,
 	runTurn,
 } from "../services/agent-loop";
+import { LlmProvider } from "@leadly/schemas";
 import { resolveChatModel } from "../services/llm/registry";
 import { ReplyStream } from "../services/natural-messaging";
 import { retrieveForQuery } from "../lib/retrieval";
@@ -382,6 +383,7 @@ export class ConversationDO extends DurableObject<Bindings> {
 				systemPromptOverlay: string | null;
 				fallbackMessage: string;
 				defaultModel: string;
+				defaultProvider: string;
 				identityPolicy:
 					| "optional"
 					| "required_before_chat"
@@ -410,6 +412,7 @@ export class ConversationDO extends DurableObject<Bindings> {
 						systemPromptOverlay: true,
 						fallbackMessage: true,
 						defaultModel: true,
+						defaultProvider: true,
 						identityPolicy: true,
 						naturalMessaging: true,
 						leadCaptureEnabled: true,
@@ -536,6 +539,7 @@ export class ConversationDO extends DurableObject<Bindings> {
 			const { model, provider } = resolveChatModel(
 				this.env,
 				loaded.agent.defaultModel,
+				LlmProvider.parse(loaded.agent.defaultProvider),
 			);
 			const result = await runTurn({
 				model,

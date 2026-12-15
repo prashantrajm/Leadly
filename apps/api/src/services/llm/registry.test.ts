@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
+import { LlmProvider } from "@leadly/schemas";
 import { openRouter, providers } from "./providers";
 import { createRegistry, resolveChatModel } from "./registry";
 
 const env = { OPENROUTER_API_KEY: "test-only" };
 
 test("catalog ids are unique and defaults are suggested", () => {
+	expect(providers.map((p) => p.id)).toEqual(LlmProvider.options);
 	expect(new Set(providers.map((p) => p.id)).size).toBe(providers.length);
 	for (const provider of providers) {
 		expect(provider.suggestedModels).toContain(provider.defaultModel);
