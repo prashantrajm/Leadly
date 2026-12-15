@@ -5,6 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SaveIcon, SpinnerIcon } from "@/components/icons";
 import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
+import { ModelPicker } from "@/components/dashboard/model-picker";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -279,6 +280,7 @@ function GeneralTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 										<div
 											className="size-10 shrink-0 rounded-md border border-border"
 											style={{ backgroundColor: accent }}
+											role="img"
 											aria-label={`Preview of ${accent}`}
 										/>
 										<FormControl>
@@ -459,7 +461,7 @@ function PersonaTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Model — OpenRouter model id
+// Model
 // ---------------------------------------------------------------------------
 
 function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
@@ -478,6 +480,7 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 		mutationFn: (body: UpdateAgent) => api.agents.update(agentId, body),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["agent", agentId] });
+			queryClient.invalidateQueries({ queryKey: ["agents"] });
 			form.reset(form.getValues());
 		},
 	});
@@ -487,7 +490,7 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 			<PageSectionHeader>
 				<PageSectionTitle>Default model</PageSectionTitle>
 				<PageSectionDescription>
-					The OpenRouter model this agent uses for every turn.
+					The provider and model used for chat and conversation summaries.
 				</PageSectionDescription>
 			</PageSectionHeader>
 			<PageSectionContent>
@@ -496,27 +499,13 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 						onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
 						className="space-y-5"
 					>
-						<FormField
-							control={form.control}
-							name="defaultModel"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel>Model id</FormLabel>
-									<FormControl>
-										<Input
-											className="font-mono"
-											placeholder="tencent/hy3-preview:free"
-											{...field}
-											value={field.value ?? ""}
-										/>
-									</FormControl>
-									<FormDescription>
-										The full OpenRouter id (org/model:variant), as listed on
-										openrouter.ai/models.
-									</FormDescription>
-									<FormMessage />
-								</FormItem>
-							)}
+						<ModelPicker
+							defaultProvider={form.watch("defaultProvider") ?? agent.defaultProvider}
+							defaultModel={form.watch("defaultModel") ?? ""}
+							onChange={({ defaultProvider, defaultModel }) => {
+								form.setValue("defaultProvider", defaultProvider, { shouldDirty: true });
+								form.setValue("defaultModel", defaultModel, { shouldDirty: true });
+							}}
 						/>
 
 						{mutation.isError && <ErrorRow err={mutation.error} />}
@@ -524,7 +513,7 @@ function ModelTab({ agent, agentId }: { agent: Agent; agentId: string }) {
 						<div className="flex justify-end">
 							<SaveButton
 								pending={mutation.isPending}
-								disabled={!form.formState.isDirty}
+								disabled={!form.formState.isDirty || !form.watch("defaultModel")?.trim()}
 							/>
 						</div>
 					</form>
