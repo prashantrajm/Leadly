@@ -1,5 +1,11 @@
 import { createProviderRegistry } from "ai";
-import { openAI, openRouter, type ProviderEnv, providers } from "./providers";
+import {
+	embeddingWarning,
+	openAI,
+	openRouter,
+	type ProviderEnv,
+	providers,
+} from "./providers";
 
 export function getEmbeddingSource(env: ProviderEnv) {
 	if (env[openRouter.envKey]?.trim()) return openRouter.id;
@@ -7,7 +13,16 @@ export function getEmbeddingSource(env: ProviderEnv) {
 	return null;
 }
 
+let warnedAboutEmbeddings = false;
+
 export function createRegistry(env: ProviderEnv) {
+	if (!warnedAboutEmbeddings) {
+		const warning = embeddingWarning(env);
+		if (warning) {
+			console.warn(warning);
+			warnedAboutEmbeddings = true;
+		}
+	}
 	const configured = providers.flatMap((provider) => {
 		const key = env[provider.envKey]?.trim();
 		return key ? [[provider.id, provider.create(key)] as const] : [];
