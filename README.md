@@ -11,11 +11,13 @@
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-[Features](#features) · [Quick start](#quick-start) · [Embed the widget](#embed-the-widget) · [Architecture](./docs/v1-design.md) · [Contributing](#contributing)
+[Features](#features) · [Quick start](#quick-start) · [Self-hosting](./docs/self-hosting.md) · [Embed the widget](#embed-the-widget) · [Architecture](./docs/v1-design.md) · [Contributing](#contributing)
 
 </div>
 
 ---
+
+Leadly is free and self-hosted: you deploy it to your own Cloudflare account with your own database and OpenRouter key, and each deployment runs one workspace for your organization. There is no paid tier.
 
 ## Features
 
@@ -115,7 +117,7 @@ Open http://localhost:3000, sign up with your `LEADLY_ADMIN_EMAIL`, and create y
 
 ### Deploying
 
-Point `apps/api/wrangler.jsonc` at your own KV namespace ID and R2 bucket. Set the secrets with `npx wrangler secret put <NAME>`, then run `bun build:api`. Plaintext Worker vars set in the Cloudflare dashboard are kept across deploys (`keep_vars`).
+See [docs/self-hosting.md](docs/self-hosting.md) for the full guide: Cloudflare resources, secrets, migrations, deploying the API and dashboard, and claiming your workspace.
 
 ## Embed the widget
 
