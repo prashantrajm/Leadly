@@ -6,6 +6,12 @@ export function createRegistry(env: ProviderEnv) {
 		const key = env[provider.envKey]?.trim();
 		return key ? [[provider.id, provider.create(key)] as const] : [];
 	});
+	if (configured.length === 0) {
+		const keys = providers.map((provider) => provider.envKey).join(", ");
+		throw new Error(
+			`No LLM provider configured. Set at least one deployment secret: ${keys}.`,
+		);
+	}
 	return createProviderRegistry(Object.fromEntries(configured));
 }
 
