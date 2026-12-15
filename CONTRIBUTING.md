@@ -102,7 +102,6 @@ PRs that break these will be asked to change:
 | Prisma schema | Edit `apps/api/prisma/*.prisma`, run `bun run --filter=api migrate`, then **re-add the HNSW index** in the generated migration (idempotent `DROP INDEX IF EXISTS` + `CREATE INDEX IF NOT EXISTS ... USING hnsw ("embedding" vector_cosine_ops)`). Prisma's drift detection drops it otherwise. |
 | New REST route | Copy a sibling in `apps/api/src/routes/`, add the schema in `packages/schemas`, mount it in `routes/index.ts`. |
 | New agent tool | Register it in `apps/api/src/services/system-tools.ts` and wire it in `apps/api/src/durable/conversation.ts`. |
-| New top-level marketing page | Add the route **and** add its path to `RESERVED_ORG_SLUGS` in `packages/schemas/src/org.ts`. A web test fails otherwise. |
 | New workflow or cron | See the table in `CLAUDE.md`. Both need registering in `wrangler.jsonc`. |
 
 ## Pull requests

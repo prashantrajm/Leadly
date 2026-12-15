@@ -52,7 +52,7 @@
 leadly/
 ├── apps/
 │   ├── api/              Cloudflare Worker — Hono + Durable Objects + Prisma
-│   ├── web/              Dashboard + marketing site + widget loader — Vite + React 19 + TanStack Router/Query
+│   ├── web/              Dashboard + widget loader — Vite + React 19 + TanStack Router/Query
 │   └── native/           Expo (out of v1 scope, kept)
 ├── packages/
 │   ├── schemas/          Zod schemas — single source of truth for API contracts

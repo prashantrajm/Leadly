@@ -1,0 +1,209 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+	UpdateOrganizationSchema,
+	type Organization,
+	type UpdateOrganization,
+} from "@leadly/schemas";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { SaveIcon, SpinnerIcon } from "@/components/icons";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+	Page,
+	PageContent,
+	PageSection,
+	PageSectionDescription,
+	PageSectionHeader,
+	PageSectionTitle,
+	PageToolbar,
+} from "@/components/ui/page";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+	SettingsCard,
+	SettingsCardFooter,
+	SettingsRow,
+	SettingsRowControl,
+	SettingsRowDescription,
+	SettingsRowLabel,
+	SettingsRowTitle,
+} from "@/components/ui/settings";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MembersSettings } from "@/components/dashboard/members-settings";
+import { useCurrentOrg } from "@/hooks/use-current-org";
+import { api, LeadlyApiError } from "@/lib/api";
+
+export const Route = createFileRoute("/_app/settings/")({
+	component: OrgSettings,
+});
+
+function OrgSettings() {
+	const { currentOrg, isLoading } = useCurrentOrg();
+
+	if (isLoading) {
+		return (
+			<Page>
+				<PageContent width="narrow">
+					<Skeleton className="h-72 rounded-xl" />
+				</PageContent>
+			</Page>
+		);
+	}
+
+	if (!currentOrg) {
+		return (
+			<Page>
+				<PageContent width="narrow">
+					<p className="text-sm text-muted-foreground">No organization.</p>
+				</PageContent>
+			</Page>
+		);
+	}
+
+	return (
+		<Page>
+			<Tabs defaultValue="general" className="flex-1 gap-0">
+				<PageToolbar>
+					<TabsList>
+						<TabsTrigger value="general">General</TabsTrigger>
+						<TabsTrigger value="members">Members</TabsTrigger>
+					</TabsList>
+				</PageToolbar>
+
+				<PageContent width="narrow">
+					<TabsContent value="general">
+						<GeneralTab orgId={currentOrg.id} />
+					</TabsContent>
+					<TabsContent value="members">
+						<MembersSettings orgId={currentOrg.id} />
+					</TabsContent>
+				</PageContent>
+			</Tabs>
+		</Page>
+	);
+}
+
+// ---------------------------------------------------------------------------
+// General — name
+// ---------------------------------------------------------------------------
+
+function GeneralTab({ orgId }: { orgId: string }) {
+	const queryClient = useQueryClient();
+	const q = useQuery({
+		queryKey: ["org", orgId],
+		queryFn: () => api.orgs.get(orgId),
+	});
+
+	const form = useForm<UpdateOrganization>({
+		resolver: zodResolver(UpdateOrganizationSchema),
+		defaultValues: { name: "" },
+	});
+
+	useEffect(() => {
+		if (q.data) form.reset({ name: q.data.name });
+	}, [q.data, form]);
+
+	const mutation = useMutation({
+		mutationFn: (body: UpdateOrganization) => api.orgs.update(orgId, body),
+		onSuccess: (updated) => {
+			queryClient.setQueryData<Organization[]>(["orgs"], (orgs) =>
+				orgs?.map((o) => (o.id === updated.id ? updated : o)),
+			);
+			queryClient.invalidateQueries({ queryKey: ["org", orgId] });
+			queryClient.invalidateQueries({ queryKey: ["orgs"] });
+			form.reset(form.getValues());
+		},
+	});
+
+	if (q.isLoading) return <Skeleton className="h-72 rounded-xl" />;
+	if (q.isError || !q.data) return <ErrorRow err={q.error} />;
+
+	return (
+		<PageSection variant="grouped">
+			<PageSectionHeader>
+				<PageSectionTitle>General</PageSectionTitle>
+				<PageSectionDescription>
+					How the workspace appears in the dashboard.
+				</PageSectionDescription>
+			</PageSectionHeader>
+			<Form {...form}>
+				<form onSubmit={form.handleSubmit((v) => mutation.mutate(v))}>
+					<SettingsCard>
+						<FormField
+							control={form.control}
+							name="name"
+							render={({ field }) => (
+								<FormItem asChild>
+									<SettingsRow>
+										<SettingsRowLabel>
+											<SettingsRowTitle asChild>
+												<FormLabel>Name</FormLabel>
+											</SettingsRowTitle>
+											<SettingsRowDescription>
+												Shown in the sidebar and on invitations.
+											</SettingsRowDescription>
+										</SettingsRowLabel>
+										<SettingsRowControl>
+											<FormControl>
+												<Input
+													placeholder="Acme, Inc."
+													{...field}
+													value={field.value ?? ""}
+												/>
+											</FormControl>
+											<FormMessage />
+										</SettingsRowControl>
+									</SettingsRow>
+								</FormItem>
+							)}
+						/>
+						<SettingsCardFooter>
+							{mutation.isError && (
+								<div className="mr-auto">
+									<ErrorRow err={mutation.error} />
+								</div>
+							)}
+							<Button
+								variant="accent"
+								type="submit"
+								size="sm"
+								disabled={!form.formState.isDirty || mutation.isPending}
+							>
+								{mutation.isPending ? (
+									<SpinnerIcon className="animate-spin" />
+								) : (
+									<SaveIcon />
+								)}
+								Save changes
+							</Button>
+						</SettingsCardFooter>
+					</SettingsCard>
+				</form>
+			</Form>
+		</PageSection>
+	);
+}
+
+// ---------------------------------------------------------------------------
+
+function ErrorRow({ err }: { err: unknown }) {
+	return (
+		<p className="text-sm text-destructive">
+			{err instanceof LeadlyApiError
+				? `API ${err.status}: ${err.bodyText.slice(0, 200) || err.message}`
+				: err instanceof Error
+					? err.message
+					: "Action failed."}
+		</p>
+	);
+}

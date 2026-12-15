@@ -28,7 +28,7 @@ export function useMyInvitations() {
 			);
 			queryClient.invalidateQueries({ queryKey: ["orgs"] });
 			queryClient.invalidateQueries({ queryKey: myInvitationsKey });
-			navigate({ to: "/$orgSlug", params: { orgSlug: org.slug } });
+			navigate({ to: "/" });
 		},
 		onError: () =>
 			queryClient.invalidateQueries({ queryKey: myInvitationsKey }),

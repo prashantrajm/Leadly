@@ -52,7 +52,7 @@ function InvitePage() {
 			);
 			queryClient.invalidateQueries({ queryKey: ["orgs"] });
 			queryClient.invalidateQueries({ queryKey: ["my-invitations"] });
-			navigate({ to: "/$orgSlug", params: { orgSlug: org.slug } });
+			navigate({ to: "/" });
 		},
 	});
 
@@ -92,7 +92,7 @@ function InvitePage() {
 			variant="accent"
 			asChild
 		>
-			<Link to="/$orgSlug" params={{ orgSlug: inv.organization.slug }}>
+			<Link to="/">
 				Open {inv.organization.name}
 			</Link>
 		</Button>
@@ -203,7 +203,7 @@ function Shell({ title, children }: { title?: string; children: ReactNode }) {
 function HomeButton() {
 	return (
 		<Button asChild variant="outline">
-			<Link to="/dashboard">Go to your dashboard</Link>
+			<Link to="/">Go to your dashboard</Link>
 		</Button>
 	);
 }

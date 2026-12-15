@@ -5,14 +5,14 @@ describe("postAuthPath", () => {
 	it.each([
 		["/acme/inbox", "/acme/inbox"],
 		["/dashboard/leads?agent=a1", "/dashboard/leads?agent=a1"],
-		[undefined, "/dashboard"],
-		["", "/dashboard"],
-		["acme/inbox", "/dashboard"],
-		["//evil.com", "/dashboard"],
-		["/\\evil.com", "/dashboard"],
-		["https://evil.com", "/dashboard"],
-		["/auth", "/dashboard"],
-		[42, "/dashboard"],
+		[undefined, "/"],
+		["", "/"],
+		["acme/inbox", "/"],
+		["//evil.com", "/"],
+		["/\\evil.com", "/"],
+		["https://evil.com", "/"],
+		["/auth", "/"],
+		[42, "/"],
 	])("%j → %s", (input, expected) => {
 		expect(postAuthPath(input)).toBe(expected);
 	});

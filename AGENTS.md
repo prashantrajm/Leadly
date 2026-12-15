@@ -60,8 +60,8 @@ docs/
 | Tweaking the live conversation logic | `apps/api/src/durable/conversation.ts` — `runUserTurn` is the per-turn flow |
 | Adding a workflow | `apps/api/src/workflows/<name>.ts`, export from `src/index.ts`, register in `wrangler.jsonc` |
 | Adding a cron | `apps/api/src/crons/<name>.ts`, dispatch in `src/index.ts` `scheduled()`, add to `triggers.crons` |
-| Touching auth | `apps/api/src/lib/auth.ts` (Better Auth config + post-create hook) |
-| Adding a dashboard page | `apps/web/src/routes/dashboard.tsx` is the reference (TanStack Query + zodResolver) |
+| Touching auth | `apps/api/src/lib/auth.ts` (Better Auth config) + `apps/api/src/lib/instance.ts` (invite-only sign-up, admin claims the single workspace) |
+| Adding a dashboard page | `apps/web/src/routes/_app/` — a pathless layout, so the app lives at the root (`/inbox`, `/agents/…`) |
 
 ## Tests, in one place
 

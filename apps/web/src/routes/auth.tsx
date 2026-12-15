@@ -57,6 +57,10 @@ const signUpSchema = z.object({
 	password: z.string().min(8, "At least 8 characters"),
 });
 
+// Matches the API: Google sign-in only works when the API has
+// GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET set.
+const GOOGLE_SIGN_IN = import.meta.env.VITE_GOOGLE_SIGN_IN === "true";
+
 function AuthPage() {
 	return (
 		<div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
@@ -91,15 +95,9 @@ function VisualPane() {
 
 				<FauxChat />
 
-				<div className="max-w-sm">
-					<p className="text-sm leading-relaxed text-muted-foreground">
-						"Drop a script on the site, write five articles. By Tuesday we
-						stopped getting the same shipping question for the tenth time."
-					</p>
-					<div className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
-						— Maya P., Northbeam
-					</div>
-				</div>
+				<p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+					Open-source AI support for your website.
+				</p>
 			</div>
 		</div>
 	);
@@ -174,20 +172,24 @@ function FormPane() {
 					<p className="mt-2 text-sm text-muted-foreground">
 						{tab === "signin"
 							? "Sign in to continue to your dashboard."
-							: "Five-minute setup, free during preview."}
+							: "Use the admin email for this deployment, or the email you were invited with."}
 					</p>
 				</div>
 
 				<div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-					<GoogleButton />
+					{GOOGLE_SIGN_IN && (
+						<>
+							<GoogleButton />
 
-					<div className="my-6 flex items-center gap-3">
-						<div className="h-px flex-1 bg-border" />
-						<span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-							or with email
-						</span>
-						<div className="h-px flex-1 bg-border" />
-					</div>
+							<div className="my-6 flex items-center gap-3">
+								<div className="h-px flex-1 bg-border" />
+								<span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+									or with email
+								</span>
+								<div className="h-px flex-1 bg-border" />
+							</div>
+						</>
+					)}
 
 					<Tabs
 						value={tab}
@@ -206,23 +208,6 @@ function FormPane() {
 					</Tabs>
 				</div>
 
-				<p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
-					By continuing you agree to our{" "}
-					<Link
-						to="/terms-and-conditions"
-						className="text-foreground underline-offset-4 hover:underline"
-					>
-						Terms of Service
-					</Link>{" "}
-					and{" "}
-					<Link
-						to="/privacy-policy"
-						className="text-foreground underline-offset-4 hover:underline"
-					>
-						Privacy Policy
-					</Link>
-					.
-				</p>
 			</div>
 		</div>
 	);

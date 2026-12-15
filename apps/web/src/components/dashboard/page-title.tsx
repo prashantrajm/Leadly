@@ -2,7 +2,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { ChevronRightIcon } from "@/components/icons";
 import { useOrgAgents } from "@/hooks/use-org-agents";
 
-// Top-level app pages, keyed by the first segment after /<orgSlug>.
+// Top-level app pages, keyed by the first path segment.
 const SECTION_TITLES: Record<string, string> = {
 	"": "Overview",
 	inbox: "Inbox",
@@ -57,8 +57,8 @@ export function titleFor(
 	pathname: string,
 	agentName: (agentId: string) => string | undefined,
 ): string[] {
-	// "/<orgSlug>/agents/abc/knowledge/new" → section, id, page, sub
-	const [, section = "", id, page, sub] = pathname.split("/").filter(Boolean);
+	// "/agents/abc/knowledge/new" → section, id, page, sub
+	const [section = "", id, page, sub] = pathname.split("/").filter(Boolean);
 
 	if (section === "inbox" && id) return ["Inbox", "Conversation"];
 	if (section === "settings" && id === "profile")
