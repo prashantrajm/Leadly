@@ -30,8 +30,6 @@ import type {
 	CreateAgent,
 	CreateInvitation,
 	CreateKbArticle,
-	CreateLlmCredential,
-	CreateOrganization,
 	EndConversation,
 	HumanMessage,
 	InboxCounts,
@@ -45,9 +43,6 @@ import type {
 	MyInvitation,
 	Organization,
 	OrganizationWithMembers,
-	OrgLlmCredentialPublic,
-	OrgSlugAvailability,
-	SetAgentCredentialOverride,
 	StartWidgetConversationResponse,
 	StartWidgetSessionResponse,
 	TakeOverResponse,
@@ -126,8 +121,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 		// ---------- orgs ----------
 		orgs: {
 			list: () => request<Organization[]>("GET", "/api/orgs"),
-			create: (body: CreateOrganization) =>
-				request<Organization>("POST", "/api/orgs", body),
 			get: (orgId: string) =>
 				request<OrganizationWithMembers>("GET", `/api/orgs/${orgId}`),
 			update: (orgId: string, body: UpdateOrganization) =>
@@ -137,13 +130,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 					"POST",
 					`/api/orgs/${orgId}/members`,
 					body,
-				),
-			slugAvailability: (slug: string) =>
-				request<OrgSlugAvailability>(
-					"GET",
-					"/api/org-slugs/availability",
-					undefined,
-					{ slug },
 				),
 			removeMember: (orgId: string, userId: string) =>
 				request<{ success: true }>(
@@ -156,8 +142,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 					`/api/orgs/${orgId}/members/${userId}`,
 					body,
 				),
-			delete: (orgId: string) =>
-				request<{ success: true }>("DELETE", `/api/orgs/${orgId}`),
 		},
 
 		// ---------- invitations ----------
@@ -425,40 +409,6 @@ export function createLeadlyClient(opts: ClientOptions) {
 					`/api/orgs/${orgId}/analytics/timeseries`,
 					undefined,
 					params,
-				),
-		},
-
-		// ---------- byok ----------
-		byok: {
-			list: (orgId: string) =>
-				request<OrgLlmCredentialPublic[]>(
-					"GET",
-					`/api/orgs/${orgId}/credentials`,
-				),
-			create: (orgId: string, body: CreateLlmCredential) =>
-				request<OrgLlmCredentialPublic>(
-					"POST",
-					`/api/orgs/${orgId}/credentials`,
-					body,
-				),
-			delete: (orgId: string, credentialId: string) =>
-				request<{ success: true }>(
-					"DELETE",
-					`/api/orgs/${orgId}/credentials/${credentialId}`,
-				),
-			setAgentOverride: (
-				agentId: string,
-				body: SetAgentCredentialOverride,
-			) =>
-				request<{ success: true }>(
-					"POST",
-					`/api/agents/${agentId}/credential-override`,
-					body,
-				),
-			clearAgentOverride: (agentId: string) =>
-				request<{ success: true }>(
-					"DELETE",
-					`/api/agents/${agentId}/credential-override`,
 				),
 		},
 

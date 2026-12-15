@@ -38,7 +38,7 @@ Please include:
 Areas we're especially interested in:
 
 - **Multi-tenant isolation:** reading or modifying another workspace's agents, conversations, leads, knowledge base or members.
-- **BYOK key handling:** any path that exposes plaintext provider keys outside `decryptForOrg`, or weaknesses in the AES-256-GCM envelope encryption.
+- **Secret handling:** any path that exposes `OPENROUTER_API_KEY` or other deployment secrets to the dashboard, widget, or logs.
 - **Widget tokens and WebSocket auth:** forging or replaying tokens, or joining or observing a conversation you shouldn't.
 - **Authentication and invitations:** session handling, invitation token abuse, role escalation (member → admin → owner).
 - **Prompt-injection paths** that make an agent leak other tenants' data or system configuration, or take tool actions it shouldn't.

@@ -74,18 +74,6 @@ export const UpdateOrganizationSchema = z
 	.openapi("UpdateOrganization");
 export type UpdateOrganization = z.infer<typeof UpdateOrganizationSchema>;
 
-// Live "is this workspace URL free?" check for the create / rename forms.
-// When unavailable, `suggestion` is a nearby slug that is free.
-export const OrgSlugAvailabilitySchema = z
-	.object({
-		slug: z.string(),
-		available: z.boolean(),
-		reason: z.enum(["invalid", "reserved", "taken"]).nullable(),
-		suggestion: z.string().nullable(),
-	})
-	.openapi("OrgSlugAvailability");
-export type OrgSlugAvailability = z.infer<typeof OrgSlugAvailabilitySchema>;
-
 // ---------- Membership ----------
 
 export const MembershipSchema = z

@@ -32,7 +32,7 @@ apps/api/             Cloudflare Worker — the backend
     crons/            Scheduled-handler bodies (idle-reaper, analytics-rollup)
     middleware/       authMiddleware, requireOrgMember, …
     lib/              prisma, embeddings, retrieval, crypto, widget-token, …
-  prisma/             Multi-file schema (auth + domain + byok)
+  prisma/             Multi-file schema (auth + domain)
   scripts/            verify-db.ts, ws-smoke.ts, e2e-smoke.ts
 
 apps/web/             Dashboard — Vite + React + TanStack Router/Query
@@ -60,8 +60,8 @@ docs/
 | Tweaking the live conversation logic | `apps/api/src/durable/conversation.ts` — `runUserTurn` is the per-turn flow |
 | Adding a workflow | `apps/api/src/workflows/<name>.ts`, export from `src/index.ts`, register in `wrangler.jsonc` |
 | Adding a cron | `apps/api/src/crons/<name>.ts`, dispatch in `src/index.ts` `scheduled()`, add to `triggers.crons` |
-| Touching auth | `apps/api/src/lib/auth.ts` (Better Auth config + post-create hook) |
-| Adding a dashboard page | `apps/web/src/routes/dashboard.tsx` is the reference (TanStack Query + zodResolver) |
+| Touching auth | `apps/api/src/lib/auth.ts` (Better Auth config) + `apps/api/src/lib/instance.ts` (invite-only sign-up, admin claims the single workspace) |
+| Adding a dashboard page | `apps/web/src/routes/_app/` — a pathless layout, so the app lives at the root (`/inbox`, `/agents/…`) |
 
 ## Tests, in one place
 
@@ -82,12 +82,12 @@ docs/
 ## Build phase notes (delete when launched)
 
 - v1.0.0.x is **pre-launch**. Dev DB resets are pre-approved (`prisma migrate reset`); see `.agents/` for the personal execution plan.
-- Default chat model during build: `tencent/hy3-preview:free` (free OpenRouter tier). Production picks should be set per-agent or via org BYOK.
+- Default chat model during build: `tencent/hy3-preview:free` (free OpenRouter tier). Production picks should be set per-agent.
 - Phase 7 + Phase 10 + Phase 13 all ran a live OpenRouter round-trip through `scripts/ws-smoke.ts` — that's the canonical "does the whole thing work" gate.
 
 ## When making changes, keep these invariants
 
 - **The WS protocol is stable.** Add new frame types; don't rename. Pinned widget tabs depend on it.
-- **BYOK plaintext never leaves the encryption boundary.** Routes return `maskedSuffix` only; `decryptForOrg` is the single read path.
+- **LLM keys live only in deployment secrets.** `OPENROUTER_API_KEY` is a wrangler secret; never store provider keys in the database or return them over the API.
 - **Every non-auth table carries `organizationId`** so multi-tenant filtering stays trivial. Don't relax that for "convenience."
 - **Tool execute() functions stay pure-ish** — they mutate DB rows and return JSON. WS broadcasts and workflow triggers are the DO's job, not the executor's.

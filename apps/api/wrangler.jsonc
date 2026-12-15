@@ -17,6 +17,8 @@
   // Non-sensitive variables:
   // `BETTER_AUTH_URL`
   // `CORS_ORIGIN`
+  // `LEADLY_ADMIN_EMAIL` (the only email that can sign up without an invitation; becomes owner)
+  // `LEADLY_ORG_NAME` (workspace name, used when the workspace is first created)
   //
   // Sensitive data below MUST be set as secrets using:
   // `npx wrangler secret put BETTER_AUTH_SECRET`
@@ -25,7 +27,6 @@
   // `npx wrangler secret put GOOGLE_CLIENT_ID` (already exists as secret)
   // `npx wrangler secret put OPENROUTER_API_KEY`
   // `npx wrangler secret put LANGCHAIN_API_KEY` (optional LangSmith tracing)
-  // `npx wrangler secret put SECRETS_ENCRYPTION_KEY`  (openssl rand -base64 32)
   //
   // Optional LangSmith tracing var:
   // `LANGCHAIN_TRACING=true`

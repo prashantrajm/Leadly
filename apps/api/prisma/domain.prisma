@@ -11,7 +11,6 @@ model Organization {
   memberships    Membership[]
   invitations    Invitation[]
   agents         Agent[]
-  llmCredentials OrgLlmCredential[]
 
   @@map("organization")
 }
@@ -91,7 +90,6 @@ model Agent {
   visitors            Visitor[]
   leads               Lead[]
   conversations       Conversation[]
-  llmOverride         AgentLlmOverride?
 
   @@unique([organizationId, slug])
   @@index([organizationId])

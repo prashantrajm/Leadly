@@ -30,7 +30,6 @@ import { ReplyStream } from "../services/natural-messaging";
 import { retrieveForQuery } from "../lib/retrieval";
 import { getPrisma } from "../lib/prisma";
 import { configureLangSmith } from "../lib/langsmith";
-import { resolveCredentialForAgent } from "../services/credential-resolver";
 import { asStringRecord } from "../lib/json";
 import { parseLeadFields } from "../services/lead-capture";
 import { buildLiveTools } from "./conversation-tools";
@@ -534,14 +533,8 @@ export class ConversationDO extends DurableObject<Bindings> {
 
 		const startedAt = Date.now();
 		try {
-			// Per-agent override → org default → platform key.
-			const resolved = await resolveCredentialForAgent(
-				this.env,
-				loaded.agentId,
-				loaded.organizationId,
-			);
 			const model = makeOpenRouterModel(
-				resolved.apiKey,
+				this.env.OPENROUTER_API_KEY,
 				loaded.agent.defaultModel,
 			);
 			const result = await runTurn({

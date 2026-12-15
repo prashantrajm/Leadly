@@ -8,7 +8,6 @@
 //   4. Visitor + lead listing
 //   5. Conversation list + detail
 //   6. Analytics summary + timeseries (zero state)
-//   7. BYOK round-trip (store → list → masked-only → delete)
 //
 // Run sequence:
 //   1. (in another terminal) bun run --filter=api dev

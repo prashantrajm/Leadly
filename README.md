@@ -11,11 +11,13 @@
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
 
-[Features](#features) · [Quick start](#quick-start) · [Embed the widget](#embed-the-widget) · [Architecture](./docs/v1-design.md) · [Contributing](#contributing)
+[Features](#features) · [Quick start](#quick-start) · [Self-hosting](./docs/self-hosting.md) · [Embed the widget](#embed-the-widget) · [Architecture](./docs/v1-design.md) · [Contributing](#contributing)
 
 </div>
 
 ---
+
+Leadly is free and self-hosted: you deploy it to your own Cloudflare account with your own database and OpenRouter key, and each deployment runs one workspace for your organization. There is no paid tier.
 
 ## Features
 
@@ -36,11 +38,10 @@
 - Analytics (KPIs, time series, most-cited articles) and a visitors view.
 - Light and dark themes.
 
-**Teams & workspaces**
-- Multiple workspaces per user, each at its own URL (`/<workspace>/…`).
+**Teams**
+- One workspace per deployment. The `LEADLY_ADMIN_EMAIL` account is its owner; sign-up is otherwise invite-only.
 - Invite teammates by link. Pending invitations also appear in the app for verified emails.
-- Owner / admin / member roles. Owners can change roles, delete the workspace, or delete their account.
-- Bring your own key (BYOK): workspace provider keys are encrypted at rest with AES-256-GCM and only ever shown masked.
+- Owner / admin / member roles. Owners can change roles or delete their account.
 
 **Platform**
 - Drop-in widget: one `<script>` tag, with snippets for HTML, React/Next.js, Shopify and WordPress.
@@ -53,7 +54,7 @@
 leadly/
 ├── apps/
 │   ├── api/              Cloudflare Worker — Hono + Durable Objects + Prisma
-│   ├── web/              Dashboard + marketing site + widget loader — Vite + React 19 + TanStack Router/Query
+│   ├── web/              Dashboard + widget loader — Vite + React 19 + TanStack Router/Query
 │   └── native/           Expo (out of v1 scope, kept)
 ├── packages/
 │   ├── schemas/          Zod schemas — single source of truth for API contracts
@@ -96,7 +97,8 @@ bun install
 
 # 1. API secrets: copy apps/api/.dev.vars.example → apps/api/.dev.vars and fill in
 #    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY,
-#              SECRETS_ENCRYPTION_KEY (generate with `openssl rand -base64 32`)
+#              LEADLY_ADMIN_EMAIL (you; the only email that can sign up without an invite)
+#    Optional: LEADLY_ORG_NAME (workspace name, default "Leadly")
 #    Optional: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google sign-in),
 #              LANGCHAIN_TRACING / LANGCHAIN_API_KEY (LangSmith tracing)
 
@@ -111,11 +113,11 @@ bun dev:api      # wrangler dev on :8787
 bun dev:web      # Vite on :3000
 ```
 
-Open http://localhost:3000, sign up, and create your first workspace and agent.
+Open http://localhost:3000, sign up with your `LEADLY_ADMIN_EMAIL`, and create your first agent.
 
 ### Deploying
 
-Point `apps/api/wrangler.jsonc` at your own KV namespace ID and R2 bucket. Set the secrets with `npx wrangler secret put <NAME>`, then run `bun build:api`. Plaintext Worker vars set in the Cloudflare dashboard are kept across deploys (`keep_vars`).
+See [docs/self-hosting.md](docs/self-hosting.md) for the full guide: Cloudflare resources, secrets, migrations, deploying the API and dashboard, and claiming your workspace.
 
 ## Embed the widget
 

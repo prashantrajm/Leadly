@@ -1,12 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { enterDashboard } from "@/lib/dashboard-entry";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Old /dashboard/… links: the app now lives at the root.
 export const Route = createFileRoute("/dashboard/$")({
-	beforeLoad: ({ context, location, params }) =>
-		enterDashboard({
-			queryClient: context.queryClient,
-			rest: params._splat ?? "",
-			searchStr: location.searchStr,
-			pathname: location.pathname,
-		}),
+	beforeLoad: ({ params, location }) => {
+		throw redirect({
+			href: `/${params._splat ?? ""}${location.searchStr}`,
+			replace: true,
+		});
+	},
 });

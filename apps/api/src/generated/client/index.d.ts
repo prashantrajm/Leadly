@@ -34,16 +34,6 @@ export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
  */
 export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
 /**
- * Model OrgLlmCredential
- * 
- */
-export type OrgLlmCredential = $Result.DefaultSelection<Prisma.$OrgLlmCredentialPayload>
-/**
- * Model AgentLlmOverride
- * 
- */
-export type AgentLlmOverride = $Result.DefaultSelection<Prisma.$AgentLlmOverridePayload>
-/**
  * Model Organization
  * 
  */
@@ -388,26 +378,6 @@ export class PrismaClient<
     * ```
     */
   get verification(): Prisma.VerificationDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.orgLlmCredential`: Exposes CRUD operations for the **OrgLlmCredential** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more OrgLlmCredentials
-    * const orgLlmCredentials = await prisma.orgLlmCredential.findMany()
-    * ```
-    */
-  get orgLlmCredential(): Prisma.OrgLlmCredentialDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.agentLlmOverride`: Exposes CRUD operations for the **AgentLlmOverride** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more AgentLlmOverrides
-    * const agentLlmOverrides = await prisma.agentLlmOverride.findMany()
-    * ```
-    */
-  get agentLlmOverride(): Prisma.AgentLlmOverrideDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.organization`: Exposes CRUD operations for the **Organization** model.
@@ -966,8 +936,6 @@ export namespace Prisma {
     Session: 'Session',
     Account: 'Account',
     Verification: 'Verification',
-    OrgLlmCredential: 'OrgLlmCredential',
-    AgentLlmOverride: 'AgentLlmOverride',
     Organization: 'Organization',
     Membership: 'Membership',
     Invitation: 'Invitation',
@@ -995,7 +963,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "orgLlmCredential" | "agentLlmOverride" | "organization" | "membership" | "invitation" | "agent" | "kbArticle" | "kbChunk" | "tool" | "visitor" | "lead" | "conversation" | "turn" | "dailyStat"
+      modelProps: "user" | "session" | "account" | "verification" | "organization" | "membership" | "invitation" | "agent" | "kbArticle" | "kbChunk" | "tool" | "visitor" | "lead" | "conversation" | "turn" | "dailyStat"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1292,154 +1260,6 @@ export namespace Prisma {
           count: {
             args: Prisma.VerificationCountArgs<ExtArgs>
             result: $Utils.Optional<VerificationCountAggregateOutputType> | number
-          }
-        }
-      }
-      OrgLlmCredential: {
-        payload: Prisma.$OrgLlmCredentialPayload<ExtArgs>
-        fields: Prisma.OrgLlmCredentialFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.OrgLlmCredentialFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.OrgLlmCredentialFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          findFirst: {
-            args: Prisma.OrgLlmCredentialFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.OrgLlmCredentialFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          findMany: {
-            args: Prisma.OrgLlmCredentialFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>[]
-          }
-          create: {
-            args: Prisma.OrgLlmCredentialCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          createMany: {
-            args: Prisma.OrgLlmCredentialCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.OrgLlmCredentialCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>[]
-          }
-          delete: {
-            args: Prisma.OrgLlmCredentialDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          update: {
-            args: Prisma.OrgLlmCredentialUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          deleteMany: {
-            args: Prisma.OrgLlmCredentialDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.OrgLlmCredentialUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.OrgLlmCredentialUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>[]
-          }
-          upsert: {
-            args: Prisma.OrgLlmCredentialUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$OrgLlmCredentialPayload>
-          }
-          aggregate: {
-            args: Prisma.OrgLlmCredentialAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateOrgLlmCredential>
-          }
-          groupBy: {
-            args: Prisma.OrgLlmCredentialGroupByArgs<ExtArgs>
-            result: $Utils.Optional<OrgLlmCredentialGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.OrgLlmCredentialCountArgs<ExtArgs>
-            result: $Utils.Optional<OrgLlmCredentialCountAggregateOutputType> | number
-          }
-        }
-      }
-      AgentLlmOverride: {
-        payload: Prisma.$AgentLlmOverridePayload<ExtArgs>
-        fields: Prisma.AgentLlmOverrideFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.AgentLlmOverrideFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.AgentLlmOverrideFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          findFirst: {
-            args: Prisma.AgentLlmOverrideFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.AgentLlmOverrideFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          findMany: {
-            args: Prisma.AgentLlmOverrideFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>[]
-          }
-          create: {
-            args: Prisma.AgentLlmOverrideCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          createMany: {
-            args: Prisma.AgentLlmOverrideCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.AgentLlmOverrideCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>[]
-          }
-          delete: {
-            args: Prisma.AgentLlmOverrideDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          update: {
-            args: Prisma.AgentLlmOverrideUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          deleteMany: {
-            args: Prisma.AgentLlmOverrideDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.AgentLlmOverrideUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AgentLlmOverrideUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>[]
-          }
-          upsert: {
-            args: Prisma.AgentLlmOverrideUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AgentLlmOverridePayload>
-          }
-          aggregate: {
-            args: Prisma.AgentLlmOverrideAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAgentLlmOverride>
-          }
-          groupBy: {
-            args: Prisma.AgentLlmOverrideGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AgentLlmOverrideGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.AgentLlmOverrideCountArgs<ExtArgs>
-            result: $Utils.Optional<AgentLlmOverrideCountAggregateOutputType> | number
           }
         }
       }
@@ -2427,8 +2247,6 @@ export namespace Prisma {
     session?: SessionOmit
     account?: AccountOmit
     verification?: VerificationOmit
-    orgLlmCredential?: OrgLlmCredentialOmit
-    agentLlmOverride?: AgentLlmOverrideOmit
     organization?: OrganizationOmit
     membership?: MembershipOmit
     invitation?: InvitationOmit
@@ -2575,37 +2393,6 @@ export namespace Prisma {
 
 
   /**
-   * Count Type OrgLlmCredentialCountOutputType
-   */
-
-  export type OrgLlmCredentialCountOutputType = {
-    agentOverrides: number
-  }
-
-  export type OrgLlmCredentialCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    agentOverrides?: boolean | OrgLlmCredentialCountOutputTypeCountAgentOverridesArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * OrgLlmCredentialCountOutputType without action
-   */
-  export type OrgLlmCredentialCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredentialCountOutputType
-     */
-    select?: OrgLlmCredentialCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * OrgLlmCredentialCountOutputType without action
-   */
-  export type OrgLlmCredentialCountOutputTypeCountAgentOverridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AgentLlmOverrideWhereInput
-  }
-
-
-  /**
    * Count Type OrganizationCountOutputType
    */
 
@@ -2613,14 +2400,12 @@ export namespace Prisma {
     memberships: number
     invitations: number
     agents: number
-    llmCredentials: number
   }
 
   export type OrganizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
     invitations?: boolean | OrganizationCountOutputTypeCountInvitationsArgs
     agents?: boolean | OrganizationCountOutputTypeCountAgentsArgs
-    llmCredentials?: boolean | OrganizationCountOutputTypeCountLlmCredentialsArgs
   }
 
   // Custom InputTypes
@@ -2653,13 +2438,6 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountAgentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AgentWhereInput
-  }
-
-  /**
-   * OrganizationCountOutputType without action
-   */
-  export type OrganizationCountOutputTypeCountLlmCredentialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrgLlmCredentialWhereInput
   }
 
 
@@ -7357,2235 +7135,6 @@ export namespace Prisma {
 
 
   /**
-   * Model OrgLlmCredential
-   */
-
-  export type AggregateOrgLlmCredential = {
-    _count: OrgLlmCredentialCountAggregateOutputType | null
-    _min: OrgLlmCredentialMinAggregateOutputType | null
-    _max: OrgLlmCredentialMaxAggregateOutputType | null
-  }
-
-  export type OrgLlmCredentialMinAggregateOutputType = {
-    id: string | null
-    organizationId: string | null
-    provider: $Enums.LlmProvider | null
-    label: string | null
-    ciphertext: string | null
-    iv: string | null
-    tag: string | null
-    maskedSuffix: string | null
-    isDefault: boolean | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type OrgLlmCredentialMaxAggregateOutputType = {
-    id: string | null
-    organizationId: string | null
-    provider: $Enums.LlmProvider | null
-    label: string | null
-    ciphertext: string | null
-    iv: string | null
-    tag: string | null
-    maskedSuffix: string | null
-    isDefault: boolean | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type OrgLlmCredentialCountAggregateOutputType = {
-    id: number
-    organizationId: number
-    provider: number
-    label: number
-    ciphertext: number
-    iv: number
-    tag: number
-    maskedSuffix: number
-    isDefault: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type OrgLlmCredentialMinAggregateInputType = {
-    id?: true
-    organizationId?: true
-    provider?: true
-    label?: true
-    ciphertext?: true
-    iv?: true
-    tag?: true
-    maskedSuffix?: true
-    isDefault?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type OrgLlmCredentialMaxAggregateInputType = {
-    id?: true
-    organizationId?: true
-    provider?: true
-    label?: true
-    ciphertext?: true
-    iv?: true
-    tag?: true
-    maskedSuffix?: true
-    isDefault?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type OrgLlmCredentialCountAggregateInputType = {
-    id?: true
-    organizationId?: true
-    provider?: true
-    label?: true
-    ciphertext?: true
-    iv?: true
-    tag?: true
-    maskedSuffix?: true
-    isDefault?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type OrgLlmCredentialAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which OrgLlmCredential to aggregate.
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of OrgLlmCredentials to fetch.
-     */
-    orderBy?: OrgLlmCredentialOrderByWithRelationInput | OrgLlmCredentialOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: OrgLlmCredentialWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` OrgLlmCredentials from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` OrgLlmCredentials.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned OrgLlmCredentials
-    **/
-    _count?: true | OrgLlmCredentialCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: OrgLlmCredentialMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: OrgLlmCredentialMaxAggregateInputType
-  }
-
-  export type GetOrgLlmCredentialAggregateType<T extends OrgLlmCredentialAggregateArgs> = {
-        [P in keyof T & keyof AggregateOrgLlmCredential]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateOrgLlmCredential[P]>
-      : GetScalarType<T[P], AggregateOrgLlmCredential[P]>
-  }
-
-
-
-
-  export type OrgLlmCredentialGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrgLlmCredentialWhereInput
-    orderBy?: OrgLlmCredentialOrderByWithAggregationInput | OrgLlmCredentialOrderByWithAggregationInput[]
-    by: OrgLlmCredentialScalarFieldEnum[] | OrgLlmCredentialScalarFieldEnum
-    having?: OrgLlmCredentialScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: OrgLlmCredentialCountAggregateInputType | true
-    _min?: OrgLlmCredentialMinAggregateInputType
-    _max?: OrgLlmCredentialMaxAggregateInputType
-  }
-
-  export type OrgLlmCredentialGroupByOutputType = {
-    id: string
-    organizationId: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault: boolean
-    createdAt: Date
-    updatedAt: Date
-    _count: OrgLlmCredentialCountAggregateOutputType | null
-    _min: OrgLlmCredentialMinAggregateOutputType | null
-    _max: OrgLlmCredentialMaxAggregateOutputType | null
-  }
-
-  type GetOrgLlmCredentialGroupByPayload<T extends OrgLlmCredentialGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<OrgLlmCredentialGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof OrgLlmCredentialGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], OrgLlmCredentialGroupByOutputType[P]>
-            : GetScalarType<T[P], OrgLlmCredentialGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type OrgLlmCredentialSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    organizationId?: boolean
-    provider?: boolean
-    label?: boolean
-    ciphertext?: boolean
-    iv?: boolean
-    tag?: boolean
-    maskedSuffix?: boolean
-    isDefault?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-    agentOverrides?: boolean | OrgLlmCredential$agentOverridesArgs<ExtArgs>
-    _count?: boolean | OrgLlmCredentialCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["orgLlmCredential"]>
-
-  export type OrgLlmCredentialSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    organizationId?: boolean
-    provider?: boolean
-    label?: boolean
-    ciphertext?: boolean
-    iv?: boolean
-    tag?: boolean
-    maskedSuffix?: boolean
-    isDefault?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["orgLlmCredential"]>
-
-  export type OrgLlmCredentialSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    organizationId?: boolean
-    provider?: boolean
-    label?: boolean
-    ciphertext?: boolean
-    iv?: boolean
-    tag?: boolean
-    maskedSuffix?: boolean
-    isDefault?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["orgLlmCredential"]>
-
-  export type OrgLlmCredentialSelectScalar = {
-    id?: boolean
-    organizationId?: boolean
-    provider?: boolean
-    label?: boolean
-    ciphertext?: boolean
-    iv?: boolean
-    tag?: boolean
-    maskedSuffix?: boolean
-    isDefault?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type OrgLlmCredentialOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "provider" | "label" | "ciphertext" | "iv" | "tag" | "maskedSuffix" | "isDefault" | "createdAt" | "updatedAt", ExtArgs["result"]["orgLlmCredential"]>
-  export type OrgLlmCredentialInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-    agentOverrides?: boolean | OrgLlmCredential$agentOverridesArgs<ExtArgs>
-    _count?: boolean | OrgLlmCredentialCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type OrgLlmCredentialIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-  }
-  export type OrgLlmCredentialIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
-  }
-
-  export type $OrgLlmCredentialPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "OrgLlmCredential"
-    objects: {
-      organization: Prisma.$OrganizationPayload<ExtArgs>
-      agentOverrides: Prisma.$AgentLlmOverridePayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      organizationId: string
-      provider: $Enums.LlmProvider
-      label: string
-      ciphertext: string
-      iv: string
-      tag: string
-      maskedSuffix: string
-      isDefault: boolean
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["orgLlmCredential"]>
-    composites: {}
-  }
-
-  type OrgLlmCredentialGetPayload<S extends boolean | null | undefined | OrgLlmCredentialDefaultArgs> = $Result.GetResult<Prisma.$OrgLlmCredentialPayload, S>
-
-  type OrgLlmCredentialCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<OrgLlmCredentialFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: OrgLlmCredentialCountAggregateInputType | true
-    }
-
-  export interface OrgLlmCredentialDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrgLlmCredential'], meta: { name: 'OrgLlmCredential' } }
-    /**
-     * Find zero or one OrgLlmCredential that matches the filter.
-     * @param {OrgLlmCredentialFindUniqueArgs} args - Arguments to find a OrgLlmCredential
-     * @example
-     * // Get one OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends OrgLlmCredentialFindUniqueArgs>(args: SelectSubset<T, OrgLlmCredentialFindUniqueArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one OrgLlmCredential that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {OrgLlmCredentialFindUniqueOrThrowArgs} args - Arguments to find a OrgLlmCredential
-     * @example
-     * // Get one OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends OrgLlmCredentialFindUniqueOrThrowArgs>(args: SelectSubset<T, OrgLlmCredentialFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first OrgLlmCredential that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialFindFirstArgs} args - Arguments to find a OrgLlmCredential
-     * @example
-     * // Get one OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends OrgLlmCredentialFindFirstArgs>(args?: SelectSubset<T, OrgLlmCredentialFindFirstArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first OrgLlmCredential that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialFindFirstOrThrowArgs} args - Arguments to find a OrgLlmCredential
-     * @example
-     * // Get one OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends OrgLlmCredentialFindFirstOrThrowArgs>(args?: SelectSubset<T, OrgLlmCredentialFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more OrgLlmCredentials that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all OrgLlmCredentials
-     * const orgLlmCredentials = await prisma.orgLlmCredential.findMany()
-     * 
-     * // Get first 10 OrgLlmCredentials
-     * const orgLlmCredentials = await prisma.orgLlmCredential.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const orgLlmCredentialWithIdOnly = await prisma.orgLlmCredential.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends OrgLlmCredentialFindManyArgs>(args?: SelectSubset<T, OrgLlmCredentialFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a OrgLlmCredential.
-     * @param {OrgLlmCredentialCreateArgs} args - Arguments to create a OrgLlmCredential.
-     * @example
-     * // Create one OrgLlmCredential
-     * const OrgLlmCredential = await prisma.orgLlmCredential.create({
-     *   data: {
-     *     // ... data to create a OrgLlmCredential
-     *   }
-     * })
-     * 
-     */
-    create<T extends OrgLlmCredentialCreateArgs>(args: SelectSubset<T, OrgLlmCredentialCreateArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many OrgLlmCredentials.
-     * @param {OrgLlmCredentialCreateManyArgs} args - Arguments to create many OrgLlmCredentials.
-     * @example
-     * // Create many OrgLlmCredentials
-     * const orgLlmCredential = await prisma.orgLlmCredential.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends OrgLlmCredentialCreateManyArgs>(args?: SelectSubset<T, OrgLlmCredentialCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many OrgLlmCredentials and returns the data saved in the database.
-     * @param {OrgLlmCredentialCreateManyAndReturnArgs} args - Arguments to create many OrgLlmCredentials.
-     * @example
-     * // Create many OrgLlmCredentials
-     * const orgLlmCredential = await prisma.orgLlmCredential.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many OrgLlmCredentials and only return the `id`
-     * const orgLlmCredentialWithIdOnly = await prisma.orgLlmCredential.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends OrgLlmCredentialCreateManyAndReturnArgs>(args?: SelectSubset<T, OrgLlmCredentialCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a OrgLlmCredential.
-     * @param {OrgLlmCredentialDeleteArgs} args - Arguments to delete one OrgLlmCredential.
-     * @example
-     * // Delete one OrgLlmCredential
-     * const OrgLlmCredential = await prisma.orgLlmCredential.delete({
-     *   where: {
-     *     // ... filter to delete one OrgLlmCredential
-     *   }
-     * })
-     * 
-     */
-    delete<T extends OrgLlmCredentialDeleteArgs>(args: SelectSubset<T, OrgLlmCredentialDeleteArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one OrgLlmCredential.
-     * @param {OrgLlmCredentialUpdateArgs} args - Arguments to update one OrgLlmCredential.
-     * @example
-     * // Update one OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends OrgLlmCredentialUpdateArgs>(args: SelectSubset<T, OrgLlmCredentialUpdateArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more OrgLlmCredentials.
-     * @param {OrgLlmCredentialDeleteManyArgs} args - Arguments to filter OrgLlmCredentials to delete.
-     * @example
-     * // Delete a few OrgLlmCredentials
-     * const { count } = await prisma.orgLlmCredential.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends OrgLlmCredentialDeleteManyArgs>(args?: SelectSubset<T, OrgLlmCredentialDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more OrgLlmCredentials.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many OrgLlmCredentials
-     * const orgLlmCredential = await prisma.orgLlmCredential.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends OrgLlmCredentialUpdateManyArgs>(args: SelectSubset<T, OrgLlmCredentialUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more OrgLlmCredentials and returns the data updated in the database.
-     * @param {OrgLlmCredentialUpdateManyAndReturnArgs} args - Arguments to update many OrgLlmCredentials.
-     * @example
-     * // Update many OrgLlmCredentials
-     * const orgLlmCredential = await prisma.orgLlmCredential.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more OrgLlmCredentials and only return the `id`
-     * const orgLlmCredentialWithIdOnly = await prisma.orgLlmCredential.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends OrgLlmCredentialUpdateManyAndReturnArgs>(args: SelectSubset<T, OrgLlmCredentialUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one OrgLlmCredential.
-     * @param {OrgLlmCredentialUpsertArgs} args - Arguments to update or create a OrgLlmCredential.
-     * @example
-     * // Update or create a OrgLlmCredential
-     * const orgLlmCredential = await prisma.orgLlmCredential.upsert({
-     *   create: {
-     *     // ... data to create a OrgLlmCredential
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the OrgLlmCredential we want to update
-     *   }
-     * })
-     */
-    upsert<T extends OrgLlmCredentialUpsertArgs>(args: SelectSubset<T, OrgLlmCredentialUpsertArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of OrgLlmCredentials.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialCountArgs} args - Arguments to filter OrgLlmCredentials to count.
-     * @example
-     * // Count the number of OrgLlmCredentials
-     * const count = await prisma.orgLlmCredential.count({
-     *   where: {
-     *     // ... the filter for the OrgLlmCredentials we want to count
-     *   }
-     * })
-    **/
-    count<T extends OrgLlmCredentialCountArgs>(
-      args?: Subset<T, OrgLlmCredentialCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], OrgLlmCredentialCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a OrgLlmCredential.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends OrgLlmCredentialAggregateArgs>(args: Subset<T, OrgLlmCredentialAggregateArgs>): Prisma.PrismaPromise<GetOrgLlmCredentialAggregateType<T>>
-
-    /**
-     * Group by OrgLlmCredential.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {OrgLlmCredentialGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends OrgLlmCredentialGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: OrgLlmCredentialGroupByArgs['orderBy'] }
-        : { orderBy?: OrgLlmCredentialGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, OrgLlmCredentialGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrgLlmCredentialGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the OrgLlmCredential model
-   */
-  readonly fields: OrgLlmCredentialFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for OrgLlmCredential.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__OrgLlmCredentialClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    agentOverrides<T extends OrgLlmCredential$agentOverridesArgs<ExtArgs> = {}>(args?: Subset<T, OrgLlmCredential$agentOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the OrgLlmCredential model
-   */
-  interface OrgLlmCredentialFieldRefs {
-    readonly id: FieldRef<"OrgLlmCredential", 'String'>
-    readonly organizationId: FieldRef<"OrgLlmCredential", 'String'>
-    readonly provider: FieldRef<"OrgLlmCredential", 'LlmProvider'>
-    readonly label: FieldRef<"OrgLlmCredential", 'String'>
-    readonly ciphertext: FieldRef<"OrgLlmCredential", 'String'>
-    readonly iv: FieldRef<"OrgLlmCredential", 'String'>
-    readonly tag: FieldRef<"OrgLlmCredential", 'String'>
-    readonly maskedSuffix: FieldRef<"OrgLlmCredential", 'String'>
-    readonly isDefault: FieldRef<"OrgLlmCredential", 'Boolean'>
-    readonly createdAt: FieldRef<"OrgLlmCredential", 'DateTime'>
-    readonly updatedAt: FieldRef<"OrgLlmCredential", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * OrgLlmCredential findUnique
-   */
-  export type OrgLlmCredentialFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter, which OrgLlmCredential to fetch.
-     */
-    where: OrgLlmCredentialWhereUniqueInput
-  }
-
-  /**
-   * OrgLlmCredential findUniqueOrThrow
-   */
-  export type OrgLlmCredentialFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter, which OrgLlmCredential to fetch.
-     */
-    where: OrgLlmCredentialWhereUniqueInput
-  }
-
-  /**
-   * OrgLlmCredential findFirst
-   */
-  export type OrgLlmCredentialFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter, which OrgLlmCredential to fetch.
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of OrgLlmCredentials to fetch.
-     */
-    orderBy?: OrgLlmCredentialOrderByWithRelationInput | OrgLlmCredentialOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for OrgLlmCredentials.
-     */
-    cursor?: OrgLlmCredentialWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` OrgLlmCredentials from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` OrgLlmCredentials.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of OrgLlmCredentials.
-     */
-    distinct?: OrgLlmCredentialScalarFieldEnum | OrgLlmCredentialScalarFieldEnum[]
-  }
-
-  /**
-   * OrgLlmCredential findFirstOrThrow
-   */
-  export type OrgLlmCredentialFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter, which OrgLlmCredential to fetch.
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of OrgLlmCredentials to fetch.
-     */
-    orderBy?: OrgLlmCredentialOrderByWithRelationInput | OrgLlmCredentialOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for OrgLlmCredentials.
-     */
-    cursor?: OrgLlmCredentialWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` OrgLlmCredentials from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` OrgLlmCredentials.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of OrgLlmCredentials.
-     */
-    distinct?: OrgLlmCredentialScalarFieldEnum | OrgLlmCredentialScalarFieldEnum[]
-  }
-
-  /**
-   * OrgLlmCredential findMany
-   */
-  export type OrgLlmCredentialFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter, which OrgLlmCredentials to fetch.
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of OrgLlmCredentials to fetch.
-     */
-    orderBy?: OrgLlmCredentialOrderByWithRelationInput | OrgLlmCredentialOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing OrgLlmCredentials.
-     */
-    cursor?: OrgLlmCredentialWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` OrgLlmCredentials from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` OrgLlmCredentials.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of OrgLlmCredentials.
-     */
-    distinct?: OrgLlmCredentialScalarFieldEnum | OrgLlmCredentialScalarFieldEnum[]
-  }
-
-  /**
-   * OrgLlmCredential create
-   */
-  export type OrgLlmCredentialCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * The data needed to create a OrgLlmCredential.
-     */
-    data: XOR<OrgLlmCredentialCreateInput, OrgLlmCredentialUncheckedCreateInput>
-  }
-
-  /**
-   * OrgLlmCredential createMany
-   */
-  export type OrgLlmCredentialCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many OrgLlmCredentials.
-     */
-    data: OrgLlmCredentialCreateManyInput | OrgLlmCredentialCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * OrgLlmCredential createManyAndReturn
-   */
-  export type OrgLlmCredentialCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * The data used to create many OrgLlmCredentials.
-     */
-    data: OrgLlmCredentialCreateManyInput | OrgLlmCredentialCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * OrgLlmCredential update
-   */
-  export type OrgLlmCredentialUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * The data needed to update a OrgLlmCredential.
-     */
-    data: XOR<OrgLlmCredentialUpdateInput, OrgLlmCredentialUncheckedUpdateInput>
-    /**
-     * Choose, which OrgLlmCredential to update.
-     */
-    where: OrgLlmCredentialWhereUniqueInput
-  }
-
-  /**
-   * OrgLlmCredential updateMany
-   */
-  export type OrgLlmCredentialUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update OrgLlmCredentials.
-     */
-    data: XOR<OrgLlmCredentialUpdateManyMutationInput, OrgLlmCredentialUncheckedUpdateManyInput>
-    /**
-     * Filter which OrgLlmCredentials to update
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * Limit how many OrgLlmCredentials to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * OrgLlmCredential updateManyAndReturn
-   */
-  export type OrgLlmCredentialUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * The data used to update OrgLlmCredentials.
-     */
-    data: XOR<OrgLlmCredentialUpdateManyMutationInput, OrgLlmCredentialUncheckedUpdateManyInput>
-    /**
-     * Filter which OrgLlmCredentials to update
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * Limit how many OrgLlmCredentials to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * OrgLlmCredential upsert
-   */
-  export type OrgLlmCredentialUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * The filter to search for the OrgLlmCredential to update in case it exists.
-     */
-    where: OrgLlmCredentialWhereUniqueInput
-    /**
-     * In case the OrgLlmCredential found by the `where` argument doesn't exist, create a new OrgLlmCredential with this data.
-     */
-    create: XOR<OrgLlmCredentialCreateInput, OrgLlmCredentialUncheckedCreateInput>
-    /**
-     * In case the OrgLlmCredential was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<OrgLlmCredentialUpdateInput, OrgLlmCredentialUncheckedUpdateInput>
-  }
-
-  /**
-   * OrgLlmCredential delete
-   */
-  export type OrgLlmCredentialDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    /**
-     * Filter which OrgLlmCredential to delete.
-     */
-    where: OrgLlmCredentialWhereUniqueInput
-  }
-
-  /**
-   * OrgLlmCredential deleteMany
-   */
-  export type OrgLlmCredentialDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which OrgLlmCredentials to delete
-     */
-    where?: OrgLlmCredentialWhereInput
-    /**
-     * Limit how many OrgLlmCredentials to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * OrgLlmCredential.agentOverrides
-   */
-  export type OrgLlmCredential$agentOverridesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    where?: AgentLlmOverrideWhereInput
-    orderBy?: AgentLlmOverrideOrderByWithRelationInput | AgentLlmOverrideOrderByWithRelationInput[]
-    cursor?: AgentLlmOverrideWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AgentLlmOverrideScalarFieldEnum | AgentLlmOverrideScalarFieldEnum[]
-  }
-
-  /**
-   * OrgLlmCredential without action
-   */
-  export type OrgLlmCredentialDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model AgentLlmOverride
-   */
-
-  export type AggregateAgentLlmOverride = {
-    _count: AgentLlmOverrideCountAggregateOutputType | null
-    _min: AgentLlmOverrideMinAggregateOutputType | null
-    _max: AgentLlmOverrideMaxAggregateOutputType | null
-  }
-
-  export type AgentLlmOverrideMinAggregateOutputType = {
-    id: string | null
-    agentId: string | null
-    credentialId: string | null
-    createdAt: Date | null
-  }
-
-  export type AgentLlmOverrideMaxAggregateOutputType = {
-    id: string | null
-    agentId: string | null
-    credentialId: string | null
-    createdAt: Date | null
-  }
-
-  export type AgentLlmOverrideCountAggregateOutputType = {
-    id: number
-    agentId: number
-    credentialId: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type AgentLlmOverrideMinAggregateInputType = {
-    id?: true
-    agentId?: true
-    credentialId?: true
-    createdAt?: true
-  }
-
-  export type AgentLlmOverrideMaxAggregateInputType = {
-    id?: true
-    agentId?: true
-    credentialId?: true
-    createdAt?: true
-  }
-
-  export type AgentLlmOverrideCountAggregateInputType = {
-    id?: true
-    agentId?: true
-    credentialId?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type AgentLlmOverrideAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AgentLlmOverride to aggregate.
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AgentLlmOverrides to fetch.
-     */
-    orderBy?: AgentLlmOverrideOrderByWithRelationInput | AgentLlmOverrideOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: AgentLlmOverrideWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AgentLlmOverrides from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AgentLlmOverrides.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned AgentLlmOverrides
-    **/
-    _count?: true | AgentLlmOverrideCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: AgentLlmOverrideMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: AgentLlmOverrideMaxAggregateInputType
-  }
-
-  export type GetAgentLlmOverrideAggregateType<T extends AgentLlmOverrideAggregateArgs> = {
-        [P in keyof T & keyof AggregateAgentLlmOverride]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateAgentLlmOverride[P]>
-      : GetScalarType<T[P], AggregateAgentLlmOverride[P]>
-  }
-
-
-
-
-  export type AgentLlmOverrideGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AgentLlmOverrideWhereInput
-    orderBy?: AgentLlmOverrideOrderByWithAggregationInput | AgentLlmOverrideOrderByWithAggregationInput[]
-    by: AgentLlmOverrideScalarFieldEnum[] | AgentLlmOverrideScalarFieldEnum
-    having?: AgentLlmOverrideScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: AgentLlmOverrideCountAggregateInputType | true
-    _min?: AgentLlmOverrideMinAggregateInputType
-    _max?: AgentLlmOverrideMaxAggregateInputType
-  }
-
-  export type AgentLlmOverrideGroupByOutputType = {
-    id: string
-    agentId: string
-    credentialId: string
-    createdAt: Date
-    _count: AgentLlmOverrideCountAggregateOutputType | null
-    _min: AgentLlmOverrideMinAggregateOutputType | null
-    _max: AgentLlmOverrideMaxAggregateOutputType | null
-  }
-
-  type GetAgentLlmOverrideGroupByPayload<T extends AgentLlmOverrideGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<AgentLlmOverrideGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof AgentLlmOverrideGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], AgentLlmOverrideGroupByOutputType[P]>
-            : GetScalarType<T[P], AgentLlmOverrideGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type AgentLlmOverrideSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    agentId?: boolean
-    credentialId?: boolean
-    createdAt?: boolean
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["agentLlmOverride"]>
-
-  export type AgentLlmOverrideSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    agentId?: boolean
-    credentialId?: boolean
-    createdAt?: boolean
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["agentLlmOverride"]>
-
-  export type AgentLlmOverrideSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    agentId?: boolean
-    credentialId?: boolean
-    createdAt?: boolean
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["agentLlmOverride"]>
-
-  export type AgentLlmOverrideSelectScalar = {
-    id?: boolean
-    agentId?: boolean
-    credentialId?: boolean
-    createdAt?: boolean
-  }
-
-  export type AgentLlmOverrideOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "agentId" | "credentialId" | "createdAt", ExtArgs["result"]["agentLlmOverride"]>
-  export type AgentLlmOverrideInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }
-  export type AgentLlmOverrideIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }
-  export type AgentLlmOverrideIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    agent?: boolean | AgentDefaultArgs<ExtArgs>
-    credential?: boolean | OrgLlmCredentialDefaultArgs<ExtArgs>
-  }
-
-  export type $AgentLlmOverridePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "AgentLlmOverride"
-    objects: {
-      agent: Prisma.$AgentPayload<ExtArgs>
-      credential: Prisma.$OrgLlmCredentialPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      agentId: string
-      credentialId: string
-      createdAt: Date
-    }, ExtArgs["result"]["agentLlmOverride"]>
-    composites: {}
-  }
-
-  type AgentLlmOverrideGetPayload<S extends boolean | null | undefined | AgentLlmOverrideDefaultArgs> = $Result.GetResult<Prisma.$AgentLlmOverridePayload, S>
-
-  type AgentLlmOverrideCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AgentLlmOverrideFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AgentLlmOverrideCountAggregateInputType | true
-    }
-
-  export interface AgentLlmOverrideDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AgentLlmOverride'], meta: { name: 'AgentLlmOverride' } }
-    /**
-     * Find zero or one AgentLlmOverride that matches the filter.
-     * @param {AgentLlmOverrideFindUniqueArgs} args - Arguments to find a AgentLlmOverride
-     * @example
-     * // Get one AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends AgentLlmOverrideFindUniqueArgs>(args: SelectSubset<T, AgentLlmOverrideFindUniqueArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one AgentLlmOverride that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {AgentLlmOverrideFindUniqueOrThrowArgs} args - Arguments to find a AgentLlmOverride
-     * @example
-     * // Get one AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends AgentLlmOverrideFindUniqueOrThrowArgs>(args: SelectSubset<T, AgentLlmOverrideFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AgentLlmOverride that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideFindFirstArgs} args - Arguments to find a AgentLlmOverride
-     * @example
-     * // Get one AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends AgentLlmOverrideFindFirstArgs>(args?: SelectSubset<T, AgentLlmOverrideFindFirstArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AgentLlmOverride that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideFindFirstOrThrowArgs} args - Arguments to find a AgentLlmOverride
-     * @example
-     * // Get one AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends AgentLlmOverrideFindFirstOrThrowArgs>(args?: SelectSubset<T, AgentLlmOverrideFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more AgentLlmOverrides that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all AgentLlmOverrides
-     * const agentLlmOverrides = await prisma.agentLlmOverride.findMany()
-     * 
-     * // Get first 10 AgentLlmOverrides
-     * const agentLlmOverrides = await prisma.agentLlmOverride.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const agentLlmOverrideWithIdOnly = await prisma.agentLlmOverride.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends AgentLlmOverrideFindManyArgs>(args?: SelectSubset<T, AgentLlmOverrideFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a AgentLlmOverride.
-     * @param {AgentLlmOverrideCreateArgs} args - Arguments to create a AgentLlmOverride.
-     * @example
-     * // Create one AgentLlmOverride
-     * const AgentLlmOverride = await prisma.agentLlmOverride.create({
-     *   data: {
-     *     // ... data to create a AgentLlmOverride
-     *   }
-     * })
-     * 
-     */
-    create<T extends AgentLlmOverrideCreateArgs>(args: SelectSubset<T, AgentLlmOverrideCreateArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many AgentLlmOverrides.
-     * @param {AgentLlmOverrideCreateManyArgs} args - Arguments to create many AgentLlmOverrides.
-     * @example
-     * // Create many AgentLlmOverrides
-     * const agentLlmOverride = await prisma.agentLlmOverride.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends AgentLlmOverrideCreateManyArgs>(args?: SelectSubset<T, AgentLlmOverrideCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many AgentLlmOverrides and returns the data saved in the database.
-     * @param {AgentLlmOverrideCreateManyAndReturnArgs} args - Arguments to create many AgentLlmOverrides.
-     * @example
-     * // Create many AgentLlmOverrides
-     * const agentLlmOverride = await prisma.agentLlmOverride.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many AgentLlmOverrides and only return the `id`
-     * const agentLlmOverrideWithIdOnly = await prisma.agentLlmOverride.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends AgentLlmOverrideCreateManyAndReturnArgs>(args?: SelectSubset<T, AgentLlmOverrideCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a AgentLlmOverride.
-     * @param {AgentLlmOverrideDeleteArgs} args - Arguments to delete one AgentLlmOverride.
-     * @example
-     * // Delete one AgentLlmOverride
-     * const AgentLlmOverride = await prisma.agentLlmOverride.delete({
-     *   where: {
-     *     // ... filter to delete one AgentLlmOverride
-     *   }
-     * })
-     * 
-     */
-    delete<T extends AgentLlmOverrideDeleteArgs>(args: SelectSubset<T, AgentLlmOverrideDeleteArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one AgentLlmOverride.
-     * @param {AgentLlmOverrideUpdateArgs} args - Arguments to update one AgentLlmOverride.
-     * @example
-     * // Update one AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends AgentLlmOverrideUpdateArgs>(args: SelectSubset<T, AgentLlmOverrideUpdateArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more AgentLlmOverrides.
-     * @param {AgentLlmOverrideDeleteManyArgs} args - Arguments to filter AgentLlmOverrides to delete.
-     * @example
-     * // Delete a few AgentLlmOverrides
-     * const { count } = await prisma.agentLlmOverride.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends AgentLlmOverrideDeleteManyArgs>(args?: SelectSubset<T, AgentLlmOverrideDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AgentLlmOverrides.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many AgentLlmOverrides
-     * const agentLlmOverride = await prisma.agentLlmOverride.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends AgentLlmOverrideUpdateManyArgs>(args: SelectSubset<T, AgentLlmOverrideUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AgentLlmOverrides and returns the data updated in the database.
-     * @param {AgentLlmOverrideUpdateManyAndReturnArgs} args - Arguments to update many AgentLlmOverrides.
-     * @example
-     * // Update many AgentLlmOverrides
-     * const agentLlmOverride = await prisma.agentLlmOverride.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more AgentLlmOverrides and only return the `id`
-     * const agentLlmOverrideWithIdOnly = await prisma.agentLlmOverride.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends AgentLlmOverrideUpdateManyAndReturnArgs>(args: SelectSubset<T, AgentLlmOverrideUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one AgentLlmOverride.
-     * @param {AgentLlmOverrideUpsertArgs} args - Arguments to update or create a AgentLlmOverride.
-     * @example
-     * // Update or create a AgentLlmOverride
-     * const agentLlmOverride = await prisma.agentLlmOverride.upsert({
-     *   create: {
-     *     // ... data to create a AgentLlmOverride
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the AgentLlmOverride we want to update
-     *   }
-     * })
-     */
-    upsert<T extends AgentLlmOverrideUpsertArgs>(args: SelectSubset<T, AgentLlmOverrideUpsertArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of AgentLlmOverrides.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideCountArgs} args - Arguments to filter AgentLlmOverrides to count.
-     * @example
-     * // Count the number of AgentLlmOverrides
-     * const count = await prisma.agentLlmOverride.count({
-     *   where: {
-     *     // ... the filter for the AgentLlmOverrides we want to count
-     *   }
-     * })
-    **/
-    count<T extends AgentLlmOverrideCountArgs>(
-      args?: Subset<T, AgentLlmOverrideCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], AgentLlmOverrideCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a AgentLlmOverride.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends AgentLlmOverrideAggregateArgs>(args: Subset<T, AgentLlmOverrideAggregateArgs>): Prisma.PrismaPromise<GetAgentLlmOverrideAggregateType<T>>
-
-    /**
-     * Group by AgentLlmOverride.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AgentLlmOverrideGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends AgentLlmOverrideGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AgentLlmOverrideGroupByArgs['orderBy'] }
-        : { orderBy?: AgentLlmOverrideGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, AgentLlmOverrideGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgentLlmOverrideGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the AgentLlmOverride model
-   */
-  readonly fields: AgentLlmOverrideFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for AgentLlmOverride.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__AgentLlmOverrideClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    agent<T extends AgentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentDefaultArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    credential<T extends OrgLlmCredentialDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrgLlmCredentialDefaultArgs<ExtArgs>>): Prisma__OrgLlmCredentialClient<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the AgentLlmOverride model
-   */
-  interface AgentLlmOverrideFieldRefs {
-    readonly id: FieldRef<"AgentLlmOverride", 'String'>
-    readonly agentId: FieldRef<"AgentLlmOverride", 'String'>
-    readonly credentialId: FieldRef<"AgentLlmOverride", 'String'>
-    readonly createdAt: FieldRef<"AgentLlmOverride", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * AgentLlmOverride findUnique
-   */
-  export type AgentLlmOverrideFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter, which AgentLlmOverride to fetch.
-     */
-    where: AgentLlmOverrideWhereUniqueInput
-  }
-
-  /**
-   * AgentLlmOverride findUniqueOrThrow
-   */
-  export type AgentLlmOverrideFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter, which AgentLlmOverride to fetch.
-     */
-    where: AgentLlmOverrideWhereUniqueInput
-  }
-
-  /**
-   * AgentLlmOverride findFirst
-   */
-  export type AgentLlmOverrideFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter, which AgentLlmOverride to fetch.
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AgentLlmOverrides to fetch.
-     */
-    orderBy?: AgentLlmOverrideOrderByWithRelationInput | AgentLlmOverrideOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for AgentLlmOverrides.
-     */
-    cursor?: AgentLlmOverrideWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AgentLlmOverrides from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AgentLlmOverrides.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of AgentLlmOverrides.
-     */
-    distinct?: AgentLlmOverrideScalarFieldEnum | AgentLlmOverrideScalarFieldEnum[]
-  }
-
-  /**
-   * AgentLlmOverride findFirstOrThrow
-   */
-  export type AgentLlmOverrideFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter, which AgentLlmOverride to fetch.
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AgentLlmOverrides to fetch.
-     */
-    orderBy?: AgentLlmOverrideOrderByWithRelationInput | AgentLlmOverrideOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for AgentLlmOverrides.
-     */
-    cursor?: AgentLlmOverrideWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AgentLlmOverrides from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AgentLlmOverrides.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of AgentLlmOverrides.
-     */
-    distinct?: AgentLlmOverrideScalarFieldEnum | AgentLlmOverrideScalarFieldEnum[]
-  }
-
-  /**
-   * AgentLlmOverride findMany
-   */
-  export type AgentLlmOverrideFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter, which AgentLlmOverrides to fetch.
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of AgentLlmOverrides to fetch.
-     */
-    orderBy?: AgentLlmOverrideOrderByWithRelationInput | AgentLlmOverrideOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing AgentLlmOverrides.
-     */
-    cursor?: AgentLlmOverrideWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` AgentLlmOverrides from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` AgentLlmOverrides.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of AgentLlmOverrides.
-     */
-    distinct?: AgentLlmOverrideScalarFieldEnum | AgentLlmOverrideScalarFieldEnum[]
-  }
-
-  /**
-   * AgentLlmOverride create
-   */
-  export type AgentLlmOverrideCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * The data needed to create a AgentLlmOverride.
-     */
-    data: XOR<AgentLlmOverrideCreateInput, AgentLlmOverrideUncheckedCreateInput>
-  }
-
-  /**
-   * AgentLlmOverride createMany
-   */
-  export type AgentLlmOverrideCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many AgentLlmOverrides.
-     */
-    data: AgentLlmOverrideCreateManyInput | AgentLlmOverrideCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * AgentLlmOverride createManyAndReturn
-   */
-  export type AgentLlmOverrideCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * The data used to create many AgentLlmOverrides.
-     */
-    data: AgentLlmOverrideCreateManyInput | AgentLlmOverrideCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AgentLlmOverride update
-   */
-  export type AgentLlmOverrideUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * The data needed to update a AgentLlmOverride.
-     */
-    data: XOR<AgentLlmOverrideUpdateInput, AgentLlmOverrideUncheckedUpdateInput>
-    /**
-     * Choose, which AgentLlmOverride to update.
-     */
-    where: AgentLlmOverrideWhereUniqueInput
-  }
-
-  /**
-   * AgentLlmOverride updateMany
-   */
-  export type AgentLlmOverrideUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update AgentLlmOverrides.
-     */
-    data: XOR<AgentLlmOverrideUpdateManyMutationInput, AgentLlmOverrideUncheckedUpdateManyInput>
-    /**
-     * Filter which AgentLlmOverrides to update
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * Limit how many AgentLlmOverrides to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * AgentLlmOverride updateManyAndReturn
-   */
-  export type AgentLlmOverrideUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * The data used to update AgentLlmOverrides.
-     */
-    data: XOR<AgentLlmOverrideUpdateManyMutationInput, AgentLlmOverrideUncheckedUpdateManyInput>
-    /**
-     * Filter which AgentLlmOverrides to update
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * Limit how many AgentLlmOverrides to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AgentLlmOverride upsert
-   */
-  export type AgentLlmOverrideUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * The filter to search for the AgentLlmOverride to update in case it exists.
-     */
-    where: AgentLlmOverrideWhereUniqueInput
-    /**
-     * In case the AgentLlmOverride found by the `where` argument doesn't exist, create a new AgentLlmOverride with this data.
-     */
-    create: XOR<AgentLlmOverrideCreateInput, AgentLlmOverrideUncheckedCreateInput>
-    /**
-     * In case the AgentLlmOverride was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<AgentLlmOverrideUpdateInput, AgentLlmOverrideUncheckedUpdateInput>
-  }
-
-  /**
-   * AgentLlmOverride delete
-   */
-  export type AgentLlmOverrideDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    /**
-     * Filter which AgentLlmOverride to delete.
-     */
-    where: AgentLlmOverrideWhereUniqueInput
-  }
-
-  /**
-   * AgentLlmOverride deleteMany
-   */
-  export type AgentLlmOverrideDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AgentLlmOverrides to delete
-     */
-    where?: AgentLlmOverrideWhereInput
-    /**
-     * Limit how many AgentLlmOverrides to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * AgentLlmOverride without action
-   */
-  export type AgentLlmOverrideDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model Organization
    */
 
@@ -9752,7 +7301,6 @@ export namespace Prisma {
     memberships?: boolean | Organization$membershipsArgs<ExtArgs>
     invitations?: boolean | Organization$invitationsArgs<ExtArgs>
     agents?: boolean | Organization$agentsArgs<ExtArgs>
-    llmCredentials?: boolean | Organization$llmCredentialsArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organization"]>
 
@@ -9785,7 +7333,6 @@ export namespace Prisma {
     memberships?: boolean | Organization$membershipsArgs<ExtArgs>
     invitations?: boolean | Organization$invitationsArgs<ExtArgs>
     agents?: boolean | Organization$agentsArgs<ExtArgs>
-    llmCredentials?: boolean | Organization$llmCredentialsArgs<ExtArgs>
     _count?: boolean | OrganizationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -9797,7 +7344,6 @@ export namespace Prisma {
       memberships: Prisma.$MembershipPayload<ExtArgs>[]
       invitations: Prisma.$InvitationPayload<ExtArgs>[]
       agents: Prisma.$AgentPayload<ExtArgs>[]
-      llmCredentials: Prisma.$OrgLlmCredentialPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10202,7 +7748,6 @@ export namespace Prisma {
     memberships<T extends Organization$membershipsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitations<T extends Organization$invitationsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     agents<T extends Organization$agentsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$agentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    llmCredentials<T extends Organization$llmCredentialsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$llmCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgLlmCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10699,30 +8244,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AgentScalarFieldEnum | AgentScalarFieldEnum[]
-  }
-
-  /**
-   * Organization.llmCredentials
-   */
-  export type Organization$llmCredentialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrgLlmCredential
-     */
-    select?: OrgLlmCredentialSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrgLlmCredential
-     */
-    omit?: OrgLlmCredentialOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrgLlmCredentialInclude<ExtArgs> | null
-    where?: OrgLlmCredentialWhereInput
-    orderBy?: OrgLlmCredentialOrderByWithRelationInput | OrgLlmCredentialOrderByWithRelationInput[]
-    cursor?: OrgLlmCredentialWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: OrgLlmCredentialScalarFieldEnum | OrgLlmCredentialScalarFieldEnum[]
   }
 
   /**
@@ -13292,7 +10813,6 @@ export namespace Prisma {
     visitors?: boolean | Agent$visitorsArgs<ExtArgs>
     leads?: boolean | Agent$leadsArgs<ExtArgs>
     conversations?: boolean | Agent$conversationsArgs<ExtArgs>
-    llmOverride?: boolean | Agent$llmOverrideArgs<ExtArgs>
     _count?: boolean | AgentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["agent"]>
 
@@ -13373,7 +10893,6 @@ export namespace Prisma {
     visitors?: boolean | Agent$visitorsArgs<ExtArgs>
     leads?: boolean | Agent$leadsArgs<ExtArgs>
     conversations?: boolean | Agent$conversationsArgs<ExtArgs>
-    llmOverride?: boolean | Agent$llmOverrideArgs<ExtArgs>
     _count?: boolean | AgentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AgentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13393,7 +10912,6 @@ export namespace Prisma {
       visitors: Prisma.$VisitorPayload<ExtArgs>[]
       leads: Prisma.$LeadPayload<ExtArgs>[]
       conversations: Prisma.$ConversationPayload<ExtArgs>[]
-      llmOverride: Prisma.$AgentLlmOverridePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13816,7 +11334,6 @@ export namespace Prisma {
     visitors<T extends Agent$visitorsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$visitorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VisitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leads<T extends Agent$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     conversations<T extends Agent$conversationsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    llmOverride<T extends Agent$llmOverrideArgs<ExtArgs> = {}>(args?: Subset<T, Agent$llmOverrideArgs<ExtArgs>>): Prisma__AgentLlmOverrideClient<$Result.GetResult<Prisma.$AgentLlmOverridePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14407,25 +11924,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
-  }
-
-  /**
-   * Agent.llmOverride
-   */
-  export type Agent$llmOverrideArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AgentLlmOverride
-     */
-    select?: AgentLlmOverrideSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AgentLlmOverride
-     */
-    omit?: AgentLlmOverrideOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AgentLlmOverrideInclude<ExtArgs> | null
-    where?: AgentLlmOverrideWhereInput
   }
 
   /**
@@ -23891,33 +21389,6 @@ export namespace Prisma {
   export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
-  export const OrgLlmCredentialScalarFieldEnum: {
-    id: 'id',
-    organizationId: 'organizationId',
-    provider: 'provider',
-    label: 'label',
-    ciphertext: 'ciphertext',
-    iv: 'iv',
-    tag: 'tag',
-    maskedSuffix: 'maskedSuffix',
-    isDefault: 'isDefault',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type OrgLlmCredentialScalarFieldEnum = (typeof OrgLlmCredentialScalarFieldEnum)[keyof typeof OrgLlmCredentialScalarFieldEnum]
-
-
-  export const AgentLlmOverrideScalarFieldEnum: {
-    id: 'id',
-    agentId: 'agentId',
-    credentialId: 'credentialId',
-    createdAt: 'createdAt'
-  };
-
-  export type AgentLlmOverrideScalarFieldEnum = (typeof AgentLlmOverrideScalarFieldEnum)[keyof typeof AgentLlmOverrideScalarFieldEnum]
-
-
   export const OrganizationScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -24214,20 +21685,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'LlmProvider'
-   */
-  export type EnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider'>
-    
-
-
-  /**
-   * Reference to a field of type 'LlmProvider[]'
-   */
-  export type ListEnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider[]'>
-    
-
-
-  /**
    * Reference to a field of type 'MembershipRole'
    */
   export type EnumMembershipRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MembershipRole'>
@@ -24252,6 +21709,20 @@ export namespace Prisma {
    * Reference to a field of type 'AgentIdentityPolicy[]'
    */
   export type ListEnumAgentIdentityPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgentIdentityPolicy[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LlmProvider'
+   */
+  export type EnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider'>
+    
+
+
+  /**
+   * Reference to a field of type 'LlmProvider[]'
+   */
+  export type ListEnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider[]'>
     
 
 
@@ -24685,147 +22156,6 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
   }
 
-  export type OrgLlmCredentialWhereInput = {
-    AND?: OrgLlmCredentialWhereInput | OrgLlmCredentialWhereInput[]
-    OR?: OrgLlmCredentialWhereInput[]
-    NOT?: OrgLlmCredentialWhereInput | OrgLlmCredentialWhereInput[]
-    id?: StringFilter<"OrgLlmCredential"> | string
-    organizationId?: StringFilter<"OrgLlmCredential"> | string
-    provider?: EnumLlmProviderFilter<"OrgLlmCredential"> | $Enums.LlmProvider
-    label?: StringFilter<"OrgLlmCredential"> | string
-    ciphertext?: StringFilter<"OrgLlmCredential"> | string
-    iv?: StringFilter<"OrgLlmCredential"> | string
-    tag?: StringFilter<"OrgLlmCredential"> | string
-    maskedSuffix?: StringFilter<"OrgLlmCredential"> | string
-    isDefault?: BoolFilter<"OrgLlmCredential"> | boolean
-    createdAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-    updatedAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
-    agentOverrides?: AgentLlmOverrideListRelationFilter
-  }
-
-  export type OrgLlmCredentialOrderByWithRelationInput = {
-    id?: SortOrder
-    organizationId?: SortOrder
-    provider?: SortOrder
-    label?: SortOrder
-    ciphertext?: SortOrder
-    iv?: SortOrder
-    tag?: SortOrder
-    maskedSuffix?: SortOrder
-    isDefault?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    organization?: OrganizationOrderByWithRelationInput
-    agentOverrides?: AgentLlmOverrideOrderByRelationAggregateInput
-  }
-
-  export type OrgLlmCredentialWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: OrgLlmCredentialWhereInput | OrgLlmCredentialWhereInput[]
-    OR?: OrgLlmCredentialWhereInput[]
-    NOT?: OrgLlmCredentialWhereInput | OrgLlmCredentialWhereInput[]
-    organizationId?: StringFilter<"OrgLlmCredential"> | string
-    provider?: EnumLlmProviderFilter<"OrgLlmCredential"> | $Enums.LlmProvider
-    label?: StringFilter<"OrgLlmCredential"> | string
-    ciphertext?: StringFilter<"OrgLlmCredential"> | string
-    iv?: StringFilter<"OrgLlmCredential"> | string
-    tag?: StringFilter<"OrgLlmCredential"> | string
-    maskedSuffix?: StringFilter<"OrgLlmCredential"> | string
-    isDefault?: BoolFilter<"OrgLlmCredential"> | boolean
-    createdAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-    updatedAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
-    agentOverrides?: AgentLlmOverrideListRelationFilter
-  }, "id">
-
-  export type OrgLlmCredentialOrderByWithAggregationInput = {
-    id?: SortOrder
-    organizationId?: SortOrder
-    provider?: SortOrder
-    label?: SortOrder
-    ciphertext?: SortOrder
-    iv?: SortOrder
-    tag?: SortOrder
-    maskedSuffix?: SortOrder
-    isDefault?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: OrgLlmCredentialCountOrderByAggregateInput
-    _max?: OrgLlmCredentialMaxOrderByAggregateInput
-    _min?: OrgLlmCredentialMinOrderByAggregateInput
-  }
-
-  export type OrgLlmCredentialScalarWhereWithAggregatesInput = {
-    AND?: OrgLlmCredentialScalarWhereWithAggregatesInput | OrgLlmCredentialScalarWhereWithAggregatesInput[]
-    OR?: OrgLlmCredentialScalarWhereWithAggregatesInput[]
-    NOT?: OrgLlmCredentialScalarWhereWithAggregatesInput | OrgLlmCredentialScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    organizationId?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    provider?: EnumLlmProviderWithAggregatesFilter<"OrgLlmCredential"> | $Enums.LlmProvider
-    label?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    ciphertext?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    iv?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    tag?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    maskedSuffix?: StringWithAggregatesFilter<"OrgLlmCredential"> | string
-    isDefault?: BoolWithAggregatesFilter<"OrgLlmCredential"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"OrgLlmCredential"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"OrgLlmCredential"> | Date | string
-  }
-
-  export type AgentLlmOverrideWhereInput = {
-    AND?: AgentLlmOverrideWhereInput | AgentLlmOverrideWhereInput[]
-    OR?: AgentLlmOverrideWhereInput[]
-    NOT?: AgentLlmOverrideWhereInput | AgentLlmOverrideWhereInput[]
-    id?: StringFilter<"AgentLlmOverride"> | string
-    agentId?: StringFilter<"AgentLlmOverride"> | string
-    credentialId?: StringFilter<"AgentLlmOverride"> | string
-    createdAt?: DateTimeFilter<"AgentLlmOverride"> | Date | string
-    agent?: XOR<AgentScalarRelationFilter, AgentWhereInput>
-    credential?: XOR<OrgLlmCredentialScalarRelationFilter, OrgLlmCredentialWhereInput>
-  }
-
-  export type AgentLlmOverrideOrderByWithRelationInput = {
-    id?: SortOrder
-    agentId?: SortOrder
-    credentialId?: SortOrder
-    createdAt?: SortOrder
-    agent?: AgentOrderByWithRelationInput
-    credential?: OrgLlmCredentialOrderByWithRelationInput
-  }
-
-  export type AgentLlmOverrideWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    agentId?: string
-    AND?: AgentLlmOverrideWhereInput | AgentLlmOverrideWhereInput[]
-    OR?: AgentLlmOverrideWhereInput[]
-    NOT?: AgentLlmOverrideWhereInput | AgentLlmOverrideWhereInput[]
-    credentialId?: StringFilter<"AgentLlmOverride"> | string
-    createdAt?: DateTimeFilter<"AgentLlmOverride"> | Date | string
-    agent?: XOR<AgentScalarRelationFilter, AgentWhereInput>
-    credential?: XOR<OrgLlmCredentialScalarRelationFilter, OrgLlmCredentialWhereInput>
-  }, "id" | "agentId">
-
-  export type AgentLlmOverrideOrderByWithAggregationInput = {
-    id?: SortOrder
-    agentId?: SortOrder
-    credentialId?: SortOrder
-    createdAt?: SortOrder
-    _count?: AgentLlmOverrideCountOrderByAggregateInput
-    _max?: AgentLlmOverrideMaxOrderByAggregateInput
-    _min?: AgentLlmOverrideMinOrderByAggregateInput
-  }
-
-  export type AgentLlmOverrideScalarWhereWithAggregatesInput = {
-    AND?: AgentLlmOverrideScalarWhereWithAggregatesInput | AgentLlmOverrideScalarWhereWithAggregatesInput[]
-    OR?: AgentLlmOverrideScalarWhereWithAggregatesInput[]
-    NOT?: AgentLlmOverrideScalarWhereWithAggregatesInput | AgentLlmOverrideScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"AgentLlmOverride"> | string
-    agentId?: StringWithAggregatesFilter<"AgentLlmOverride"> | string
-    credentialId?: StringWithAggregatesFilter<"AgentLlmOverride"> | string
-    createdAt?: DateTimeWithAggregatesFilter<"AgentLlmOverride"> | Date | string
-  }
-
   export type OrganizationWhereInput = {
     AND?: OrganizationWhereInput | OrganizationWhereInput[]
     OR?: OrganizationWhereInput[]
@@ -24838,7 +22168,6 @@ export namespace Prisma {
     memberships?: MembershipListRelationFilter
     invitations?: InvitationListRelationFilter
     agents?: AgentListRelationFilter
-    llmCredentials?: OrgLlmCredentialListRelationFilter
   }
 
   export type OrganizationOrderByWithRelationInput = {
@@ -24850,7 +22179,6 @@ export namespace Prisma {
     memberships?: MembershipOrderByRelationAggregateInput
     invitations?: InvitationOrderByRelationAggregateInput
     agents?: AgentOrderByRelationAggregateInput
-    llmCredentials?: OrgLlmCredentialOrderByRelationAggregateInput
   }
 
   export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -24865,7 +22193,6 @@ export namespace Prisma {
     memberships?: MembershipListRelationFilter
     invitations?: InvitationListRelationFilter
     agents?: AgentListRelationFilter
-    llmCredentials?: OrgLlmCredentialListRelationFilter
   }, "id" | "slug">
 
   export type OrganizationOrderByWithAggregationInput = {
@@ -25067,7 +22394,6 @@ export namespace Prisma {
     visitors?: VisitorListRelationFilter
     leads?: LeadListRelationFilter
     conversations?: ConversationListRelationFilter
-    llmOverride?: XOR<AgentLlmOverrideNullableScalarRelationFilter, AgentLlmOverrideWhereInput> | null
   }
 
   export type AgentOrderByWithRelationInput = {
@@ -25097,7 +22423,6 @@ export namespace Prisma {
     visitors?: VisitorOrderByRelationAggregateInput
     leads?: LeadOrderByRelationAggregateInput
     conversations?: ConversationOrderByRelationAggregateInput
-    llmOverride?: AgentLlmOverrideOrderByWithRelationInput
   }
 
   export type AgentWhereUniqueInput = Prisma.AtLeast<{
@@ -25131,7 +22456,6 @@ export namespace Prisma {
     visitors?: VisitorListRelationFilter
     leads?: LeadListRelationFilter
     conversations?: ConversationListRelationFilter
-    llmOverride?: XOR<AgentLlmOverrideNullableScalarRelationFilter, AgentLlmOverrideWhereInput> | null
   }, "id" | "organizationId_slug">
 
   export type AgentOrderByWithAggregationInput = {
@@ -26281,154 +23605,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type OrgLlmCredentialCreateInput = {
-    id?: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organization: OrganizationCreateNestedOneWithoutLlmCredentialsInput
-    agentOverrides?: AgentLlmOverrideCreateNestedManyWithoutCredentialInput
-  }
-
-  export type OrgLlmCredentialUncheckedCreateInput = {
-    id?: string
-    organizationId: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    agentOverrides?: AgentLlmOverrideUncheckedCreateNestedManyWithoutCredentialInput
-  }
-
-  export type OrgLlmCredentialUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organization?: OrganizationUpdateOneRequiredWithoutLlmCredentialsNestedInput
-    agentOverrides?: AgentLlmOverrideUpdateManyWithoutCredentialNestedInput
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    organizationId?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    agentOverrides?: AgentLlmOverrideUncheckedUpdateManyWithoutCredentialNestedInput
-  }
-
-  export type OrgLlmCredentialCreateManyInput = {
-    id?: string
-    organizationId: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type OrgLlmCredentialUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    organizationId?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AgentLlmOverrideCreateInput = {
-    id?: string
-    createdAt?: Date | string
-    agent: AgentCreateNestedOneWithoutLlmOverrideInput
-    credential: OrgLlmCredentialCreateNestedOneWithoutAgentOverridesInput
-  }
-
-  export type AgentLlmOverrideUncheckedCreateInput = {
-    id?: string
-    agentId: string
-    credentialId: string
-    createdAt?: Date | string
-  }
-
-  export type AgentLlmOverrideUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    agent?: AgentUpdateOneRequiredWithoutLlmOverrideNestedInput
-    credential?: OrgLlmCredentialUpdateOneRequiredWithoutAgentOverridesNestedInput
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    agentId?: StringFieldUpdateOperationsInput | string
-    credentialId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AgentLlmOverrideCreateManyInput = {
-    id?: string
-    agentId: string
-    credentialId: string
-    createdAt?: Date | string
-  }
-
-  export type AgentLlmOverrideUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    agentId?: StringFieldUpdateOperationsInput | string
-    credentialId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type OrganizationCreateInput = {
     id?: string
     name: string
@@ -26438,7 +23614,6 @@ export namespace Prisma {
     memberships?: MembershipCreateNestedManyWithoutOrganizationInput
     invitations?: InvitationCreateNestedManyWithoutOrganizationInput
     agents?: AgentCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateInput = {
@@ -26450,7 +23625,6 @@ export namespace Prisma {
     memberships?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     invitations?: InvitationUncheckedCreateNestedManyWithoutOrganizationInput
     agents?: AgentUncheckedCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUpdateInput = {
@@ -26462,7 +23636,6 @@ export namespace Prisma {
     memberships?: MembershipUpdateManyWithoutOrganizationNestedInput
     invitations?: InvitationUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateInput = {
@@ -26474,7 +23647,6 @@ export namespace Prisma {
     memberships?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     invitations?: InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUncheckedUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationCreateManyInput = {
@@ -26677,7 +23849,6 @@ export namespace Prisma {
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateInput = {
@@ -26706,7 +23877,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUpdateInput = {
@@ -26735,7 +23905,6 @@ export namespace Prisma {
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateInput = {
@@ -26764,7 +23933,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentCreateManyInput = {
@@ -27961,128 +25129,13 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type EnumLlmProviderFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
-  }
-
-  export type OrganizationScalarRelationFilter = {
-    is?: OrganizationWhereInput
-    isNot?: OrganizationWhereInput
-  }
-
-  export type AgentLlmOverrideListRelationFilter = {
-    every?: AgentLlmOverrideWhereInput
-    some?: AgentLlmOverrideWhereInput
-    none?: AgentLlmOverrideWhereInput
-  }
-
-  export type AgentLlmOverrideOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type OrgLlmCredentialCountOrderByAggregateInput = {
-    id?: SortOrder
-    organizationId?: SortOrder
-    provider?: SortOrder
-    label?: SortOrder
-    ciphertext?: SortOrder
-    iv?: SortOrder
-    tag?: SortOrder
-    maskedSuffix?: SortOrder
-    isDefault?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type OrgLlmCredentialMaxOrderByAggregateInput = {
-    id?: SortOrder
-    organizationId?: SortOrder
-    provider?: SortOrder
-    label?: SortOrder
-    ciphertext?: SortOrder
-    iv?: SortOrder
-    tag?: SortOrder
-    maskedSuffix?: SortOrder
-    isDefault?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type OrgLlmCredentialMinOrderByAggregateInput = {
-    id?: SortOrder
-    organizationId?: SortOrder
-    provider?: SortOrder
-    label?: SortOrder
-    ciphertext?: SortOrder
-    iv?: SortOrder
-    tag?: SortOrder
-    maskedSuffix?: SortOrder
-    isDefault?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type EnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
-    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
-  }
-
-  export type AgentScalarRelationFilter = {
-    is?: AgentWhereInput
-    isNot?: AgentWhereInput
-  }
-
-  export type OrgLlmCredentialScalarRelationFilter = {
-    is?: OrgLlmCredentialWhereInput
-    isNot?: OrgLlmCredentialWhereInput
-  }
-
-  export type AgentLlmOverrideCountOrderByAggregateInput = {
-    id?: SortOrder
-    agentId?: SortOrder
-    credentialId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type AgentLlmOverrideMaxOrderByAggregateInput = {
-    id?: SortOrder
-    agentId?: SortOrder
-    credentialId?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type AgentLlmOverrideMinOrderByAggregateInput = {
-    id?: SortOrder
-    agentId?: SortOrder
-    credentialId?: SortOrder
-    createdAt?: SortOrder
-  }
-
   export type AgentListRelationFilter = {
     every?: AgentWhereInput
     some?: AgentWhereInput
     none?: AgentWhereInput
   }
 
-  export type OrgLlmCredentialListRelationFilter = {
-    every?: OrgLlmCredentialWhereInput
-    some?: OrgLlmCredentialWhereInput
-    none?: OrgLlmCredentialWhereInput
-  }
-
   export type AgentOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type OrgLlmCredentialOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -28115,6 +25168,11 @@ export namespace Prisma {
     in?: $Enums.MembershipRole[] | ListEnumMembershipRoleFieldRefInput<$PrismaModel>
     notIn?: $Enums.MembershipRole[] | ListEnumMembershipRoleFieldRefInput<$PrismaModel>
     not?: NestedEnumMembershipRoleFilter<$PrismaModel> | $Enums.MembershipRole
+  }
+
+  export type OrganizationScalarRelationFilter = {
+    is?: OrganizationWhereInput
+    isNot?: OrganizationWhereInput
   }
 
   export type MembershipOrganizationIdUserIdCompoundUniqueInput = {
@@ -28210,6 +25268,13 @@ export namespace Prisma {
     not?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel> | $Enums.AgentIdentityPolicy
   }
 
+  export type EnumLlmProviderFilter<$PrismaModel = never> = {
+    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -28286,11 +25351,6 @@ export namespace Prisma {
     every?: ConversationWhereInput
     some?: ConversationWhereInput
     none?: ConversationWhereInput
-  }
-
-  export type AgentLlmOverrideNullableScalarRelationFilter = {
-    is?: AgentLlmOverrideWhereInput | null
-    isNot?: AgentLlmOverrideWhereInput | null
   }
 
   export type KbArticleOrderByRelationAggregateInput = {
@@ -28402,6 +25462,16 @@ export namespace Prisma {
     _max?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
   }
 
+  export type EnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
+    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
+  }
+
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -28449,6 +25519,11 @@ export namespace Prisma {
     in?: $Enums.KbArticleSource[] | ListEnumKbArticleSourceFieldRefInput<$PrismaModel>
     notIn?: $Enums.KbArticleSource[] | ListEnumKbArticleSourceFieldRefInput<$PrismaModel>
     not?: NestedEnumKbArticleSourceFilter<$PrismaModel> | $Enums.KbArticleSource
+  }
+
+  export type AgentScalarRelationFilter = {
+    is?: AgentWhereInput
+    isNot?: AgentWhereInput
   }
 
   export type KbArticleCountOrderByAggregateInput = {
@@ -29347,94 +26422,6 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountsInput, UserUpdateWithoutAccountsInput>, UserUncheckedUpdateWithoutAccountsInput>
   }
 
-  export type OrganizationCreateNestedOneWithoutLlmCredentialsInput = {
-    create?: XOR<OrganizationCreateWithoutLlmCredentialsInput, OrganizationUncheckedCreateWithoutLlmCredentialsInput>
-    connectOrCreate?: OrganizationCreateOrConnectWithoutLlmCredentialsInput
-    connect?: OrganizationWhereUniqueInput
-  }
-
-  export type AgentLlmOverrideCreateNestedManyWithoutCredentialInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput> | AgentLlmOverrideCreateWithoutCredentialInput[] | AgentLlmOverrideUncheckedCreateWithoutCredentialInput[]
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutCredentialInput | AgentLlmOverrideCreateOrConnectWithoutCredentialInput[]
-    createMany?: AgentLlmOverrideCreateManyCredentialInputEnvelope
-    connect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-  }
-
-  export type AgentLlmOverrideUncheckedCreateNestedManyWithoutCredentialInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput> | AgentLlmOverrideCreateWithoutCredentialInput[] | AgentLlmOverrideUncheckedCreateWithoutCredentialInput[]
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutCredentialInput | AgentLlmOverrideCreateOrConnectWithoutCredentialInput[]
-    createMany?: AgentLlmOverrideCreateManyCredentialInputEnvelope
-    connect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-  }
-
-  export type EnumLlmProviderFieldUpdateOperationsInput = {
-    set?: $Enums.LlmProvider
-  }
-
-  export type OrganizationUpdateOneRequiredWithoutLlmCredentialsNestedInput = {
-    create?: XOR<OrganizationCreateWithoutLlmCredentialsInput, OrganizationUncheckedCreateWithoutLlmCredentialsInput>
-    connectOrCreate?: OrganizationCreateOrConnectWithoutLlmCredentialsInput
-    upsert?: OrganizationUpsertWithoutLlmCredentialsInput
-    connect?: OrganizationWhereUniqueInput
-    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutLlmCredentialsInput, OrganizationUpdateWithoutLlmCredentialsInput>, OrganizationUncheckedUpdateWithoutLlmCredentialsInput>
-  }
-
-  export type AgentLlmOverrideUpdateManyWithoutCredentialNestedInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput> | AgentLlmOverrideCreateWithoutCredentialInput[] | AgentLlmOverrideUncheckedCreateWithoutCredentialInput[]
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutCredentialInput | AgentLlmOverrideCreateOrConnectWithoutCredentialInput[]
-    upsert?: AgentLlmOverrideUpsertWithWhereUniqueWithoutCredentialInput | AgentLlmOverrideUpsertWithWhereUniqueWithoutCredentialInput[]
-    createMany?: AgentLlmOverrideCreateManyCredentialInputEnvelope
-    set?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    disconnect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    delete?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    connect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    update?: AgentLlmOverrideUpdateWithWhereUniqueWithoutCredentialInput | AgentLlmOverrideUpdateWithWhereUniqueWithoutCredentialInput[]
-    updateMany?: AgentLlmOverrideUpdateManyWithWhereWithoutCredentialInput | AgentLlmOverrideUpdateManyWithWhereWithoutCredentialInput[]
-    deleteMany?: AgentLlmOverrideScalarWhereInput | AgentLlmOverrideScalarWhereInput[]
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateManyWithoutCredentialNestedInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput> | AgentLlmOverrideCreateWithoutCredentialInput[] | AgentLlmOverrideUncheckedCreateWithoutCredentialInput[]
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutCredentialInput | AgentLlmOverrideCreateOrConnectWithoutCredentialInput[]
-    upsert?: AgentLlmOverrideUpsertWithWhereUniqueWithoutCredentialInput | AgentLlmOverrideUpsertWithWhereUniqueWithoutCredentialInput[]
-    createMany?: AgentLlmOverrideCreateManyCredentialInputEnvelope
-    set?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    disconnect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    delete?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    connect?: AgentLlmOverrideWhereUniqueInput | AgentLlmOverrideWhereUniqueInput[]
-    update?: AgentLlmOverrideUpdateWithWhereUniqueWithoutCredentialInput | AgentLlmOverrideUpdateWithWhereUniqueWithoutCredentialInput[]
-    updateMany?: AgentLlmOverrideUpdateManyWithWhereWithoutCredentialInput | AgentLlmOverrideUpdateManyWithWhereWithoutCredentialInput[]
-    deleteMany?: AgentLlmOverrideScalarWhereInput | AgentLlmOverrideScalarWhereInput[]
-  }
-
-  export type AgentCreateNestedOneWithoutLlmOverrideInput = {
-    create?: XOR<AgentCreateWithoutLlmOverrideInput, AgentUncheckedCreateWithoutLlmOverrideInput>
-    connectOrCreate?: AgentCreateOrConnectWithoutLlmOverrideInput
-    connect?: AgentWhereUniqueInput
-  }
-
-  export type OrgLlmCredentialCreateNestedOneWithoutAgentOverridesInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedCreateWithoutAgentOverridesInput>
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutAgentOverridesInput
-    connect?: OrgLlmCredentialWhereUniqueInput
-  }
-
-  export type AgentUpdateOneRequiredWithoutLlmOverrideNestedInput = {
-    create?: XOR<AgentCreateWithoutLlmOverrideInput, AgentUncheckedCreateWithoutLlmOverrideInput>
-    connectOrCreate?: AgentCreateOrConnectWithoutLlmOverrideInput
-    upsert?: AgentUpsertWithoutLlmOverrideInput
-    connect?: AgentWhereUniqueInput
-    update?: XOR<XOR<AgentUpdateToOneWithWhereWithoutLlmOverrideInput, AgentUpdateWithoutLlmOverrideInput>, AgentUncheckedUpdateWithoutLlmOverrideInput>
-  }
-
-  export type OrgLlmCredentialUpdateOneRequiredWithoutAgentOverridesNestedInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedCreateWithoutAgentOverridesInput>
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutAgentOverridesInput
-    upsert?: OrgLlmCredentialUpsertWithoutAgentOverridesInput
-    connect?: OrgLlmCredentialWhereUniqueInput
-    update?: XOR<XOR<OrgLlmCredentialUpdateToOneWithWhereWithoutAgentOverridesInput, OrgLlmCredentialUpdateWithoutAgentOverridesInput>, OrgLlmCredentialUncheckedUpdateWithoutAgentOverridesInput>
-  }
-
   export type MembershipCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<MembershipCreateWithoutOrganizationInput, MembershipUncheckedCreateWithoutOrganizationInput> | MembershipCreateWithoutOrganizationInput[] | MembershipUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MembershipCreateOrConnectWithoutOrganizationInput | MembershipCreateOrConnectWithoutOrganizationInput[]
@@ -29456,13 +26443,6 @@ export namespace Prisma {
     connect?: AgentWhereUniqueInput | AgentWhereUniqueInput[]
   }
 
-  export type OrgLlmCredentialCreateNestedManyWithoutOrganizationInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput> | OrgLlmCredentialCreateWithoutOrganizationInput[] | OrgLlmCredentialUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutOrganizationInput | OrgLlmCredentialCreateOrConnectWithoutOrganizationInput[]
-    createMany?: OrgLlmCredentialCreateManyOrganizationInputEnvelope
-    connect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-  }
-
   export type MembershipUncheckedCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<MembershipCreateWithoutOrganizationInput, MembershipUncheckedCreateWithoutOrganizationInput> | MembershipCreateWithoutOrganizationInput[] | MembershipUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MembershipCreateOrConnectWithoutOrganizationInput | MembershipCreateOrConnectWithoutOrganizationInput[]
@@ -29482,13 +26462,6 @@ export namespace Prisma {
     connectOrCreate?: AgentCreateOrConnectWithoutOrganizationInput | AgentCreateOrConnectWithoutOrganizationInput[]
     createMany?: AgentCreateManyOrganizationInputEnvelope
     connect?: AgentWhereUniqueInput | AgentWhereUniqueInput[]
-  }
-
-  export type OrgLlmCredentialUncheckedCreateNestedManyWithoutOrganizationInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput> | OrgLlmCredentialCreateWithoutOrganizationInput[] | OrgLlmCredentialUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutOrganizationInput | OrgLlmCredentialCreateOrConnectWithoutOrganizationInput[]
-    createMany?: OrgLlmCredentialCreateManyOrganizationInputEnvelope
-    connect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
   }
 
   export type MembershipUpdateManyWithoutOrganizationNestedInput = {
@@ -29533,20 +26506,6 @@ export namespace Prisma {
     deleteMany?: AgentScalarWhereInput | AgentScalarWhereInput[]
   }
 
-  export type OrgLlmCredentialUpdateManyWithoutOrganizationNestedInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput> | OrgLlmCredentialCreateWithoutOrganizationInput[] | OrgLlmCredentialUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutOrganizationInput | OrgLlmCredentialCreateOrConnectWithoutOrganizationInput[]
-    upsert?: OrgLlmCredentialUpsertWithWhereUniqueWithoutOrganizationInput | OrgLlmCredentialUpsertWithWhereUniqueWithoutOrganizationInput[]
-    createMany?: OrgLlmCredentialCreateManyOrganizationInputEnvelope
-    set?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    disconnect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    delete?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    connect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    update?: OrgLlmCredentialUpdateWithWhereUniqueWithoutOrganizationInput | OrgLlmCredentialUpdateWithWhereUniqueWithoutOrganizationInput[]
-    updateMany?: OrgLlmCredentialUpdateManyWithWhereWithoutOrganizationInput | OrgLlmCredentialUpdateManyWithWhereWithoutOrganizationInput[]
-    deleteMany?: OrgLlmCredentialScalarWhereInput | OrgLlmCredentialScalarWhereInput[]
-  }
-
   export type MembershipUncheckedUpdateManyWithoutOrganizationNestedInput = {
     create?: XOR<MembershipCreateWithoutOrganizationInput, MembershipUncheckedCreateWithoutOrganizationInput> | MembershipCreateWithoutOrganizationInput[] | MembershipUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: MembershipCreateOrConnectWithoutOrganizationInput | MembershipCreateOrConnectWithoutOrganizationInput[]
@@ -29587,20 +26546,6 @@ export namespace Prisma {
     update?: AgentUpdateWithWhereUniqueWithoutOrganizationInput | AgentUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: AgentUpdateManyWithWhereWithoutOrganizationInput | AgentUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: AgentScalarWhereInput | AgentScalarWhereInput[]
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationNestedInput = {
-    create?: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput> | OrgLlmCredentialCreateWithoutOrganizationInput[] | OrgLlmCredentialUncheckedCreateWithoutOrganizationInput[]
-    connectOrCreate?: OrgLlmCredentialCreateOrConnectWithoutOrganizationInput | OrgLlmCredentialCreateOrConnectWithoutOrganizationInput[]
-    upsert?: OrgLlmCredentialUpsertWithWhereUniqueWithoutOrganizationInput | OrgLlmCredentialUpsertWithWhereUniqueWithoutOrganizationInput[]
-    createMany?: OrgLlmCredentialCreateManyOrganizationInputEnvelope
-    set?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    disconnect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    delete?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    connect?: OrgLlmCredentialWhereUniqueInput | OrgLlmCredentialWhereUniqueInput[]
-    update?: OrgLlmCredentialUpdateWithWhereUniqueWithoutOrganizationInput | OrgLlmCredentialUpdateWithWhereUniqueWithoutOrganizationInput[]
-    updateMany?: OrgLlmCredentialUpdateManyWithWhereWithoutOrganizationInput | OrgLlmCredentialUpdateManyWithWhereWithoutOrganizationInput[]
-    deleteMany?: OrgLlmCredentialScalarWhereInput | OrgLlmCredentialScalarWhereInput[]
   }
 
   export type OrganizationCreateNestedOneWithoutMembershipsInput = {
@@ -29714,12 +26659,6 @@ export namespace Prisma {
     connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
   }
 
-  export type AgentLlmOverrideCreateNestedOneWithoutAgentInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutAgentInput
-    connect?: AgentLlmOverrideWhereUniqueInput
-  }
-
   export type KbArticleUncheckedCreateNestedManyWithoutAgentInput = {
     create?: XOR<KbArticleCreateWithoutAgentInput, KbArticleUncheckedCreateWithoutAgentInput> | KbArticleCreateWithoutAgentInput[] | KbArticleUncheckedCreateWithoutAgentInput[]
     connectOrCreate?: KbArticleCreateOrConnectWithoutAgentInput | KbArticleCreateOrConnectWithoutAgentInput[]
@@ -29759,14 +26698,12 @@ export namespace Prisma {
     connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
   }
 
-  export type AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutAgentInput
-    connect?: AgentLlmOverrideWhereUniqueInput
-  }
-
   export type EnumAgentIdentityPolicyFieldUpdateOperationsInput = {
     set?: $Enums.AgentIdentityPolicy
+  }
+
+  export type EnumLlmProviderFieldUpdateOperationsInput = {
+    set?: $Enums.LlmProvider
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -29870,16 +26807,6 @@ export namespace Prisma {
     deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
   }
 
-  export type AgentLlmOverrideUpdateOneWithoutAgentNestedInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutAgentInput
-    upsert?: AgentLlmOverrideUpsertWithoutAgentInput
-    disconnect?: AgentLlmOverrideWhereInput | boolean
-    delete?: AgentLlmOverrideWhereInput | boolean
-    connect?: AgentLlmOverrideWhereUniqueInput
-    update?: XOR<XOR<AgentLlmOverrideUpdateToOneWithWhereWithoutAgentInput, AgentLlmOverrideUpdateWithoutAgentInput>, AgentLlmOverrideUncheckedUpdateWithoutAgentInput>
-  }
-
   export type KbArticleUncheckedUpdateManyWithoutAgentNestedInput = {
     create?: XOR<KbArticleCreateWithoutAgentInput, KbArticleUncheckedCreateWithoutAgentInput> | KbArticleCreateWithoutAgentInput[] | KbArticleUncheckedCreateWithoutAgentInput[]
     connectOrCreate?: KbArticleCreateOrConnectWithoutAgentInput | KbArticleCreateOrConnectWithoutAgentInput[]
@@ -29958,16 +26885,6 @@ export namespace Prisma {
     update?: ConversationUpdateWithWhereUniqueWithoutAgentInput | ConversationUpdateWithWhereUniqueWithoutAgentInput[]
     updateMany?: ConversationUpdateManyWithWhereWithoutAgentInput | ConversationUpdateManyWithWhereWithoutAgentInput[]
     deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput = {
-    create?: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-    connectOrCreate?: AgentLlmOverrideCreateOrConnectWithoutAgentInput
-    upsert?: AgentLlmOverrideUpsertWithoutAgentInput
-    disconnect?: AgentLlmOverrideWhereInput | boolean
-    delete?: AgentLlmOverrideWhereInput | boolean
-    connect?: AgentLlmOverrideWhereUniqueInput
-    update?: XOR<XOR<AgentLlmOverrideUpdateToOneWithWhereWithoutAgentInput, AgentLlmOverrideUpdateWithoutAgentInput>, AgentLlmOverrideUncheckedUpdateWithoutAgentInput>
   }
 
   export type AgentCreateNestedOneWithoutKbArticlesInput = {
@@ -30511,23 +27428,6 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
-  export type NestedEnumLlmProviderFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
-  }
-
-  export type NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
-    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
-  }
-
   export type NestedEnumMembershipRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.MembershipRole | EnumMembershipRoleFieldRefInput<$PrismaModel>
     in?: $Enums.MembershipRole[] | ListEnumMembershipRoleFieldRefInput<$PrismaModel>
@@ -30552,6 +27452,13 @@ export namespace Prisma {
     not?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel> | $Enums.AgentIdentityPolicy
   }
 
+  export type NestedEnumLlmProviderFilter<$PrismaModel = never> = {
+    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
+  }
+
   export type NestedEnumAgentIdentityPolicyWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AgentIdentityPolicy | EnumAgentIdentityPolicyFieldRefInput<$PrismaModel>
     in?: $Enums.AgentIdentityPolicy[] | ListEnumAgentIdentityPolicyFieldRefInput<$PrismaModel>
@@ -30560,6 +27467,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
     _max?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
+    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -31208,314 +28125,6 @@ export namespace Prisma {
     invitationsSent?: InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   }
 
-  export type OrganizationCreateWithoutLlmCredentialsInput = {
-    id?: string
-    name: string
-    slug: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    memberships?: MembershipCreateNestedManyWithoutOrganizationInput
-    invitations?: InvitationCreateNestedManyWithoutOrganizationInput
-    agents?: AgentCreateNestedManyWithoutOrganizationInput
-  }
-
-  export type OrganizationUncheckedCreateWithoutLlmCredentialsInput = {
-    id?: string
-    name: string
-    slug: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    memberships?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
-    invitations?: InvitationUncheckedCreateNestedManyWithoutOrganizationInput
-    agents?: AgentUncheckedCreateNestedManyWithoutOrganizationInput
-  }
-
-  export type OrganizationCreateOrConnectWithoutLlmCredentialsInput = {
-    where: OrganizationWhereUniqueInput
-    create: XOR<OrganizationCreateWithoutLlmCredentialsInput, OrganizationUncheckedCreateWithoutLlmCredentialsInput>
-  }
-
-  export type AgentLlmOverrideCreateWithoutCredentialInput = {
-    id?: string
-    createdAt?: Date | string
-    agent: AgentCreateNestedOneWithoutLlmOverrideInput
-  }
-
-  export type AgentLlmOverrideUncheckedCreateWithoutCredentialInput = {
-    id?: string
-    agentId: string
-    createdAt?: Date | string
-  }
-
-  export type AgentLlmOverrideCreateOrConnectWithoutCredentialInput = {
-    where: AgentLlmOverrideWhereUniqueInput
-    create: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput>
-  }
-
-  export type AgentLlmOverrideCreateManyCredentialInputEnvelope = {
-    data: AgentLlmOverrideCreateManyCredentialInput | AgentLlmOverrideCreateManyCredentialInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type OrganizationUpsertWithoutLlmCredentialsInput = {
-    update: XOR<OrganizationUpdateWithoutLlmCredentialsInput, OrganizationUncheckedUpdateWithoutLlmCredentialsInput>
-    create: XOR<OrganizationCreateWithoutLlmCredentialsInput, OrganizationUncheckedCreateWithoutLlmCredentialsInput>
-    where?: OrganizationWhereInput
-  }
-
-  export type OrganizationUpdateToOneWithWhereWithoutLlmCredentialsInput = {
-    where?: OrganizationWhereInput
-    data: XOR<OrganizationUpdateWithoutLlmCredentialsInput, OrganizationUncheckedUpdateWithoutLlmCredentialsInput>
-  }
-
-  export type OrganizationUpdateWithoutLlmCredentialsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    memberships?: MembershipUpdateManyWithoutOrganizationNestedInput
-    invitations?: InvitationUpdateManyWithoutOrganizationNestedInput
-    agents?: AgentUpdateManyWithoutOrganizationNestedInput
-  }
-
-  export type OrganizationUncheckedUpdateWithoutLlmCredentialsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    memberships?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
-    invitations?: InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
-    agents?: AgentUncheckedUpdateManyWithoutOrganizationNestedInput
-  }
-
-  export type AgentLlmOverrideUpsertWithWhereUniqueWithoutCredentialInput = {
-    where: AgentLlmOverrideWhereUniqueInput
-    update: XOR<AgentLlmOverrideUpdateWithoutCredentialInput, AgentLlmOverrideUncheckedUpdateWithoutCredentialInput>
-    create: XOR<AgentLlmOverrideCreateWithoutCredentialInput, AgentLlmOverrideUncheckedCreateWithoutCredentialInput>
-  }
-
-  export type AgentLlmOverrideUpdateWithWhereUniqueWithoutCredentialInput = {
-    where: AgentLlmOverrideWhereUniqueInput
-    data: XOR<AgentLlmOverrideUpdateWithoutCredentialInput, AgentLlmOverrideUncheckedUpdateWithoutCredentialInput>
-  }
-
-  export type AgentLlmOverrideUpdateManyWithWhereWithoutCredentialInput = {
-    where: AgentLlmOverrideScalarWhereInput
-    data: XOR<AgentLlmOverrideUpdateManyMutationInput, AgentLlmOverrideUncheckedUpdateManyWithoutCredentialInput>
-  }
-
-  export type AgentLlmOverrideScalarWhereInput = {
-    AND?: AgentLlmOverrideScalarWhereInput | AgentLlmOverrideScalarWhereInput[]
-    OR?: AgentLlmOverrideScalarWhereInput[]
-    NOT?: AgentLlmOverrideScalarWhereInput | AgentLlmOverrideScalarWhereInput[]
-    id?: StringFilter<"AgentLlmOverride"> | string
-    agentId?: StringFilter<"AgentLlmOverride"> | string
-    credentialId?: StringFilter<"AgentLlmOverride"> | string
-    createdAt?: DateTimeFilter<"AgentLlmOverride"> | Date | string
-  }
-
-  export type AgentCreateWithoutLlmOverrideInput = {
-    id?: string
-    name: string
-    slug: string
-    greeting?: string
-    accentColor?: string
-    identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
-    defaultModel?: string
-    systemPromptOverlay?: string | null
-    fallbackMessage?: string
-    maxTurns?: number
-    naturalMessaging?: boolean
-    leadCaptureEnabled?: boolean
-    contactFields?: AgentCreatecontactFieldsInput | string[]
-    leadFields?: JsonNullValueInput | InputJsonValue
-    captureNotableDetails?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organization: OrganizationCreateNestedOneWithoutAgentsInput
-    kbArticles?: KbArticleCreateNestedManyWithoutAgentInput
-    kbChunks?: KbChunkCreateNestedManyWithoutAgentInput
-    tools?: ToolCreateNestedManyWithoutAgentInput
-    visitors?: VisitorCreateNestedManyWithoutAgentInput
-    leads?: LeadCreateNestedManyWithoutAgentInput
-    conversations?: ConversationCreateNestedManyWithoutAgentInput
-  }
-
-  export type AgentUncheckedCreateWithoutLlmOverrideInput = {
-    id?: string
-    organizationId: string
-    name: string
-    slug: string
-    greeting?: string
-    accentColor?: string
-    identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
-    defaultModel?: string
-    systemPromptOverlay?: string | null
-    fallbackMessage?: string
-    maxTurns?: number
-    naturalMessaging?: boolean
-    leadCaptureEnabled?: boolean
-    contactFields?: AgentCreatecontactFieldsInput | string[]
-    leadFields?: JsonNullValueInput | InputJsonValue
-    captureNotableDetails?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    kbArticles?: KbArticleUncheckedCreateNestedManyWithoutAgentInput
-    kbChunks?: KbChunkUncheckedCreateNestedManyWithoutAgentInput
-    tools?: ToolUncheckedCreateNestedManyWithoutAgentInput
-    visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
-    leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
-    conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-  }
-
-  export type AgentCreateOrConnectWithoutLlmOverrideInput = {
-    where: AgentWhereUniqueInput
-    create: XOR<AgentCreateWithoutLlmOverrideInput, AgentUncheckedCreateWithoutLlmOverrideInput>
-  }
-
-  export type OrgLlmCredentialCreateWithoutAgentOverridesInput = {
-    id?: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    organization: OrganizationCreateNestedOneWithoutLlmCredentialsInput
-  }
-
-  export type OrgLlmCredentialUncheckedCreateWithoutAgentOverridesInput = {
-    id?: string
-    organizationId: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type OrgLlmCredentialCreateOrConnectWithoutAgentOverridesInput = {
-    where: OrgLlmCredentialWhereUniqueInput
-    create: XOR<OrgLlmCredentialCreateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedCreateWithoutAgentOverridesInput>
-  }
-
-  export type AgentUpsertWithoutLlmOverrideInput = {
-    update: XOR<AgentUpdateWithoutLlmOverrideInput, AgentUncheckedUpdateWithoutLlmOverrideInput>
-    create: XOR<AgentCreateWithoutLlmOverrideInput, AgentUncheckedCreateWithoutLlmOverrideInput>
-    where?: AgentWhereInput
-  }
-
-  export type AgentUpdateToOneWithWhereWithoutLlmOverrideInput = {
-    where?: AgentWhereInput
-    data: XOR<AgentUpdateWithoutLlmOverrideInput, AgentUncheckedUpdateWithoutLlmOverrideInput>
-  }
-
-  export type AgentUpdateWithoutLlmOverrideInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    greeting?: StringFieldUpdateOperationsInput | string
-    accentColor?: StringFieldUpdateOperationsInput | string
-    identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    defaultModel?: StringFieldUpdateOperationsInput | string
-    systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
-    fallbackMessage?: StringFieldUpdateOperationsInput | string
-    maxTurns?: IntFieldUpdateOperationsInput | number
-    naturalMessaging?: BoolFieldUpdateOperationsInput | boolean
-    leadCaptureEnabled?: BoolFieldUpdateOperationsInput | boolean
-    contactFields?: AgentUpdatecontactFieldsInput | string[]
-    leadFields?: JsonNullValueInput | InputJsonValue
-    captureNotableDetails?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organization?: OrganizationUpdateOneRequiredWithoutAgentsNestedInput
-    kbArticles?: KbArticleUpdateManyWithoutAgentNestedInput
-    kbChunks?: KbChunkUpdateManyWithoutAgentNestedInput
-    tools?: ToolUpdateManyWithoutAgentNestedInput
-    visitors?: VisitorUpdateManyWithoutAgentNestedInput
-    leads?: LeadUpdateManyWithoutAgentNestedInput
-    conversations?: ConversationUpdateManyWithoutAgentNestedInput
-  }
-
-  export type AgentUncheckedUpdateWithoutLlmOverrideInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    organizationId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    greeting?: StringFieldUpdateOperationsInput | string
-    accentColor?: StringFieldUpdateOperationsInput | string
-    identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    defaultModel?: StringFieldUpdateOperationsInput | string
-    systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
-    fallbackMessage?: StringFieldUpdateOperationsInput | string
-    maxTurns?: IntFieldUpdateOperationsInput | number
-    naturalMessaging?: BoolFieldUpdateOperationsInput | boolean
-    leadCaptureEnabled?: BoolFieldUpdateOperationsInput | boolean
-    contactFields?: AgentUpdatecontactFieldsInput | string[]
-    leadFields?: JsonNullValueInput | InputJsonValue
-    captureNotableDetails?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    kbArticles?: KbArticleUncheckedUpdateManyWithoutAgentNestedInput
-    kbChunks?: KbChunkUncheckedUpdateManyWithoutAgentNestedInput
-    tools?: ToolUncheckedUpdateManyWithoutAgentNestedInput
-    visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
-    leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
-    conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-  }
-
-  export type OrgLlmCredentialUpsertWithoutAgentOverridesInput = {
-    update: XOR<OrgLlmCredentialUpdateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedUpdateWithoutAgentOverridesInput>
-    create: XOR<OrgLlmCredentialCreateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedCreateWithoutAgentOverridesInput>
-    where?: OrgLlmCredentialWhereInput
-  }
-
-  export type OrgLlmCredentialUpdateToOneWithWhereWithoutAgentOverridesInput = {
-    where?: OrgLlmCredentialWhereInput
-    data: XOR<OrgLlmCredentialUpdateWithoutAgentOverridesInput, OrgLlmCredentialUncheckedUpdateWithoutAgentOverridesInput>
-  }
-
-  export type OrgLlmCredentialUpdateWithoutAgentOverridesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    organization?: OrganizationUpdateOneRequiredWithoutLlmCredentialsNestedInput
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateWithoutAgentOverridesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    organizationId?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type MembershipCreateWithoutOrganizationInput = {
     id?: string
     role?: $Enums.MembershipRole
@@ -31601,7 +28210,6 @@ export namespace Prisma {
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutOrganizationInput = {
@@ -31629,7 +28237,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutOrganizationInput = {
@@ -31639,44 +28246,6 @@ export namespace Prisma {
 
   export type AgentCreateManyOrganizationInputEnvelope = {
     data: AgentCreateManyOrganizationInput | AgentCreateManyOrganizationInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type OrgLlmCredentialCreateWithoutOrganizationInput = {
-    id?: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    agentOverrides?: AgentLlmOverrideCreateNestedManyWithoutCredentialInput
-  }
-
-  export type OrgLlmCredentialUncheckedCreateWithoutOrganizationInput = {
-    id?: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    agentOverrides?: AgentLlmOverrideUncheckedCreateNestedManyWithoutCredentialInput
-  }
-
-  export type OrgLlmCredentialCreateOrConnectWithoutOrganizationInput = {
-    where: OrgLlmCredentialWhereUniqueInput
-    create: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput>
-  }
-
-  export type OrgLlmCredentialCreateManyOrganizationInputEnvelope = {
-    data: OrgLlmCredentialCreateManyOrganizationInput | OrgLlmCredentialCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -31753,39 +28322,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Agent"> | Date | string
   }
 
-  export type OrgLlmCredentialUpsertWithWhereUniqueWithoutOrganizationInput = {
-    where: OrgLlmCredentialWhereUniqueInput
-    update: XOR<OrgLlmCredentialUpdateWithoutOrganizationInput, OrgLlmCredentialUncheckedUpdateWithoutOrganizationInput>
-    create: XOR<OrgLlmCredentialCreateWithoutOrganizationInput, OrgLlmCredentialUncheckedCreateWithoutOrganizationInput>
-  }
-
-  export type OrgLlmCredentialUpdateWithWhereUniqueWithoutOrganizationInput = {
-    where: OrgLlmCredentialWhereUniqueInput
-    data: XOR<OrgLlmCredentialUpdateWithoutOrganizationInput, OrgLlmCredentialUncheckedUpdateWithoutOrganizationInput>
-  }
-
-  export type OrgLlmCredentialUpdateManyWithWhereWithoutOrganizationInput = {
-    where: OrgLlmCredentialScalarWhereInput
-    data: XOR<OrgLlmCredentialUpdateManyMutationInput, OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationInput>
-  }
-
-  export type OrgLlmCredentialScalarWhereInput = {
-    AND?: OrgLlmCredentialScalarWhereInput | OrgLlmCredentialScalarWhereInput[]
-    OR?: OrgLlmCredentialScalarWhereInput[]
-    NOT?: OrgLlmCredentialScalarWhereInput | OrgLlmCredentialScalarWhereInput[]
-    id?: StringFilter<"OrgLlmCredential"> | string
-    organizationId?: StringFilter<"OrgLlmCredential"> | string
-    provider?: EnumLlmProviderFilter<"OrgLlmCredential"> | $Enums.LlmProvider
-    label?: StringFilter<"OrgLlmCredential"> | string
-    ciphertext?: StringFilter<"OrgLlmCredential"> | string
-    iv?: StringFilter<"OrgLlmCredential"> | string
-    tag?: StringFilter<"OrgLlmCredential"> | string
-    maskedSuffix?: StringFilter<"OrgLlmCredential"> | string
-    isDefault?: BoolFilter<"OrgLlmCredential"> | boolean
-    createdAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-    updatedAt?: DateTimeFilter<"OrgLlmCredential"> | Date | string
-  }
-
   export type OrganizationCreateWithoutMembershipsInput = {
     id?: string
     name: string
@@ -31794,7 +28330,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     invitations?: InvitationCreateNestedManyWithoutOrganizationInput
     agents?: AgentCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -31805,7 +28340,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     invitations?: InvitationUncheckedCreateNestedManyWithoutOrganizationInput
     agents?: AgentUncheckedCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -31865,7 +28399,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invitations?: InvitationUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -31876,7 +28409,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invitations?: InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUncheckedUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutMembershipsInput = {
@@ -31926,7 +28458,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     memberships?: MembershipCreateNestedManyWithoutOrganizationInput
     agents?: AgentCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -31937,7 +28468,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     memberships?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     agents?: AgentUncheckedCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -31997,7 +28527,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     memberships?: MembershipUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -32008,7 +28537,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     memberships?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     agents?: AgentUncheckedUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type UserUpsertWithoutInvitationsSentInput = {
@@ -32058,7 +28586,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     memberships?: MembershipCreateNestedManyWithoutOrganizationInput
     invitations?: InvitationCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationUncheckedCreateWithoutAgentsInput = {
@@ -32069,7 +28596,6 @@ export namespace Prisma {
     updatedAt?: Date | string
     memberships?: MembershipUncheckedCreateNestedManyWithoutOrganizationInput
     invitations?: InvitationUncheckedCreateNestedManyWithoutOrganizationInput
-    llmCredentials?: OrgLlmCredentialUncheckedCreateNestedManyWithoutOrganizationInput
   }
 
   export type OrganizationCreateOrConnectWithoutAgentsInput = {
@@ -32279,23 +28805,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AgentLlmOverrideCreateWithoutAgentInput = {
-    id?: string
-    createdAt?: Date | string
-    credential: OrgLlmCredentialCreateNestedOneWithoutAgentOverridesInput
-  }
-
-  export type AgentLlmOverrideUncheckedCreateWithoutAgentInput = {
-    id?: string
-    credentialId: string
-    createdAt?: Date | string
-  }
-
-  export type AgentLlmOverrideCreateOrConnectWithoutAgentInput = {
-    where: AgentLlmOverrideWhereUniqueInput
-    create: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-  }
-
   export type OrganizationUpsertWithoutAgentsInput = {
     update: XOR<OrganizationUpdateWithoutAgentsInput, OrganizationUncheckedUpdateWithoutAgentsInput>
     create: XOR<OrganizationCreateWithoutAgentsInput, OrganizationUncheckedCreateWithoutAgentsInput>
@@ -32315,7 +28824,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     memberships?: MembershipUpdateManyWithoutOrganizationNestedInput
     invitations?: InvitationUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUpdateManyWithoutOrganizationNestedInput
   }
 
   export type OrganizationUncheckedUpdateWithoutAgentsInput = {
@@ -32326,7 +28834,6 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     memberships?: MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
     invitations?: InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
-    llmCredentials?: OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type KbArticleUpsertWithWhereUniqueWithoutAgentInput = {
@@ -32524,29 +29031,6 @@ export namespace Prisma {
     lastActivityAt?: DateTimeFilter<"Conversation"> | Date | string
   }
 
-  export type AgentLlmOverrideUpsertWithoutAgentInput = {
-    update: XOR<AgentLlmOverrideUpdateWithoutAgentInput, AgentLlmOverrideUncheckedUpdateWithoutAgentInput>
-    create: XOR<AgentLlmOverrideCreateWithoutAgentInput, AgentLlmOverrideUncheckedCreateWithoutAgentInput>
-    where?: AgentLlmOverrideWhereInput
-  }
-
-  export type AgentLlmOverrideUpdateToOneWithWhereWithoutAgentInput = {
-    where?: AgentLlmOverrideWhereInput
-    data: XOR<AgentLlmOverrideUpdateWithoutAgentInput, AgentLlmOverrideUncheckedUpdateWithoutAgentInput>
-  }
-
-  export type AgentLlmOverrideUpdateWithoutAgentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    credential?: OrgLlmCredentialUpdateOneRequiredWithoutAgentOverridesNestedInput
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateWithoutAgentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    credentialId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type AgentCreateWithoutKbArticlesInput = {
     id?: string
     name: string
@@ -32572,7 +29056,6 @@ export namespace Prisma {
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutKbArticlesInput = {
@@ -32600,7 +29083,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutKbArticlesInput = {
@@ -32644,7 +29126,6 @@ export namespace Prisma {
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutKbArticlesInput = {
@@ -32672,7 +29153,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type KbChunkUpdateWithWhereUniqueWithoutArticleInput = {
@@ -32774,7 +29254,6 @@ export namespace Prisma {
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutKbChunksInput = {
@@ -32802,7 +29281,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutKbChunksInput = {
@@ -32846,7 +29324,6 @@ export namespace Prisma {
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutKbChunksInput = {
@@ -32874,7 +29351,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentCreateWithoutToolsInput = {
@@ -32902,7 +29378,6 @@ export namespace Prisma {
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutToolsInput = {
@@ -32930,7 +29405,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutToolsInput = {
@@ -32974,7 +29448,6 @@ export namespace Prisma {
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutToolsInput = {
@@ -33002,7 +29475,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentCreateWithoutVisitorsInput = {
@@ -33030,7 +29502,6 @@ export namespace Prisma {
     tools?: ToolCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutVisitorsInput = {
@@ -33058,7 +29529,6 @@ export namespace Prisma {
     tools?: ToolUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutVisitorsInput = {
@@ -33197,7 +29667,6 @@ export namespace Prisma {
     tools?: ToolUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutVisitorsInput = {
@@ -33225,7 +29694,6 @@ export namespace Prisma {
     tools?: ToolUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type LeadUpsertWithoutVisitorsInput = {
@@ -33314,7 +29782,6 @@ export namespace Prisma {
     tools?: ToolCreateNestedManyWithoutAgentInput
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     conversations?: ConversationCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutLeadsInput = {
@@ -33342,7 +29809,6 @@ export namespace Prisma {
     tools?: ToolUncheckedCreateNestedManyWithoutAgentInput
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutLeadsInput = {
@@ -33476,7 +29942,6 @@ export namespace Prisma {
     tools?: ToolUpdateManyWithoutAgentNestedInput
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutLeadsInput = {
@@ -33504,7 +29969,6 @@ export namespace Prisma {
     tools?: ToolUncheckedUpdateManyWithoutAgentNestedInput
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type VisitorUpsertWithWhereUniqueWithoutLeadInput = {
@@ -33564,7 +30028,6 @@ export namespace Prisma {
     tools?: ToolCreateNestedManyWithoutAgentInput
     visitors?: VisitorCreateNestedManyWithoutAgentInput
     leads?: LeadCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideCreateNestedOneWithoutAgentInput
   }
 
   export type AgentUncheckedCreateWithoutConversationsInput = {
@@ -33592,7 +30055,6 @@ export namespace Prisma {
     tools?: ToolUncheckedCreateNestedManyWithoutAgentInput
     visitors?: VisitorUncheckedCreateNestedManyWithoutAgentInput
     leads?: LeadUncheckedCreateNestedManyWithoutAgentInput
-    llmOverride?: AgentLlmOverrideUncheckedCreateNestedOneWithoutAgentInput
   }
 
   export type AgentCreateOrConnectWithoutConversationsInput = {
@@ -33750,7 +30212,6 @@ export namespace Prisma {
     tools?: ToolUpdateManyWithoutAgentNestedInput
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutConversationsInput = {
@@ -33778,7 +30239,6 @@ export namespace Prisma {
     tools?: ToolUncheckedUpdateManyWithoutAgentNestedInput
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type VisitorUpsertWithoutConversationsInput = {
@@ -34187,30 +30647,6 @@ export namespace Prisma {
     declinedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type AgentLlmOverrideCreateManyCredentialInput = {
-    id?: string
-    agentId: string
-    createdAt?: Date | string
-  }
-
-  export type AgentLlmOverrideUpdateWithoutCredentialInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    agent?: AgentUpdateOneRequiredWithoutLlmOverrideNestedInput
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateWithoutCredentialInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    agentId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AgentLlmOverrideUncheckedUpdateManyWithoutCredentialInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    agentId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type MembershipCreateManyOrganizationInput = {
     id?: string
     userId: string
@@ -34248,19 +30684,6 @@ export namespace Prisma {
     contactFields?: AgentCreatecontactFieldsInput | string[]
     leadFields?: JsonNullValueInput | InputJsonValue
     captureNotableDetails?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type OrgLlmCredentialCreateManyOrganizationInput = {
-    id?: string
-    provider: $Enums.LlmProvider
-    label: string
-    ciphertext: string
-    iv: string
-    tag: string
-    maskedSuffix: string
-    isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -34350,7 +30773,6 @@ export namespace Prisma {
     visitors?: VisitorUpdateManyWithoutAgentNestedInput
     leads?: LeadUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateWithoutOrganizationInput = {
@@ -34378,7 +30800,6 @@ export namespace Prisma {
     visitors?: VisitorUncheckedUpdateManyWithoutAgentNestedInput
     leads?: LeadUncheckedUpdateManyWithoutAgentNestedInput
     conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
-    llmOverride?: AgentLlmOverrideUncheckedUpdateOneWithoutAgentNestedInput
   }
 
   export type AgentUncheckedUpdateManyWithoutOrganizationInput = {
@@ -34398,47 +30819,6 @@ export namespace Prisma {
     contactFields?: AgentUpdatecontactFieldsInput | string[]
     leadFields?: JsonNullValueInput | InputJsonValue
     captureNotableDetails?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type OrgLlmCredentialUpdateWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    agentOverrides?: AgentLlmOverrideUpdateManyWithoutCredentialNestedInput
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    agentOverrides?: AgentLlmOverrideUncheckedUpdateManyWithoutCredentialNestedInput
-  }
-
-  export type OrgLlmCredentialUncheckedUpdateManyWithoutOrganizationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
-    label?: StringFieldUpdateOperationsInput | string
-    ciphertext?: StringFieldUpdateOperationsInput | string
-    iv?: StringFieldUpdateOperationsInput | string
-    tag?: StringFieldUpdateOperationsInput | string
-    maskedSuffix?: StringFieldUpdateOperationsInput | string
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

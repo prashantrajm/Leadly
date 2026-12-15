@@ -9,144 +9,42 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
-import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as IntegrationsRouteImport } from './routes/integrations'
-import { Route as HelpRouteImport } from './routes/help'
-import { Route as GuidesRouteImport } from './routes/guides'
-import { Route as DocsRouteImport } from './routes/docs'
-import { Route as ContactUsRouteImport } from './routes/contact-us'
-import { Route as CommunityRouteImport } from './routes/community'
-import { Route as ChangelogRouteImport } from './routes/changelog'
-import { Route as CareersRouteImport } from './routes/careers'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as OrgSlugRouteImport } from './routes/$orgSlug'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as OrgSlugIndexRouteImport } from './routes/$orgSlug/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as DashboardSplatRouteImport } from './routes/dashboard/$'
-import { Route as OrgSlugVisitorsRouteImport } from './routes/$orgSlug/visitors'
-import { Route as OrgSlugLeadsRouteImport } from './routes/$orgSlug/leads'
-import { Route as OrgSlugAnalyticsRouteImport } from './routes/$orgSlug/analytics'
-import { Route as OrgSlugInboxRouteRouteImport } from './routes/$orgSlug/inbox/route'
-import { Route as OrgSlugSettingsIndexRouteImport } from './routes/$orgSlug/settings/index'
-import { Route as OrgSlugInboxIndexRouteImport } from './routes/$orgSlug/inbox/index'
-import { Route as OrgSlugAgentsIndexRouteImport } from './routes/$orgSlug/agents/index'
-import { Route as OrgSlugSettingsProfileRouteImport } from './routes/$orgSlug/settings/profile'
-import { Route as OrgSlugInboxConversationIdRouteImport } from './routes/$orgSlug/inbox/$conversationId'
-import { Route as OrgSlugAgentsAgentIdIndexRouteImport } from './routes/$orgSlug/agents/$agentId/index'
-import { Route as OrgSlugAgentsAgentIdVisitorsRouteImport } from './routes/$orgSlug/agents/$agentId/visitors'
-import { Route as OrgSlugAgentsAgentIdSettingsRouteImport } from './routes/$orgSlug/agents/$agentId/settings'
-import { Route as OrgSlugAgentsAgentIdPlaygroundRouteImport } from './routes/$orgSlug/agents/$agentId/playground'
-import { Route as OrgSlugAgentsAgentIdLeadsRouteImport } from './routes/$orgSlug/agents/$agentId/leads'
-import { Route as OrgSlugAgentsAgentIdInstallRouteImport } from './routes/$orgSlug/agents/$agentId/install'
-import { Route as OrgSlugAgentsAgentIdAnalyticsRouteImport } from './routes/$orgSlug/agents/$agentId/analytics'
-import { Route as OrgSlugAgentsAgentIdKnowledgeIndexRouteImport } from './routes/$orgSlug/agents/$agentId/knowledge/index'
-import { Route as OrgSlugAgentsAgentIdInboxIndexRouteImport } from './routes/$orgSlug/agents/$agentId/inbox/index'
-import { Route as OrgSlugAgentsAgentIdKnowledgeUploadRouteImport } from './routes/$orgSlug/agents/$agentId/knowledge/upload'
-import { Route as OrgSlugAgentsAgentIdKnowledgeNewRouteImport } from './routes/$orgSlug/agents/$agentId/knowledge/new'
-import { Route as OrgSlugAgentsAgentIdKnowledgeArticleIdRouteImport } from './routes/$orgSlug/agents/$agentId/knowledge/$articleId'
-import { Route as OrgSlugAgentsAgentIdInboxConversationIdRouteImport } from './routes/$orgSlug/agents/$agentId/inbox/$conversationId'
+import { Route as AppVisitorsRouteImport } from './routes/_app/visitors'
+import { Route as AppLeadsRouteImport } from './routes/_app/leads'
+import { Route as AppAnalyticsRouteImport } from './routes/_app/analytics'
+import { Route as AppInboxRouteRouteImport } from './routes/_app/inbox/route'
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
+import { Route as AppInboxIndexRouteImport } from './routes/_app/inbox/index'
+import { Route as AppAgentsIndexRouteImport } from './routes/_app/agents/index'
+import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings/profile'
+import { Route as AppInboxConversationIdRouteImport } from './routes/_app/inbox/$conversationId'
+import { Route as AppAgentsAgentIdIndexRouteImport } from './routes/_app/agents/$agentId/index'
+import { Route as AppAgentsAgentIdSettingsRouteImport } from './routes/_app/agents/$agentId/settings'
+import { Route as AppAgentsAgentIdPlaygroundRouteImport } from './routes/_app/agents/$agentId/playground'
+import { Route as AppAgentsAgentIdInstallRouteImport } from './routes/_app/agents/$agentId/install'
+import { Route as AppAgentsAgentIdKnowledgeIndexRouteImport } from './routes/_app/agents/$agentId/knowledge/index'
+import { Route as AppAgentsAgentIdKnowledgeUploadRouteImport } from './routes/_app/agents/$agentId/knowledge/upload'
+import { Route as AppAgentsAgentIdKnowledgeNewRouteImport } from './routes/_app/agents/$agentId/knowledge/new'
+import { Route as AppAgentsAgentIdKnowledgeArticleIdRouteImport } from './routes/_app/agents/$agentId/knowledge/$articleId'
 
-const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
-  id: '/terms-and-conditions',
-  path: '/terms-and-conditions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefundPolicyRoute = RefundPolicyRouteImport.update({
-  id: '/refund-policy',
-  path: '/refund-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IntegrationsRoute = IntegrationsRouteImport.update({
-  id: '/integrations',
-  path: '/integrations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HelpRoute = HelpRouteImport.update({
-  id: '/help',
-  path: '/help',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuidesRoute = GuidesRouteImport.update({
-  id: '/guides',
-  path: '/guides',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactUsRoute = ContactUsRouteImport.update({
-  id: '/contact-us',
-  path: '/contact-us',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CommunityRoute = CommunityRouteImport.update({
-  id: '/community',
-  path: '/community',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChangelogRoute = ChangelogRouteImport.update({
-  id: '/changelog',
-  path: '/changelog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CareersRoute = CareersRouteImport.update({
-  id: '/careers',
-  path: '/careers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrgSlugRoute = OrgSlugRouteImport.update({
-  id: '/$orgSlug',
-  path: '/$orgSlug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IndexRoute = IndexRouteImport.update({
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/dashboard/',
-  path: '/dashboard/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrgSlugIndexRoute = OrgSlugIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
 const InviteTokenRoute = InviteTokenRouteImport.update({
   id: '/invite/$token',
@@ -158,517 +56,249 @@ const DashboardSplatRoute = DashboardSplatRouteImport.update({
   path: '/dashboard/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OrgSlugVisitorsRoute = OrgSlugVisitorsRouteImport.update({
+const AppVisitorsRoute = AppVisitorsRouteImport.update({
   id: '/visitors',
   path: '/visitors',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugLeadsRoute = OrgSlugLeadsRouteImport.update({
+const AppLeadsRoute = AppLeadsRouteImport.update({
   id: '/leads',
   path: '/leads',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugAnalyticsRoute = OrgSlugAnalyticsRouteImport.update({
+const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugInboxRouteRoute = OrgSlugInboxRouteRouteImport.update({
+const AppInboxRouteRoute = AppInboxRouteRouteImport.update({
   id: '/inbox',
   path: '/inbox',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugSettingsIndexRoute = OrgSlugSettingsIndexRouteImport.update({
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/settings/',
   path: '/settings/',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugInboxIndexRoute = OrgSlugInboxIndexRouteImport.update({
+const AppInboxIndexRoute = AppInboxIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => OrgSlugInboxRouteRoute,
+  getParentRoute: () => AppInboxRouteRoute,
 } as any)
-const OrgSlugAgentsIndexRoute = OrgSlugAgentsIndexRouteImport.update({
+const AppAgentsIndexRoute = AppAgentsIndexRouteImport.update({
   id: '/agents/',
   path: '/agents/',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugSettingsProfileRoute = OrgSlugSettingsProfileRouteImport.update({
+const AppSettingsProfileRoute = AppSettingsProfileRouteImport.update({
   id: '/settings/profile',
   path: '/settings/profile',
-  getParentRoute: () => OrgSlugRoute,
+  getParentRoute: () => AppRoute,
 } as any)
-const OrgSlugInboxConversationIdRoute =
-  OrgSlugInboxConversationIdRouteImport.update({
-    id: '/$conversationId',
-    path: '/$conversationId',
-    getParentRoute: () => OrgSlugInboxRouteRoute,
-  } as any)
-const OrgSlugAgentsAgentIdIndexRoute =
-  OrgSlugAgentsAgentIdIndexRouteImport.update({
-    id: '/agents/$agentId/',
-    path: '/agents/$agentId/',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdVisitorsRoute =
-  OrgSlugAgentsAgentIdVisitorsRouteImport.update({
-    id: '/agents/$agentId/visitors',
-    path: '/agents/$agentId/visitors',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdSettingsRoute =
-  OrgSlugAgentsAgentIdSettingsRouteImport.update({
+const AppInboxConversationIdRoute = AppInboxConversationIdRouteImport.update({
+  id: '/$conversationId',
+  path: '/$conversationId',
+  getParentRoute: () => AppInboxRouteRoute,
+} as any)
+const AppAgentsAgentIdIndexRoute = AppAgentsAgentIdIndexRouteImport.update({
+  id: '/agents/$agentId/',
+  path: '/agents/$agentId/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgentsAgentIdSettingsRoute =
+  AppAgentsAgentIdSettingsRouteImport.update({
     id: '/agents/$agentId/settings',
     path: '/agents/$agentId/settings',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
-const OrgSlugAgentsAgentIdPlaygroundRoute =
-  OrgSlugAgentsAgentIdPlaygroundRouteImport.update({
+const AppAgentsAgentIdPlaygroundRoute =
+  AppAgentsAgentIdPlaygroundRouteImport.update({
     id: '/agents/$agentId/playground',
     path: '/agents/$agentId/playground',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
-const OrgSlugAgentsAgentIdLeadsRoute =
-  OrgSlugAgentsAgentIdLeadsRouteImport.update({
-    id: '/agents/$agentId/leads',
-    path: '/agents/$agentId/leads',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdInstallRoute =
-  OrgSlugAgentsAgentIdInstallRouteImport.update({
-    id: '/agents/$agentId/install',
-    path: '/agents/$agentId/install',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdAnalyticsRoute =
-  OrgSlugAgentsAgentIdAnalyticsRouteImport.update({
-    id: '/agents/$agentId/analytics',
-    path: '/agents/$agentId/analytics',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdKnowledgeIndexRoute =
-  OrgSlugAgentsAgentIdKnowledgeIndexRouteImport.update({
+const AppAgentsAgentIdInstallRoute = AppAgentsAgentIdInstallRouteImport.update({
+  id: '/agents/$agentId/install',
+  path: '/agents/$agentId/install',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAgentsAgentIdKnowledgeIndexRoute =
+  AppAgentsAgentIdKnowledgeIndexRouteImport.update({
     id: '/agents/$agentId/knowledge/',
     path: '/agents/$agentId/knowledge/',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
-const OrgSlugAgentsAgentIdInboxIndexRoute =
-  OrgSlugAgentsAgentIdInboxIndexRouteImport.update({
-    id: '/agents/$agentId/inbox/',
-    path: '/agents/$agentId/inbox/',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdKnowledgeUploadRoute =
-  OrgSlugAgentsAgentIdKnowledgeUploadRouteImport.update({
+const AppAgentsAgentIdKnowledgeUploadRoute =
+  AppAgentsAgentIdKnowledgeUploadRouteImport.update({
     id: '/agents/$agentId/knowledge/upload',
     path: '/agents/$agentId/knowledge/upload',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
-const OrgSlugAgentsAgentIdKnowledgeNewRoute =
-  OrgSlugAgentsAgentIdKnowledgeNewRouteImport.update({
+const AppAgentsAgentIdKnowledgeNewRoute =
+  AppAgentsAgentIdKnowledgeNewRouteImport.update({
     id: '/agents/$agentId/knowledge/new',
     path: '/agents/$agentId/knowledge/new',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
-const OrgSlugAgentsAgentIdKnowledgeArticleIdRoute =
-  OrgSlugAgentsAgentIdKnowledgeArticleIdRouteImport.update({
+const AppAgentsAgentIdKnowledgeArticleIdRoute =
+  AppAgentsAgentIdKnowledgeArticleIdRouteImport.update({
     id: '/agents/$agentId/knowledge/$articleId',
     path: '/agents/$agentId/knowledge/$articleId',
-    getParentRoute: () => OrgSlugRoute,
-  } as any)
-const OrgSlugAgentsAgentIdInboxConversationIdRoute =
-  OrgSlugAgentsAgentIdInboxConversationIdRouteImport.update({
-    id: '/agents/$agentId/inbox/$conversationId',
-    path: '/agents/$agentId/inbox/$conversationId',
-    getParentRoute: () => OrgSlugRoute,
+    getParentRoute: () => AppRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/$orgSlug': typeof OrgSlugRouteWithChildren
-  '/about': typeof AboutRoute
+  '/': typeof AppIndexRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
-  '/careers': typeof CareersRoute
-  '/changelog': typeof ChangelogRoute
-  '/community': typeof CommunityRoute
-  '/contact-us': typeof ContactUsRoute
-  '/docs': typeof DocsRoute
-  '/guides': typeof GuidesRoute
-  '/help': typeof HelpRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/$orgSlug/inbox': typeof OrgSlugInboxRouteRouteWithChildren
-  '/$orgSlug/analytics': typeof OrgSlugAnalyticsRoute
-  '/$orgSlug/leads': typeof OrgSlugLeadsRoute
-  '/$orgSlug/visitors': typeof OrgSlugVisitorsRoute
+  '/inbox': typeof AppInboxRouteRouteWithChildren
+  '/analytics': typeof AppAnalyticsRoute
+  '/leads': typeof AppLeadsRoute
+  '/visitors': typeof AppVisitorsRoute
   '/dashboard/$': typeof DashboardSplatRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/$orgSlug/': typeof OrgSlugIndexRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/$orgSlug/inbox/$conversationId': typeof OrgSlugInboxConversationIdRoute
-  '/$orgSlug/settings/profile': typeof OrgSlugSettingsProfileRoute
-  '/$orgSlug/agents/': typeof OrgSlugAgentsIndexRoute
-  '/$orgSlug/inbox/': typeof OrgSlugInboxIndexRoute
-  '/$orgSlug/settings/': typeof OrgSlugSettingsIndexRoute
-  '/$orgSlug/agents/$agentId/analytics': typeof OrgSlugAgentsAgentIdAnalyticsRoute
-  '/$orgSlug/agents/$agentId/install': typeof OrgSlugAgentsAgentIdInstallRoute
-  '/$orgSlug/agents/$agentId/leads': typeof OrgSlugAgentsAgentIdLeadsRoute
-  '/$orgSlug/agents/$agentId/playground': typeof OrgSlugAgentsAgentIdPlaygroundRoute
-  '/$orgSlug/agents/$agentId/settings': typeof OrgSlugAgentsAgentIdSettingsRoute
-  '/$orgSlug/agents/$agentId/visitors': typeof OrgSlugAgentsAgentIdVisitorsRoute
-  '/$orgSlug/agents/$agentId/': typeof OrgSlugAgentsAgentIdIndexRoute
-  '/$orgSlug/agents/$agentId/inbox/$conversationId': typeof OrgSlugAgentsAgentIdInboxConversationIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/$articleId': typeof OrgSlugAgentsAgentIdKnowledgeArticleIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/new': typeof OrgSlugAgentsAgentIdKnowledgeNewRoute
-  '/$orgSlug/agents/$agentId/knowledge/upload': typeof OrgSlugAgentsAgentIdKnowledgeUploadRoute
-  '/$orgSlug/agents/$agentId/inbox/': typeof OrgSlugAgentsAgentIdInboxIndexRoute
-  '/$orgSlug/agents/$agentId/knowledge/': typeof OrgSlugAgentsAgentIdKnowledgeIndexRoute
+  '/inbox/$conversationId': typeof AppInboxConversationIdRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
+  '/agents/': typeof AppAgentsIndexRoute
+  '/inbox/': typeof AppInboxIndexRoute
+  '/settings/': typeof AppSettingsIndexRoute
+  '/agents/$agentId/install': typeof AppAgentsAgentIdInstallRoute
+  '/agents/$agentId/playground': typeof AppAgentsAgentIdPlaygroundRoute
+  '/agents/$agentId/settings': typeof AppAgentsAgentIdSettingsRoute
+  '/agents/$agentId/': typeof AppAgentsAgentIdIndexRoute
+  '/agents/$agentId/knowledge/$articleId': typeof AppAgentsAgentIdKnowledgeArticleIdRoute
+  '/agents/$agentId/knowledge/new': typeof AppAgentsAgentIdKnowledgeNewRoute
+  '/agents/$agentId/knowledge/upload': typeof AppAgentsAgentIdKnowledgeUploadRoute
+  '/agents/$agentId/knowledge/': typeof AppAgentsAgentIdKnowledgeIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
-  '/careers': typeof CareersRoute
-  '/changelog': typeof ChangelogRoute
-  '/community': typeof CommunityRoute
-  '/contact-us': typeof ContactUsRoute
-  '/docs': typeof DocsRoute
-  '/guides': typeof GuidesRoute
-  '/help': typeof HelpRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/$orgSlug/analytics': typeof OrgSlugAnalyticsRoute
-  '/$orgSlug/leads': typeof OrgSlugLeadsRoute
-  '/$orgSlug/visitors': typeof OrgSlugVisitorsRoute
+  '/analytics': typeof AppAnalyticsRoute
+  '/leads': typeof AppLeadsRoute
+  '/visitors': typeof AppVisitorsRoute
   '/dashboard/$': typeof DashboardSplatRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/$orgSlug': typeof OrgSlugIndexRoute
-  '/dashboard': typeof DashboardIndexRoute
-  '/$orgSlug/inbox/$conversationId': typeof OrgSlugInboxConversationIdRoute
-  '/$orgSlug/settings/profile': typeof OrgSlugSettingsProfileRoute
-  '/$orgSlug/agents': typeof OrgSlugAgentsIndexRoute
-  '/$orgSlug/inbox': typeof OrgSlugInboxIndexRoute
-  '/$orgSlug/settings': typeof OrgSlugSettingsIndexRoute
-  '/$orgSlug/agents/$agentId/analytics': typeof OrgSlugAgentsAgentIdAnalyticsRoute
-  '/$orgSlug/agents/$agentId/install': typeof OrgSlugAgentsAgentIdInstallRoute
-  '/$orgSlug/agents/$agentId/leads': typeof OrgSlugAgentsAgentIdLeadsRoute
-  '/$orgSlug/agents/$agentId/playground': typeof OrgSlugAgentsAgentIdPlaygroundRoute
-  '/$orgSlug/agents/$agentId/settings': typeof OrgSlugAgentsAgentIdSettingsRoute
-  '/$orgSlug/agents/$agentId/visitors': typeof OrgSlugAgentsAgentIdVisitorsRoute
-  '/$orgSlug/agents/$agentId': typeof OrgSlugAgentsAgentIdIndexRoute
-  '/$orgSlug/agents/$agentId/inbox/$conversationId': typeof OrgSlugAgentsAgentIdInboxConversationIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/$articleId': typeof OrgSlugAgentsAgentIdKnowledgeArticleIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/new': typeof OrgSlugAgentsAgentIdKnowledgeNewRoute
-  '/$orgSlug/agents/$agentId/knowledge/upload': typeof OrgSlugAgentsAgentIdKnowledgeUploadRoute
-  '/$orgSlug/agents/$agentId/inbox': typeof OrgSlugAgentsAgentIdInboxIndexRoute
-  '/$orgSlug/agents/$agentId/knowledge': typeof OrgSlugAgentsAgentIdKnowledgeIndexRoute
+  '/': typeof AppIndexRoute
+  '/inbox/$conversationId': typeof AppInboxConversationIdRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
+  '/agents': typeof AppAgentsIndexRoute
+  '/inbox': typeof AppInboxIndexRoute
+  '/settings': typeof AppSettingsIndexRoute
+  '/agents/$agentId/install': typeof AppAgentsAgentIdInstallRoute
+  '/agents/$agentId/playground': typeof AppAgentsAgentIdPlaygroundRoute
+  '/agents/$agentId/settings': typeof AppAgentsAgentIdSettingsRoute
+  '/agents/$agentId': typeof AppAgentsAgentIdIndexRoute
+  '/agents/$agentId/knowledge/$articleId': typeof AppAgentsAgentIdKnowledgeArticleIdRoute
+  '/agents/$agentId/knowledge/new': typeof AppAgentsAgentIdKnowledgeNewRoute
+  '/agents/$agentId/knowledge/upload': typeof AppAgentsAgentIdKnowledgeUploadRoute
+  '/agents/$agentId/knowledge': typeof AppAgentsAgentIdKnowledgeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/$orgSlug': typeof OrgSlugRouteWithChildren
-  '/about': typeof AboutRoute
+  '/_app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
-  '/careers': typeof CareersRoute
-  '/changelog': typeof ChangelogRoute
-  '/community': typeof CommunityRoute
-  '/contact-us': typeof ContactUsRoute
-  '/docs': typeof DocsRoute
-  '/guides': typeof GuidesRoute
-  '/help': typeof HelpRoute
-  '/integrations': typeof IntegrationsRoute
-  '/pricing': typeof PricingRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/refund-policy': typeof RefundPolicyRoute
-  '/terms-and-conditions': typeof TermsAndConditionsRoute
-  '/$orgSlug/inbox': typeof OrgSlugInboxRouteRouteWithChildren
-  '/$orgSlug/analytics': typeof OrgSlugAnalyticsRoute
-  '/$orgSlug/leads': typeof OrgSlugLeadsRoute
-  '/$orgSlug/visitors': typeof OrgSlugVisitorsRoute
+  '/_app/inbox': typeof AppInboxRouteRouteWithChildren
+  '/_app/analytics': typeof AppAnalyticsRoute
+  '/_app/leads': typeof AppLeadsRoute
+  '/_app/visitors': typeof AppVisitorsRoute
   '/dashboard/$': typeof DashboardSplatRoute
   '/invite/$token': typeof InviteTokenRoute
-  '/$orgSlug/': typeof OrgSlugIndexRoute
-  '/dashboard/': typeof DashboardIndexRoute
-  '/$orgSlug/inbox/$conversationId': typeof OrgSlugInboxConversationIdRoute
-  '/$orgSlug/settings/profile': typeof OrgSlugSettingsProfileRoute
-  '/$orgSlug/agents/': typeof OrgSlugAgentsIndexRoute
-  '/$orgSlug/inbox/': typeof OrgSlugInboxIndexRoute
-  '/$orgSlug/settings/': typeof OrgSlugSettingsIndexRoute
-  '/$orgSlug/agents/$agentId/analytics': typeof OrgSlugAgentsAgentIdAnalyticsRoute
-  '/$orgSlug/agents/$agentId/install': typeof OrgSlugAgentsAgentIdInstallRoute
-  '/$orgSlug/agents/$agentId/leads': typeof OrgSlugAgentsAgentIdLeadsRoute
-  '/$orgSlug/agents/$agentId/playground': typeof OrgSlugAgentsAgentIdPlaygroundRoute
-  '/$orgSlug/agents/$agentId/settings': typeof OrgSlugAgentsAgentIdSettingsRoute
-  '/$orgSlug/agents/$agentId/visitors': typeof OrgSlugAgentsAgentIdVisitorsRoute
-  '/$orgSlug/agents/$agentId/': typeof OrgSlugAgentsAgentIdIndexRoute
-  '/$orgSlug/agents/$agentId/inbox/$conversationId': typeof OrgSlugAgentsAgentIdInboxConversationIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/$articleId': typeof OrgSlugAgentsAgentIdKnowledgeArticleIdRoute
-  '/$orgSlug/agents/$agentId/knowledge/new': typeof OrgSlugAgentsAgentIdKnowledgeNewRoute
-  '/$orgSlug/agents/$agentId/knowledge/upload': typeof OrgSlugAgentsAgentIdKnowledgeUploadRoute
-  '/$orgSlug/agents/$agentId/inbox/': typeof OrgSlugAgentsAgentIdInboxIndexRoute
-  '/$orgSlug/agents/$agentId/knowledge/': typeof OrgSlugAgentsAgentIdKnowledgeIndexRoute
+  '/_app/': typeof AppIndexRoute
+  '/_app/inbox/$conversationId': typeof AppInboxConversationIdRoute
+  '/_app/settings/profile': typeof AppSettingsProfileRoute
+  '/_app/agents/': typeof AppAgentsIndexRoute
+  '/_app/inbox/': typeof AppInboxIndexRoute
+  '/_app/settings/': typeof AppSettingsIndexRoute
+  '/_app/agents/$agentId/install': typeof AppAgentsAgentIdInstallRoute
+  '/_app/agents/$agentId/playground': typeof AppAgentsAgentIdPlaygroundRoute
+  '/_app/agents/$agentId/settings': typeof AppAgentsAgentIdSettingsRoute
+  '/_app/agents/$agentId/': typeof AppAgentsAgentIdIndexRoute
+  '/_app/agents/$agentId/knowledge/$articleId': typeof AppAgentsAgentIdKnowledgeArticleIdRoute
+  '/_app/agents/$agentId/knowledge/new': typeof AppAgentsAgentIdKnowledgeNewRoute
+  '/_app/agents/$agentId/knowledge/upload': typeof AppAgentsAgentIdKnowledgeUploadRoute
+  '/_app/agents/$agentId/knowledge/': typeof AppAgentsAgentIdKnowledgeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/$orgSlug'
-    | '/about'
     | '/auth'
-    | '/blog'
-    | '/careers'
-    | '/changelog'
-    | '/community'
-    | '/contact-us'
-    | '/docs'
-    | '/guides'
-    | '/help'
-    | '/integrations'
-    | '/pricing'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/terms-and-conditions'
-    | '/$orgSlug/inbox'
-    | '/$orgSlug/analytics'
-    | '/$orgSlug/leads'
-    | '/$orgSlug/visitors'
+    | '/inbox'
+    | '/analytics'
+    | '/leads'
+    | '/visitors'
     | '/dashboard/$'
     | '/invite/$token'
-    | '/$orgSlug/'
-    | '/dashboard/'
-    | '/$orgSlug/inbox/$conversationId'
-    | '/$orgSlug/settings/profile'
-    | '/$orgSlug/agents/'
-    | '/$orgSlug/inbox/'
-    | '/$orgSlug/settings/'
-    | '/$orgSlug/agents/$agentId/analytics'
-    | '/$orgSlug/agents/$agentId/install'
-    | '/$orgSlug/agents/$agentId/leads'
-    | '/$orgSlug/agents/$agentId/playground'
-    | '/$orgSlug/agents/$agentId/settings'
-    | '/$orgSlug/agents/$agentId/visitors'
-    | '/$orgSlug/agents/$agentId/'
-    | '/$orgSlug/agents/$agentId/inbox/$conversationId'
-    | '/$orgSlug/agents/$agentId/knowledge/$articleId'
-    | '/$orgSlug/agents/$agentId/knowledge/new'
-    | '/$orgSlug/agents/$agentId/knowledge/upload'
-    | '/$orgSlug/agents/$agentId/inbox/'
-    | '/$orgSlug/agents/$agentId/knowledge/'
+    | '/inbox/$conversationId'
+    | '/settings/profile'
+    | '/agents/'
+    | '/inbox/'
+    | '/settings/'
+    | '/agents/$agentId/install'
+    | '/agents/$agentId/playground'
+    | '/agents/$agentId/settings'
+    | '/agents/$agentId/'
+    | '/agents/$agentId/knowledge/$articleId'
+    | '/agents/$agentId/knowledge/new'
+    | '/agents/$agentId/knowledge/upload'
+    | '/agents/$agentId/knowledge/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/about'
     | '/auth'
-    | '/blog'
-    | '/careers'
-    | '/changelog'
-    | '/community'
-    | '/contact-us'
-    | '/docs'
-    | '/guides'
-    | '/help'
-    | '/integrations'
-    | '/pricing'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/terms-and-conditions'
-    | '/$orgSlug/analytics'
-    | '/$orgSlug/leads'
-    | '/$orgSlug/visitors'
+    | '/analytics'
+    | '/leads'
+    | '/visitors'
     | '/dashboard/$'
     | '/invite/$token'
-    | '/$orgSlug'
-    | '/dashboard'
-    | '/$orgSlug/inbox/$conversationId'
-    | '/$orgSlug/settings/profile'
-    | '/$orgSlug/agents'
-    | '/$orgSlug/inbox'
-    | '/$orgSlug/settings'
-    | '/$orgSlug/agents/$agentId/analytics'
-    | '/$orgSlug/agents/$agentId/install'
-    | '/$orgSlug/agents/$agentId/leads'
-    | '/$orgSlug/agents/$agentId/playground'
-    | '/$orgSlug/agents/$agentId/settings'
-    | '/$orgSlug/agents/$agentId/visitors'
-    | '/$orgSlug/agents/$agentId'
-    | '/$orgSlug/agents/$agentId/inbox/$conversationId'
-    | '/$orgSlug/agents/$agentId/knowledge/$articleId'
-    | '/$orgSlug/agents/$agentId/knowledge/new'
-    | '/$orgSlug/agents/$agentId/knowledge/upload'
-    | '/$orgSlug/agents/$agentId/inbox'
-    | '/$orgSlug/agents/$agentId/knowledge'
+    | '/'
+    | '/inbox/$conversationId'
+    | '/settings/profile'
+    | '/agents'
+    | '/inbox'
+    | '/settings'
+    | '/agents/$agentId/install'
+    | '/agents/$agentId/playground'
+    | '/agents/$agentId/settings'
+    | '/agents/$agentId'
+    | '/agents/$agentId/knowledge/$articleId'
+    | '/agents/$agentId/knowledge/new'
+    | '/agents/$agentId/knowledge/upload'
+    | '/agents/$agentId/knowledge'
   id:
     | '__root__'
-    | '/'
-    | '/$orgSlug'
-    | '/about'
+    | '/_app'
     | '/auth'
-    | '/blog'
-    | '/careers'
-    | '/changelog'
-    | '/community'
-    | '/contact-us'
-    | '/docs'
-    | '/guides'
-    | '/help'
-    | '/integrations'
-    | '/pricing'
-    | '/privacy-policy'
-    | '/refund-policy'
-    | '/terms-and-conditions'
-    | '/$orgSlug/inbox'
-    | '/$orgSlug/analytics'
-    | '/$orgSlug/leads'
-    | '/$orgSlug/visitors'
+    | '/_app/inbox'
+    | '/_app/analytics'
+    | '/_app/leads'
+    | '/_app/visitors'
     | '/dashboard/$'
     | '/invite/$token'
-    | '/$orgSlug/'
-    | '/dashboard/'
-    | '/$orgSlug/inbox/$conversationId'
-    | '/$orgSlug/settings/profile'
-    | '/$orgSlug/agents/'
-    | '/$orgSlug/inbox/'
-    | '/$orgSlug/settings/'
-    | '/$orgSlug/agents/$agentId/analytics'
-    | '/$orgSlug/agents/$agentId/install'
-    | '/$orgSlug/agents/$agentId/leads'
-    | '/$orgSlug/agents/$agentId/playground'
-    | '/$orgSlug/agents/$agentId/settings'
-    | '/$orgSlug/agents/$agentId/visitors'
-    | '/$orgSlug/agents/$agentId/'
-    | '/$orgSlug/agents/$agentId/inbox/$conversationId'
-    | '/$orgSlug/agents/$agentId/knowledge/$articleId'
-    | '/$orgSlug/agents/$agentId/knowledge/new'
-    | '/$orgSlug/agents/$agentId/knowledge/upload'
-    | '/$orgSlug/agents/$agentId/inbox/'
-    | '/$orgSlug/agents/$agentId/knowledge/'
+    | '/_app/'
+    | '/_app/inbox/$conversationId'
+    | '/_app/settings/profile'
+    | '/_app/agents/'
+    | '/_app/inbox/'
+    | '/_app/settings/'
+    | '/_app/agents/$agentId/install'
+    | '/_app/agents/$agentId/playground'
+    | '/_app/agents/$agentId/settings'
+    | '/_app/agents/$agentId/'
+    | '/_app/agents/$agentId/knowledge/$articleId'
+    | '/_app/agents/$agentId/knowledge/new'
+    | '/_app/agents/$agentId/knowledge/upload'
+    | '/_app/agents/$agentId/knowledge/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  OrgSlugRoute: typeof OrgSlugRouteWithChildren
-  AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRoute
-  BlogRoute: typeof BlogRoute
-  CareersRoute: typeof CareersRoute
-  ChangelogRoute: typeof ChangelogRoute
-  CommunityRoute: typeof CommunityRoute
-  ContactUsRoute: typeof ContactUsRoute
-  DocsRoute: typeof DocsRoute
-  GuidesRoute: typeof GuidesRoute
-  HelpRoute: typeof HelpRoute
-  IntegrationsRoute: typeof IntegrationsRoute
-  PricingRoute: typeof PricingRoute
-  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  RefundPolicyRoute: typeof RefundPolicyRoute
-  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   DashboardSplatRoute: typeof DashboardSplatRoute
   InviteTokenRoute: typeof InviteTokenRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/terms-and-conditions': {
-      id: '/terms-and-conditions'
-      path: '/terms-and-conditions'
-      fullPath: '/terms-and-conditions'
-      preLoaderRoute: typeof TermsAndConditionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refund-policy': {
-      id: '/refund-policy'
-      path: '/refund-policy'
-      fullPath: '/refund-policy'
-      preLoaderRoute: typeof RefundPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/integrations': {
-      id: '/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof IntegrationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/help': {
-      id: '/help'
-      path: '/help'
-      fullPath: '/help'
-      preLoaderRoute: typeof HelpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guides': {
-      id: '/guides'
-      path: '/guides'
-      fullPath: '/guides'
-      preLoaderRoute: typeof GuidesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact-us': {
-      id: '/contact-us'
-      path: '/contact-us'
-      fullPath: '/contact-us'
-      preLoaderRoute: typeof ContactUsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/community': {
-      id: '/community'
-      path: '/community'
-      fullPath: '/community'
-      preLoaderRoute: typeof CommunityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/changelog': {
-      id: '/changelog'
-      path: '/changelog'
-      fullPath: '/changelog'
-      preLoaderRoute: typeof ChangelogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/careers': {
-      id: '/careers'
-      path: '/careers'
-      fullPath: '/careers'
-      preLoaderRoute: typeof CareersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -676,40 +306,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$orgSlug': {
-      id: '/$orgSlug'
-      path: '/$orgSlug'
-      fullPath: '/$orgSlug'
-      preLoaderRoute: typeof OrgSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/': {
-      id: '/'
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard/': {
-      id: '/dashboard/'
-      path: '/dashboard'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$orgSlug/': {
-      id: '/$orgSlug/'
-      path: '/'
-      fullPath: '/$orgSlug/'
-      preLoaderRoute: typeof OrgSlugIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
     }
     '/invite/$token': {
       id: '/invite/$token'
@@ -725,252 +334,188 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$orgSlug/visitors': {
-      id: '/$orgSlug/visitors'
+    '/_app/visitors': {
+      id: '/_app/visitors'
       path: '/visitors'
-      fullPath: '/$orgSlug/visitors'
-      preLoaderRoute: typeof OrgSlugVisitorsRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/visitors'
+      preLoaderRoute: typeof AppVisitorsRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/leads': {
-      id: '/$orgSlug/leads'
+    '/_app/leads': {
+      id: '/_app/leads'
       path: '/leads'
-      fullPath: '/$orgSlug/leads'
-      preLoaderRoute: typeof OrgSlugLeadsRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/leads'
+      preLoaderRoute: typeof AppLeadsRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/analytics': {
-      id: '/$orgSlug/analytics'
+    '/_app/analytics': {
+      id: '/_app/analytics'
       path: '/analytics'
-      fullPath: '/$orgSlug/analytics'
-      preLoaderRoute: typeof OrgSlugAnalyticsRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AppAnalyticsRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/inbox': {
-      id: '/$orgSlug/inbox'
+    '/_app/inbox': {
+      id: '/_app/inbox'
       path: '/inbox'
-      fullPath: '/$orgSlug/inbox'
-      preLoaderRoute: typeof OrgSlugInboxRouteRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/inbox'
+      preLoaderRoute: typeof AppInboxRouteRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/settings/': {
-      id: '/$orgSlug/settings/'
+    '/_app/settings/': {
+      id: '/_app/settings/'
       path: '/settings'
-      fullPath: '/$orgSlug/settings/'
-      preLoaderRoute: typeof OrgSlugSettingsIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/inbox/': {
-      id: '/$orgSlug/inbox/'
+    '/_app/inbox/': {
+      id: '/_app/inbox/'
       path: '/'
-      fullPath: '/$orgSlug/inbox/'
-      preLoaderRoute: typeof OrgSlugInboxIndexRouteImport
-      parentRoute: typeof OrgSlugInboxRouteRoute
+      fullPath: '/inbox/'
+      preLoaderRoute: typeof AppInboxIndexRouteImport
+      parentRoute: typeof AppInboxRouteRoute
     }
-    '/$orgSlug/agents/': {
-      id: '/$orgSlug/agents/'
+    '/_app/agents/': {
+      id: '/_app/agents/'
       path: '/agents'
-      fullPath: '/$orgSlug/agents/'
-      preLoaderRoute: typeof OrgSlugAgentsIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/'
+      preLoaderRoute: typeof AppAgentsIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/settings/profile': {
-      id: '/$orgSlug/settings/profile'
+    '/_app/settings/profile': {
+      id: '/_app/settings/profile'
       path: '/settings/profile'
-      fullPath: '/$orgSlug/settings/profile'
-      preLoaderRoute: typeof OrgSlugSettingsProfileRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/settings/profile'
+      preLoaderRoute: typeof AppSettingsProfileRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/inbox/$conversationId': {
-      id: '/$orgSlug/inbox/$conversationId'
+    '/_app/inbox/$conversationId': {
+      id: '/_app/inbox/$conversationId'
       path: '/$conversationId'
-      fullPath: '/$orgSlug/inbox/$conversationId'
-      preLoaderRoute: typeof OrgSlugInboxConversationIdRouteImport
-      parentRoute: typeof OrgSlugInboxRouteRoute
+      fullPath: '/inbox/$conversationId'
+      preLoaderRoute: typeof AppInboxConversationIdRouteImport
+      parentRoute: typeof AppInboxRouteRoute
     }
-    '/$orgSlug/agents/$agentId/': {
-      id: '/$orgSlug/agents/$agentId/'
+    '/_app/agents/$agentId/': {
+      id: '/_app/agents/$agentId/'
       path: '/agents/$agentId'
-      fullPath: '/$orgSlug/agents/$agentId/'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/'
+      preLoaderRoute: typeof AppAgentsAgentIdIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/visitors': {
-      id: '/$orgSlug/agents/$agentId/visitors'
-      path: '/agents/$agentId/visitors'
-      fullPath: '/$orgSlug/agents/$agentId/visitors'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdVisitorsRouteImport
-      parentRoute: typeof OrgSlugRoute
-    }
-    '/$orgSlug/agents/$agentId/settings': {
-      id: '/$orgSlug/agents/$agentId/settings'
+    '/_app/agents/$agentId/settings': {
+      id: '/_app/agents/$agentId/settings'
       path: '/agents/$agentId/settings'
-      fullPath: '/$orgSlug/agents/$agentId/settings'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdSettingsRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/settings'
+      preLoaderRoute: typeof AppAgentsAgentIdSettingsRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/playground': {
-      id: '/$orgSlug/agents/$agentId/playground'
+    '/_app/agents/$agentId/playground': {
+      id: '/_app/agents/$agentId/playground'
       path: '/agents/$agentId/playground'
-      fullPath: '/$orgSlug/agents/$agentId/playground'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdPlaygroundRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/playground'
+      preLoaderRoute: typeof AppAgentsAgentIdPlaygroundRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/leads': {
-      id: '/$orgSlug/agents/$agentId/leads'
-      path: '/agents/$agentId/leads'
-      fullPath: '/$orgSlug/agents/$agentId/leads'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdLeadsRouteImport
-      parentRoute: typeof OrgSlugRoute
-    }
-    '/$orgSlug/agents/$agentId/install': {
-      id: '/$orgSlug/agents/$agentId/install'
+    '/_app/agents/$agentId/install': {
+      id: '/_app/agents/$agentId/install'
       path: '/agents/$agentId/install'
-      fullPath: '/$orgSlug/agents/$agentId/install'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdInstallRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/install'
+      preLoaderRoute: typeof AppAgentsAgentIdInstallRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/analytics': {
-      id: '/$orgSlug/agents/$agentId/analytics'
-      path: '/agents/$agentId/analytics'
-      fullPath: '/$orgSlug/agents/$agentId/analytics'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdAnalyticsRouteImport
-      parentRoute: typeof OrgSlugRoute
-    }
-    '/$orgSlug/agents/$agentId/knowledge/': {
-      id: '/$orgSlug/agents/$agentId/knowledge/'
+    '/_app/agents/$agentId/knowledge/': {
+      id: '/_app/agents/$agentId/knowledge/'
       path: '/agents/$agentId/knowledge'
-      fullPath: '/$orgSlug/agents/$agentId/knowledge/'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdKnowledgeIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/knowledge/'
+      preLoaderRoute: typeof AppAgentsAgentIdKnowledgeIndexRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/inbox/': {
-      id: '/$orgSlug/agents/$agentId/inbox/'
-      path: '/agents/$agentId/inbox'
-      fullPath: '/$orgSlug/agents/$agentId/inbox/'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdInboxIndexRouteImport
-      parentRoute: typeof OrgSlugRoute
-    }
-    '/$orgSlug/agents/$agentId/knowledge/upload': {
-      id: '/$orgSlug/agents/$agentId/knowledge/upload'
+    '/_app/agents/$agentId/knowledge/upload': {
+      id: '/_app/agents/$agentId/knowledge/upload'
       path: '/agents/$agentId/knowledge/upload'
-      fullPath: '/$orgSlug/agents/$agentId/knowledge/upload'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdKnowledgeUploadRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/knowledge/upload'
+      preLoaderRoute: typeof AppAgentsAgentIdKnowledgeUploadRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/knowledge/new': {
-      id: '/$orgSlug/agents/$agentId/knowledge/new'
+    '/_app/agents/$agentId/knowledge/new': {
+      id: '/_app/agents/$agentId/knowledge/new'
       path: '/agents/$agentId/knowledge/new'
-      fullPath: '/$orgSlug/agents/$agentId/knowledge/new'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdKnowledgeNewRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/knowledge/new'
+      preLoaderRoute: typeof AppAgentsAgentIdKnowledgeNewRouteImport
+      parentRoute: typeof AppRoute
     }
-    '/$orgSlug/agents/$agentId/knowledge/$articleId': {
-      id: '/$orgSlug/agents/$agentId/knowledge/$articleId'
+    '/_app/agents/$agentId/knowledge/$articleId': {
+      id: '/_app/agents/$agentId/knowledge/$articleId'
       path: '/agents/$agentId/knowledge/$articleId'
-      fullPath: '/$orgSlug/agents/$agentId/knowledge/$articleId'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdKnowledgeArticleIdRouteImport
-      parentRoute: typeof OrgSlugRoute
-    }
-    '/$orgSlug/agents/$agentId/inbox/$conversationId': {
-      id: '/$orgSlug/agents/$agentId/inbox/$conversationId'
-      path: '/agents/$agentId/inbox/$conversationId'
-      fullPath: '/$orgSlug/agents/$agentId/inbox/$conversationId'
-      preLoaderRoute: typeof OrgSlugAgentsAgentIdInboxConversationIdRouteImport
-      parentRoute: typeof OrgSlugRoute
+      fullPath: '/agents/$agentId/knowledge/$articleId'
+      preLoaderRoute: typeof AppAgentsAgentIdKnowledgeArticleIdRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
-interface OrgSlugInboxRouteRouteChildren {
-  OrgSlugInboxConversationIdRoute: typeof OrgSlugInboxConversationIdRoute
-  OrgSlugInboxIndexRoute: typeof OrgSlugInboxIndexRoute
+interface AppInboxRouteRouteChildren {
+  AppInboxConversationIdRoute: typeof AppInboxConversationIdRoute
+  AppInboxIndexRoute: typeof AppInboxIndexRoute
 }
 
-const OrgSlugInboxRouteRouteChildren: OrgSlugInboxRouteRouteChildren = {
-  OrgSlugInboxConversationIdRoute: OrgSlugInboxConversationIdRoute,
-  OrgSlugInboxIndexRoute: OrgSlugInboxIndexRoute,
+const AppInboxRouteRouteChildren: AppInboxRouteRouteChildren = {
+  AppInboxConversationIdRoute: AppInboxConversationIdRoute,
+  AppInboxIndexRoute: AppInboxIndexRoute,
 }
 
-const OrgSlugInboxRouteRouteWithChildren =
-  OrgSlugInboxRouteRoute._addFileChildren(OrgSlugInboxRouteRouteChildren)
+const AppInboxRouteRouteWithChildren = AppInboxRouteRoute._addFileChildren(
+  AppInboxRouteRouteChildren,
+)
 
-interface OrgSlugRouteChildren {
-  OrgSlugInboxRouteRoute: typeof OrgSlugInboxRouteRouteWithChildren
-  OrgSlugAnalyticsRoute: typeof OrgSlugAnalyticsRoute
-  OrgSlugLeadsRoute: typeof OrgSlugLeadsRoute
-  OrgSlugVisitorsRoute: typeof OrgSlugVisitorsRoute
-  OrgSlugIndexRoute: typeof OrgSlugIndexRoute
-  OrgSlugSettingsProfileRoute: typeof OrgSlugSettingsProfileRoute
-  OrgSlugAgentsIndexRoute: typeof OrgSlugAgentsIndexRoute
-  OrgSlugSettingsIndexRoute: typeof OrgSlugSettingsIndexRoute
-  OrgSlugAgentsAgentIdAnalyticsRoute: typeof OrgSlugAgentsAgentIdAnalyticsRoute
-  OrgSlugAgentsAgentIdInstallRoute: typeof OrgSlugAgentsAgentIdInstallRoute
-  OrgSlugAgentsAgentIdLeadsRoute: typeof OrgSlugAgentsAgentIdLeadsRoute
-  OrgSlugAgentsAgentIdPlaygroundRoute: typeof OrgSlugAgentsAgentIdPlaygroundRoute
-  OrgSlugAgentsAgentIdSettingsRoute: typeof OrgSlugAgentsAgentIdSettingsRoute
-  OrgSlugAgentsAgentIdVisitorsRoute: typeof OrgSlugAgentsAgentIdVisitorsRoute
-  OrgSlugAgentsAgentIdIndexRoute: typeof OrgSlugAgentsAgentIdIndexRoute
-  OrgSlugAgentsAgentIdInboxConversationIdRoute: typeof OrgSlugAgentsAgentIdInboxConversationIdRoute
-  OrgSlugAgentsAgentIdKnowledgeArticleIdRoute: typeof OrgSlugAgentsAgentIdKnowledgeArticleIdRoute
-  OrgSlugAgentsAgentIdKnowledgeNewRoute: typeof OrgSlugAgentsAgentIdKnowledgeNewRoute
-  OrgSlugAgentsAgentIdKnowledgeUploadRoute: typeof OrgSlugAgentsAgentIdKnowledgeUploadRoute
-  OrgSlugAgentsAgentIdInboxIndexRoute: typeof OrgSlugAgentsAgentIdInboxIndexRoute
-  OrgSlugAgentsAgentIdKnowledgeIndexRoute: typeof OrgSlugAgentsAgentIdKnowledgeIndexRoute
+interface AppRouteChildren {
+  AppInboxRouteRoute: typeof AppInboxRouteRouteWithChildren
+  AppAnalyticsRoute: typeof AppAnalyticsRoute
+  AppLeadsRoute: typeof AppLeadsRoute
+  AppVisitorsRoute: typeof AppVisitorsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppSettingsProfileRoute: typeof AppSettingsProfileRoute
+  AppAgentsIndexRoute: typeof AppAgentsIndexRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
+  AppAgentsAgentIdInstallRoute: typeof AppAgentsAgentIdInstallRoute
+  AppAgentsAgentIdPlaygroundRoute: typeof AppAgentsAgentIdPlaygroundRoute
+  AppAgentsAgentIdSettingsRoute: typeof AppAgentsAgentIdSettingsRoute
+  AppAgentsAgentIdIndexRoute: typeof AppAgentsAgentIdIndexRoute
+  AppAgentsAgentIdKnowledgeArticleIdRoute: typeof AppAgentsAgentIdKnowledgeArticleIdRoute
+  AppAgentsAgentIdKnowledgeNewRoute: typeof AppAgentsAgentIdKnowledgeNewRoute
+  AppAgentsAgentIdKnowledgeUploadRoute: typeof AppAgentsAgentIdKnowledgeUploadRoute
+  AppAgentsAgentIdKnowledgeIndexRoute: typeof AppAgentsAgentIdKnowledgeIndexRoute
 }
 
-const OrgSlugRouteChildren: OrgSlugRouteChildren = {
-  OrgSlugInboxRouteRoute: OrgSlugInboxRouteRouteWithChildren,
-  OrgSlugAnalyticsRoute: OrgSlugAnalyticsRoute,
-  OrgSlugLeadsRoute: OrgSlugLeadsRoute,
-  OrgSlugVisitorsRoute: OrgSlugVisitorsRoute,
-  OrgSlugIndexRoute: OrgSlugIndexRoute,
-  OrgSlugSettingsProfileRoute: OrgSlugSettingsProfileRoute,
-  OrgSlugAgentsIndexRoute: OrgSlugAgentsIndexRoute,
-  OrgSlugSettingsIndexRoute: OrgSlugSettingsIndexRoute,
-  OrgSlugAgentsAgentIdAnalyticsRoute: OrgSlugAgentsAgentIdAnalyticsRoute,
-  OrgSlugAgentsAgentIdInstallRoute: OrgSlugAgentsAgentIdInstallRoute,
-  OrgSlugAgentsAgentIdLeadsRoute: OrgSlugAgentsAgentIdLeadsRoute,
-  OrgSlugAgentsAgentIdPlaygroundRoute: OrgSlugAgentsAgentIdPlaygroundRoute,
-  OrgSlugAgentsAgentIdSettingsRoute: OrgSlugAgentsAgentIdSettingsRoute,
-  OrgSlugAgentsAgentIdVisitorsRoute: OrgSlugAgentsAgentIdVisitorsRoute,
-  OrgSlugAgentsAgentIdIndexRoute: OrgSlugAgentsAgentIdIndexRoute,
-  OrgSlugAgentsAgentIdInboxConversationIdRoute:
-    OrgSlugAgentsAgentIdInboxConversationIdRoute,
-  OrgSlugAgentsAgentIdKnowledgeArticleIdRoute:
-    OrgSlugAgentsAgentIdKnowledgeArticleIdRoute,
-  OrgSlugAgentsAgentIdKnowledgeNewRoute: OrgSlugAgentsAgentIdKnowledgeNewRoute,
-  OrgSlugAgentsAgentIdKnowledgeUploadRoute:
-    OrgSlugAgentsAgentIdKnowledgeUploadRoute,
-  OrgSlugAgentsAgentIdInboxIndexRoute: OrgSlugAgentsAgentIdInboxIndexRoute,
-  OrgSlugAgentsAgentIdKnowledgeIndexRoute:
-    OrgSlugAgentsAgentIdKnowledgeIndexRoute,
+const AppRouteChildren: AppRouteChildren = {
+  AppInboxRouteRoute: AppInboxRouteRouteWithChildren,
+  AppAnalyticsRoute: AppAnalyticsRoute,
+  AppLeadsRoute: AppLeadsRoute,
+  AppVisitorsRoute: AppVisitorsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppSettingsProfileRoute: AppSettingsProfileRoute,
+  AppAgentsIndexRoute: AppAgentsIndexRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
+  AppAgentsAgentIdInstallRoute: AppAgentsAgentIdInstallRoute,
+  AppAgentsAgentIdPlaygroundRoute: AppAgentsAgentIdPlaygroundRoute,
+  AppAgentsAgentIdSettingsRoute: AppAgentsAgentIdSettingsRoute,
+  AppAgentsAgentIdIndexRoute: AppAgentsAgentIdIndexRoute,
+  AppAgentsAgentIdKnowledgeArticleIdRoute:
+    AppAgentsAgentIdKnowledgeArticleIdRoute,
+  AppAgentsAgentIdKnowledgeNewRoute: AppAgentsAgentIdKnowledgeNewRoute,
+  AppAgentsAgentIdKnowledgeUploadRoute: AppAgentsAgentIdKnowledgeUploadRoute,
+  AppAgentsAgentIdKnowledgeIndexRoute: AppAgentsAgentIdKnowledgeIndexRoute,
 }
 
-const OrgSlugRouteWithChildren =
-  OrgSlugRoute._addFileChildren(OrgSlugRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  OrgSlugRoute: OrgSlugRouteWithChildren,
-  AboutRoute: AboutRoute,
+  AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRoute,
-  BlogRoute: BlogRoute,
-  CareersRoute: CareersRoute,
-  ChangelogRoute: ChangelogRoute,
-  CommunityRoute: CommunityRoute,
-  ContactUsRoute: ContactUsRoute,
-  DocsRoute: DocsRoute,
-  GuidesRoute: GuidesRoute,
-  HelpRoute: HelpRoute,
-  IntegrationsRoute: IntegrationsRoute,
-  PricingRoute: PricingRoute,
-  PrivacyPolicyRoute: PrivacyPolicyRoute,
-  RefundPolicyRoute: RefundPolicyRoute,
-  TermsAndConditionsRoute: TermsAndConditionsRoute,
   DashboardSplatRoute: DashboardSplatRoute,
   InviteTokenRoute: InviteTokenRoute,
-  DashboardIndexRoute: DashboardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

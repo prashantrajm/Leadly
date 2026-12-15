@@ -3,7 +3,6 @@ import { authMiddleware } from "../middleware/auth";
 import type { AppEnv } from "../types";
 import { agentsApp, orgAgentsApp } from "./agents";
 import { analyticsApp, orgAnalyticsApp } from "./analytics";
-import { byokAgentApp, byokOrgApp } from "./byok";
 import {
 	agentConversationsApp,
 	conversationsApp,
@@ -14,7 +13,6 @@ import { kbApp } from "./kb";
 import { agentLeadsApp, leadsApp, orgLeadsApp } from "./leads";
 import { invitationsApp, orgInvitationsApp } from "./invitations";
 import { meApp } from "./me";
-import { orgSlugsApp } from "./org-slugs";
 import { orgsApp } from "./orgs";
 import { agentVisitorsApp, orgVisitorsApp, visitorsApp } from "./visitors";
 import { widgetApp } from "./widget";
@@ -41,7 +39,6 @@ apiApp.route("/conversations", conversationsApp);
 const authed = new OpenAPIHono<AppEnv>();
 authed.use("*", authMiddleware);
 authed.route("/orgs", orgsApp);
-authed.route("/org-slugs", orgSlugsApp);
 authed.route("/orgs/:orgId/invitations", orgInvitationsApp);
 authed.route("/invitations", invitationsApp);
 authed.route("/me", meApp);
@@ -56,8 +53,6 @@ authed.route("/agents/:agentId/visitors", agentVisitorsApp);
 authed.route("/agents/:agentId/leads", agentLeadsApp);
 authed.route("/agents/:agentId/conversations", agentConversationsApp);
 authed.route("/agents/:agentId/analytics", analyticsApp);
-authed.route("/agents/:agentId", byokAgentApp);
-authed.route("/orgs/:orgId/credentials", byokOrgApp);
 authed.route("/visitors", visitorsApp);
 authed.route("/leads", leadsApp);
 authed.route("/conversations", conversationsInboxApp);

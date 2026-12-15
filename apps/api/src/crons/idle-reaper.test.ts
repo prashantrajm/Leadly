@@ -13,7 +13,6 @@ function makeEnv(): Bindings {
 		DATABASE_URL: DB,
 		BETTER_AUTH_SECRET: "x",
 		OPENROUTER_API_KEY: "x",
-		SECRETS_ENCRYPTION_KEY: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
 		// biome-ignore lint/suspicious/noExplicitAny: bindings the reaper doesn't touch
 		MEDIA_BUCKET: {} as any,
 		// biome-ignore lint/suspicious/noExplicitAny: bindings the reaper doesn't touch

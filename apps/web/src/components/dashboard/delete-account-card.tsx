@@ -204,8 +204,7 @@ function WorkspaceList({
 				<li key={w.id}>
 					{linkToSettings ? (
 						<Link
-							to="/$orgSlug/settings"
-							params={{ orgSlug: w.slug }}
+							to="/settings"
 							className="font-medium text-foreground hover:underline"
 						>
 							{w.name}

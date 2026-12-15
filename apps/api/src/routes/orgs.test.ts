@@ -100,31 +100,16 @@ describe("GET /orgs", () => {
 	});
 });
 
-// ---------- create ----------
+// ---------- create (removed) ----------
 
 describe("POST /orgs", () => {
-	it("creates an org and makes the caller owner", async () => {
+	it("is gone: a self-hosted instance has exactly one org", async () => {
 		const res = await makeApp(outsider).request("/orgs", {
 			method: "POST",
 			headers: { "content-type": "application/json" },
 			body: JSON.stringify({ name: `New Org ${tag}` }),
 		});
-		expect(res.status).toBe(201);
-		const body = (await res.json()) as { id: string; name: string };
-		expect(body.name).toBe(`New Org ${tag}`);
-		const m = await prisma.membership.findFirst({
-			where: { organizationId: body.id, userId: outsider.id },
-		});
-		expect(m?.role).toBe("owner");
-	});
-
-	it("rejects a too-short name with 400", async () => {
-		const res = await makeApp(outsider).request("/orgs", {
-			method: "POST",
-			headers: { "content-type": "application/json" },
-			body: JSON.stringify({ name: "x" }),
-		});
-		expect(res.status).toBe(400);
+		expect(res.status).toBe(404);
 	});
 });
 

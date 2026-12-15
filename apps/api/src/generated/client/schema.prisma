@@ -65,61 +65,18 @@ model Verification {
 }
 
 // ---------------------------------------------------------------------------
-// BYOK (Bring Your Own Key) credential storage.
-//
-// LLM provider keys are encrypted with AES-256-GCM using a per-org KEK
-// derived from the env-configured root key. The plaintext is never stored,
-// never logged, never returned over the API.
-// ---------------------------------------------------------------------------
-
-model OrgLlmCredential {
-  id             String      @id @default(cuid())
-  organizationId String
-  provider       LlmProvider
-  label          String // e.g. "Production OpenAI"
-  // Encrypted blob shape: { ciphertext, iv, tag } as base64 strings.
-  ciphertext     String
-  iv             String
-  tag            String
-  // Last 4 chars of the original key for UI display ("sk-...XYZ").
-  maskedSuffix   String
-  isDefault      Boolean     @default(false)
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
-
-  organization   Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  agentOverrides AgentLlmOverride[]
-
-  @@index([organizationId])
-  @@map("org_llm_credential")
-}
-
-model AgentLlmOverride {
-  id           String   @id @default(cuid())
-  agentId      String   @unique
-  credentialId String
-  createdAt    DateTime @default(now())
-
-  agent      Agent            @relation(fields: [agentId], references: [id], onDelete: Cascade)
-  credential OrgLlmCredential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
-
-  @@map("agent_llm_override")
-}
-
-// ---------------------------------------------------------------------------
 // Tenancy: Organization → Membership → User
 // ---------------------------------------------------------------------------
 
 model Organization {
-  id             String             @id @default(cuid())
-  name           String
-  slug           String             @unique
-  createdAt      DateTime           @default(now())
-  updatedAt      DateTime           @updatedAt
-  memberships    Membership[]
-  invitations    Invitation[]
-  agents         Agent[]
-  llmCredentials OrgLlmCredential[]
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  memberships Membership[]
+  invitations Invitation[]
+  agents      Agent[]
 
   @@map("organization")
 }
@@ -192,14 +149,13 @@ model Agent {
   createdAt             DateTime            @default(now())
   updatedAt             DateTime            @updatedAt
 
-  organization  Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   kbArticles    KbArticle[]
   kbChunks      KbChunk[]
   tools         Tool[]
   visitors      Visitor[]
   leads         Lead[]
   conversations Conversation[]
-  llmOverride   AgentLlmOverride?
 
   @@unique([organizationId, slug])
   @@index([organizationId])
@@ -436,7 +392,7 @@ datasource db {
 }
 
 // ---------------------------------------------------------------------------
-// Enums (shared across auth.prisma / domain.prisma / byok.prisma)
+// Enums (shared across auth.prisma / domain.prisma)
 // ---------------------------------------------------------------------------
 
 enum MembershipRole {

@@ -4,7 +4,7 @@ type Prisma = ReturnType<typeof getPrisma>;
 
 // Permanently delete an org. The DB row goes first — it cascades to
 // memberships, invitations, agents and everything under them (KB, visitors,
-// leads, conversations, turns, credentials). Then best-effort cleanup of
+// leads, conversations, turns). Then best-effort cleanup of
 // what lives outside Postgres:
 //   • R2: KB uploads under org/<orgId>/
 //   • KV: each agent's cached widget config (it'd expire in ~60s anyway)

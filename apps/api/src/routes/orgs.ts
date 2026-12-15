@@ -1,6 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import {
-	CreateOrganizationSchema,
 	ErrorSchema,
 	InviteMemberSchema,
 	MembershipWithUserSchema,
@@ -10,15 +9,12 @@ import {
 	UpdateMemberRoleSchema,
 	UpdateOrganizationSchema,
 } from "@leadly/schemas";
-import { slugify } from "@leadly/utils";
 import {
 	requireOrgAdmin,
 	requireOrgMember,
 	requireOrgOwner,
 } from "../middleware/org";
-import { deleteOrganizationCompletely } from "../lib/org-deletion";
 import { getPrisma } from "../lib/prisma";
-import { pickAvailableSlug } from "../lib/org-slug";
 import type { AppEnv, MembershipWithUser } from "../types";
 
 // authMiddleware is applied at the parent mount in routes/index.ts so tests
@@ -51,65 +47,6 @@ orgsApp.openapi(listOrgsRoute, async (c) => {
 		orderBy: { createdAt: "asc" },
 	});
 	return c.json(orgs.map(toWire), 200);
-});
-
-// ---------- create ----------
-
-const createOrgRoute = createRoute({
-	method: "post",
-	path: "/",
-	tags: ["Organizations"],
-	request: {
-		body: {
-			content: { "application/json": { schema: CreateOrganizationSchema } },
-		},
-	},
-	responses: {
-		201: {
-			content: { "application/json": { schema: OrganizationSchema } },
-			description: "Created",
-		},
-		400: {
-			content: { "application/json": { schema: ErrorSchema } },
-			description: "Invalid input",
-		},
-		401: {
-			content: { "application/json": { schema: ErrorSchema } },
-			description: "Unauthorized",
-		},
-		409: {
-			content: { "application/json": { schema: ErrorSchema } },
-			description: "Requested slug already taken",
-		},
-	},
-});
-
-orgsApp.openapi(createOrgRoute, async (c) => {
-	const user = c.get("user");
-	const { name, slug: requestedSlug } = c.req.valid("json");
-	const prisma = getPrisma(c.env.DATABASE_URL);
-
-	// A chosen slug is what the user saw as "available" — if someone grabbed
-	// it since, say so rather than silently suffixing it.
-	let slug: string;
-	if (requestedSlug) {
-		const taken = await prisma.organization.findUnique({
-			where: { slug: requestedSlug },
-			select: { id: true },
-		});
-		if (taken) return c.json({ error: "That URL is already taken." }, 409);
-		slug = requestedSlug;
-	} else {
-		slug = await pickAvailableSlug(prisma, slugify(name) || "org");
-	}
-	const org = await prisma.organization.create({
-		data: {
-			name,
-			slug,
-			memberships: { create: { userId: user.id, role: "owner" } },
-		},
-	});
-	return c.json(toWire(org), 201);
 });
 
 // ---------- get :orgId ----------
@@ -450,37 +387,6 @@ orgsApp.openapi(updateMemberRoleRoute, async (c) => {
 	}
 
 	await prisma.membership.update({ where: { id: target.id }, data: { role } });
-	return c.json({ success: true as const }, 200);
-});
-
-// ---------- delete :orgId (owner only) ----------
-
-const deleteOrgRoute = createRoute({
-	method: "delete",
-	path: "/{orgId}",
-	tags: ["Organizations"],
-	request: { params: z.object({ orgId: z.string() }) },
-	middleware: [requireOrgOwner] as const,
-	responses: {
-		200: {
-			content: { "application/json": { schema: SuccessSchema } },
-			description: "Deleted, with all agents, conversations, leads and files",
-		},
-		401: {
-			content: { "application/json": { schema: ErrorSchema } },
-			description: "Unauthorized",
-		},
-		403: {
-			content: { "application/json": { schema: ErrorSchema } },
-			description: "Forbidden",
-		},
-	},
-});
-
-orgsApp.openapi(deleteOrgRoute, async (c) => {
-	const { orgId } = c.req.valid("param");
-	const prisma = getPrisma(c.env.DATABASE_URL);
-	await deleteOrganizationCompletely(prisma, c.env, orgId);
 	return c.json({ success: true as const }, 200);
 });
 

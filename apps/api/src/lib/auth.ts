@@ -1,5 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { APIError } from "better-auth/api";
+import { canSignUp, claimInstanceOwnership, isAdminEmail } from "./instance";
 import { getPrisma } from "./prisma";
 
 type AuthEnv = {
@@ -9,6 +11,8 @@ type AuthEnv = {
 	GOOGLE_CLIENT_ID?: string;
 	GOOGLE_CLIENT_SECRET?: string;
 	CORS_ORIGIN?: string;
+	LEADLY_ADMIN_EMAIL?: string;
+	LEADLY_ORG_NAME?: string;
 };
 
 export const getAuth = (env: AuthEnv) => {
@@ -44,10 +48,32 @@ export const getAuth = (env: AuthEnv) => {
 		emailAndPassword: {
 			enabled: true,
 		},
-		socialProviders: {
-			google: {
-				clientId: env.GOOGLE_CLIENT_ID as string,
-				clientSecret: env.GOOGLE_CLIENT_SECRET as string,
+		socialProviders:
+			env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+				? {
+						google: {
+							clientId: env.GOOGLE_CLIENT_ID,
+							clientSecret: env.GOOGLE_CLIENT_SECRET,
+						},
+					}
+				: {},
+		databaseHooks: {
+			user: {
+				create: {
+					before: async (user) => {
+						if (!(await canSignUp(prisma, env, user.email))) {
+							throw new APIError("FORBIDDEN", {
+								message:
+									"Sign-up is invite-only. Ask your Leadly admin for an invitation.",
+							});
+						}
+					},
+					after: async (user) => {
+						if (isAdminEmail(env, user.email)) {
+							await claimInstanceOwnership(prisma, env, user.id);
+						}
+					},
+				},
 			},
 		},
 		advanced: {
