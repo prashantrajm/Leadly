@@ -331,15 +331,15 @@ v1 uses R2 for KB file uploads (`.md`/`.txt`). v2 voice will store audio recordi
 
 ### 5.8 Deployment credentials
 
-Each self-hosted deployment has one workspace. The operator configures `OPENROUTER_API_KEY` as a Wrangler secret. Provider keys never go in Postgres, API responses, or dashboard forms. There are no workspace or agent key overrides.
+Each self-hosted deployment has one workspace. The operator configures at least one Wrangler secret: `OPENROUTER_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. Provider keys never go in Postgres, API responses, or dashboard forms. There are no workspace or agent key overrides.
 
 ### 5.9 LLM provider layer
 
 `apps/api/src/services/llm/providers.ts` defines the provider catalog: stable id, display name, secret name, suggested and default chat models, embedding capabilities and SDK factory. `registry.ts` builds an AI SDK v6 `createProviderRegistry` for the current environment, skipping providers without a key. Only the catalog imports provider packages.
 
-OpenRouter handles chat and summaries today. The registry combines its id with the agent's model slug at runtime, preserving suffixes like `:free`. Assistant turns record the selected provider and model separately. Retrieval and KB indexing share `openai/text-embedding-3-small` via OpenRouter (1536 dimensions).
+OpenRouter, OpenAI and Anthropic handle chat and summaries. The registry combines the agent's provider id with its model slug at runtime, preserving suffixes like `:free`. Assistant turns record the selected provider and model separately. The dashboard gets available providers from the authenticated `GET /api/llm/providers` endpoint.
 
-Direct OpenAI (`OPENAI_API_KEY`) and Anthropic (`ANTHROPIC_API_KEY`) are planned for chat and summaries. OpenAI can also supply the same embedding model; Anthropic cannot.
+Retrieval and KB indexing use `text-embedding-3-small` (1536 dimensions) via OpenRouter when configured, otherwise direct OpenAI. Anthropic alone supports chat and summaries but not KB retrieval or indexing.
 
 ---
 
