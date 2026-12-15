@@ -64,7 +64,7 @@ model Agent {
   greeting            String              @default("Hi! How can I help?")
   accentColor         String              @default("#0F172A")
   identityPolicy      AgentIdentityPolicy @default(optional)
-  defaultProvider     LlmProvider         @default(openrouter)
+  defaultProvider     String              @default("openrouter")
   defaultModel        String              @default("tencent/hy3-preview:free")
   systemPromptOverlay String?
   fallbackMessage     String              @default("I don't have that information yet.")

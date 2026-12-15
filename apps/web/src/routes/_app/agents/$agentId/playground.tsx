@@ -10,7 +10,7 @@ import {
 } from "@/components/icons";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ModelPicker } from "@/components/dashboard/model-picker";
 import { Label } from "@/components/ui/label";
 import { Page, PageContent } from "@/components/ui/page";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -21,6 +21,7 @@ import {
 } from "@/hooks/use-playground-conversation";
 import { api, LeadlyApiError } from "@/lib/api";
 import type { Agent } from "@leadly/api-client";
+import { LlmProvider } from "@leadly/schemas";
 
 export const Route = createFileRoute("/_app/agents/$agentId/playground")({
 	component: PlaygroundPage,
@@ -95,7 +96,7 @@ function ChatPanel({
 
 	useEffect(() => {
 		const el = scrollRef.current;
-		if (el) el.scrollTop = el.scrollHeight;
+		if (el && (conv.turns.length || conv.typing)) el.scrollTop = el.scrollHeight;
 	}, [conv.turns, conv.typing]);
 
 	function handleSend() {
@@ -317,16 +318,19 @@ function TuningPanel({ agent, agentId }: { agent: Agent; agentId: string }) {
 		agent.systemPromptOverlay ?? "",
 	);
 	const [defaultModel, setDefaultModel] = useState(agent.defaultModel);
+	const [defaultProvider, setDefaultProvider] = useState(agent.defaultProvider);
 
 	useEffect(() => {
 		setGreeting(agent.greeting);
 		setSystemPromptOverlay(agent.systemPromptOverlay ?? "");
 		setDefaultModel(agent.defaultModel);
-	}, [agent.greeting, agent.systemPromptOverlay, agent.defaultModel]);
+		setDefaultProvider(agent.defaultProvider);
+	}, [agent.greeting, agent.systemPromptOverlay, agent.defaultModel, agent.defaultProvider]);
 
 	const dirty =
 		greeting !== agent.greeting ||
 		(systemPromptOverlay || "") !== (agent.systemPromptOverlay ?? "") ||
+		defaultProvider !== agent.defaultProvider ||
 		defaultModel !== agent.defaultModel;
 
 	const mutation = useMutation({
@@ -335,9 +339,13 @@ function TuningPanel({ agent, agentId }: { agent: Agent; agentId: string }) {
 				greeting,
 				systemPromptOverlay: systemPromptOverlay || undefined,
 				defaultModel,
+				defaultProvider: defaultProvider === agent.defaultProvider
+					? undefined
+					: LlmProvider.parse(defaultProvider),
 			}),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["agent", agentId] });
+			queryClient.invalidateQueries({ queryKey: ["agents"] });
 		},
 	});
 
@@ -379,26 +387,18 @@ function TuningPanel({ agent, agentId }: { agent: Agent; agentId: string }) {
 					</p>
 				</div>
 
-				<div className="space-y-1.5">
-					<Label className="text-xs">Model</Label>
-					<Input
-						value={defaultModel}
-						onChange={(e) => setDefaultModel(e.target.value)}
-						className="font-mono text-xs"
-						placeholder="tencent/hy3-preview:free"
-					/>
-					<p className="text-[11px] text-muted-foreground">
-						OpenRouter model id. Free tier defaults to{" "}
-						<code className="rounded bg-muted px-1 py-0.5 font-mono">
-							tencent/hy3-preview:free
-						</code>
-						.
-					</p>
-				</div>
+				<ModelPicker
+					defaultProvider={defaultProvider}
+					defaultModel={defaultModel}
+					onChange={(selection) => {
+						setDefaultProvider(selection.defaultProvider);
+						setDefaultModel(selection.defaultModel);
+					}}
+				/>
 
 				<Button
 					variant="accent"
-					disabled={!dirty || mutation.isPending}
+					disabled={!dirty || !defaultModel.trim() || mutation.isPending}
 					onClick={() => mutation.mutate()}
 					size="sm"
 					className="w-full"

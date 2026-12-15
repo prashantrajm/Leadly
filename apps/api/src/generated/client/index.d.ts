@@ -167,19 +167,6 @@ export const TurnRole: {
 
 export type TurnRole = (typeof TurnRole)[keyof typeof TurnRole]
 
-
-export const LlmProvider: {
-  openai: 'openai',
-  anthropic: 'anthropic',
-  google: 'google',
-  mistral: 'mistral',
-  groq: 'groq',
-  openrouter: 'openrouter',
-  other: 'other'
-};
-
-export type LlmProvider = (typeof LlmProvider)[keyof typeof LlmProvider]
-
 }
 
 export type MembershipRole = $Enums.MembershipRole
@@ -213,10 +200,6 @@ export const ConversationStatus: typeof $Enums.ConversationStatus
 export type TurnRole = $Enums.TurnRole
 
 export const TurnRole: typeof $Enums.TurnRole
-
-export type LlmProvider = $Enums.LlmProvider
-
-export const LlmProvider: typeof $Enums.LlmProvider
 
 /**
  * ##  Prisma Client ʲˢ
@@ -10532,7 +10515,7 @@ export namespace Prisma {
     greeting: string | null
     accentColor: string | null
     identityPolicy: $Enums.AgentIdentityPolicy | null
-    defaultProvider: $Enums.LlmProvider | null
+    defaultProvider: string | null
     defaultModel: string | null
     systemPromptOverlay: string | null
     fallbackMessage: string | null
@@ -10552,7 +10535,7 @@ export namespace Prisma {
     greeting: string | null
     accentColor: string | null
     identityPolicy: $Enums.AgentIdentityPolicy | null
-    defaultProvider: $Enums.LlmProvider | null
+    defaultProvider: string | null
     defaultModel: string | null
     systemPromptOverlay: string | null
     fallbackMessage: string | null
@@ -10753,7 +10736,7 @@ export namespace Prisma {
     greeting: string
     accentColor: string
     identityPolicy: $Enums.AgentIdentityPolicy
-    defaultProvider: $Enums.LlmProvider
+    defaultProvider: string
     defaultModel: string
     systemPromptOverlay: string | null
     fallbackMessage: string
@@ -10921,7 +10904,7 @@ export namespace Prisma {
       greeting: string
       accentColor: string
       identityPolicy: $Enums.AgentIdentityPolicy
-      defaultProvider: $Enums.LlmProvider
+      defaultProvider: string
       defaultModel: string
       systemPromptOverlay: string | null
       fallbackMessage: string
@@ -11370,7 +11353,7 @@ export namespace Prisma {
     readonly greeting: FieldRef<"Agent", 'String'>
     readonly accentColor: FieldRef<"Agent", 'String'>
     readonly identityPolicy: FieldRef<"Agent", 'AgentIdentityPolicy'>
-    readonly defaultProvider: FieldRef<"Agent", 'LlmProvider'>
+    readonly defaultProvider: FieldRef<"Agent", 'String'>
     readonly defaultModel: FieldRef<"Agent", 'String'>
     readonly systemPromptOverlay: FieldRef<"Agent", 'String'>
     readonly fallbackMessage: FieldRef<"Agent", 'String'>
@@ -21713,20 +21696,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'LlmProvider'
-   */
-  export type EnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider'>
-    
-
-
-  /**
-   * Reference to a field of type 'LlmProvider[]'
-   */
-  export type ListEnumLlmProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlmProvider[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -22375,7 +22344,7 @@ export namespace Prisma {
     greeting?: StringFilter<"Agent"> | string
     accentColor?: StringFilter<"Agent"> | string
     identityPolicy?: EnumAgentIdentityPolicyFilter<"Agent"> | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFilter<"Agent"> | $Enums.LlmProvider
+    defaultProvider?: StringFilter<"Agent"> | string
     defaultModel?: StringFilter<"Agent"> | string
     systemPromptOverlay?: StringNullableFilter<"Agent"> | string | null
     fallbackMessage?: StringFilter<"Agent"> | string
@@ -22437,7 +22406,7 @@ export namespace Prisma {
     greeting?: StringFilter<"Agent"> | string
     accentColor?: StringFilter<"Agent"> | string
     identityPolicy?: EnumAgentIdentityPolicyFilter<"Agent"> | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFilter<"Agent"> | $Enums.LlmProvider
+    defaultProvider?: StringFilter<"Agent"> | string
     defaultModel?: StringFilter<"Agent"> | string
     systemPromptOverlay?: StringNullableFilter<"Agent"> | string | null
     fallbackMessage?: StringFilter<"Agent"> | string
@@ -22496,7 +22465,7 @@ export namespace Prisma {
     greeting?: StringWithAggregatesFilter<"Agent"> | string
     accentColor?: StringWithAggregatesFilter<"Agent"> | string
     identityPolicy?: EnumAgentIdentityPolicyWithAggregatesFilter<"Agent"> | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderWithAggregatesFilter<"Agent"> | $Enums.LlmProvider
+    defaultProvider?: StringWithAggregatesFilter<"Agent"> | string
     defaultModel?: StringWithAggregatesFilter<"Agent"> | string
     systemPromptOverlay?: StringNullableWithAggregatesFilter<"Agent"> | string | null
     fallbackMessage?: StringWithAggregatesFilter<"Agent"> | string
@@ -23830,7 +23799,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -23859,7 +23828,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -23886,7 +23855,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -23915,7 +23884,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -23943,7 +23912,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -23964,7 +23933,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -23986,7 +23955,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -25268,13 +25237,6 @@ export namespace Prisma {
     not?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel> | $Enums.AgentIdentityPolicy
   }
 
-  export type EnumLlmProviderFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
-  }
-
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -25460,16 +25422,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
     _max?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
-  }
-
-  export type EnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
-    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -26702,10 +26654,6 @@ export namespace Prisma {
     set?: $Enums.AgentIdentityPolicy
   }
 
-  export type EnumLlmProviderFieldUpdateOperationsInput = {
-    set?: $Enums.LlmProvider
-  }
-
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -27452,13 +27400,6 @@ export namespace Prisma {
     not?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel> | $Enums.AgentIdentityPolicy
   }
 
-  export type NestedEnumLlmProviderFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderFilter<$PrismaModel> | $Enums.LlmProvider
-  }
-
   export type NestedEnumAgentIdentityPolicyWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.AgentIdentityPolicy | EnumAgentIdentityPolicyFieldRefInput<$PrismaModel>
     in?: $Enums.AgentIdentityPolicy[] | ListEnumAgentIdentityPolicyFieldRefInput<$PrismaModel>
@@ -27467,16 +27408,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
     _max?: NestedEnumAgentIdentityPolicyFilter<$PrismaModel>
-  }
-
-  export type NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.LlmProvider | EnumLlmProviderFieldRefInput<$PrismaModel>
-    in?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    notIn?: $Enums.LlmProvider[] | ListEnumLlmProviderFieldRefInput<$PrismaModel>
-    not?: NestedEnumLlmProviderWithAggregatesFilter<$PrismaModel> | $Enums.LlmProvider
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumLlmProviderFilter<$PrismaModel>
-    _max?: NestedEnumLlmProviderFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -28192,7 +28123,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -28219,7 +28150,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -28308,7 +28239,7 @@ export namespace Prisma {
     greeting?: StringFilter<"Agent"> | string
     accentColor?: StringFilter<"Agent"> | string
     identityPolicy?: EnumAgentIdentityPolicyFilter<"Agent"> | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFilter<"Agent"> | $Enums.LlmProvider
+    defaultProvider?: StringFilter<"Agent"> | string
     defaultModel?: StringFilter<"Agent"> | string
     systemPromptOverlay?: StringNullableFilter<"Agent"> | string | null
     fallbackMessage?: StringFilter<"Agent"> | string
@@ -29038,7 +28969,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29066,7 +28997,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29108,7 +29039,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29136,7 +29067,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29236,7 +29167,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29264,7 +29195,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29306,7 +29237,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29334,7 +29265,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29360,7 +29291,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29388,7 +29319,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29430,7 +29361,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29458,7 +29389,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29484,7 +29415,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29512,7 +29443,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29649,7 +29580,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29677,7 +29608,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29764,7 +29695,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29792,7 +29723,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -29924,7 +29855,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -29952,7 +29883,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -30010,7 +29941,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -30038,7 +29969,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -30194,7 +30125,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -30222,7 +30153,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -30674,7 +30605,7 @@ export namespace Prisma {
     greeting?: string
     accentColor?: string
     identityPolicy?: $Enums.AgentIdentityPolicy
-    defaultProvider?: $Enums.LlmProvider
+    defaultProvider?: string
     defaultModel?: string
     systemPromptOverlay?: string | null
     fallbackMessage?: string
@@ -30755,7 +30686,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -30782,7 +30713,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string
@@ -30809,7 +30740,7 @@ export namespace Prisma {
     greeting?: StringFieldUpdateOperationsInput | string
     accentColor?: StringFieldUpdateOperationsInput | string
     identityPolicy?: EnumAgentIdentityPolicyFieldUpdateOperationsInput | $Enums.AgentIdentityPolicy
-    defaultProvider?: EnumLlmProviderFieldUpdateOperationsInput | $Enums.LlmProvider
+    defaultProvider?: StringFieldUpdateOperationsInput | string
     defaultModel?: StringFieldUpdateOperationsInput | string
     systemPromptOverlay?: NullableStringFieldUpdateOperationsInput | string | null
     fallbackMessage?: StringFieldUpdateOperationsInput | string

@@ -19,6 +19,7 @@ export type ResolvedMembership = {
 export type ResolvedAgent = {
 	id: string;
 	organizationId: string;
+	defaultProvider: string;
 };
 
 // biome-ignore lint/suspicious/noExplicitAny: hono context is generic across routes
@@ -110,7 +111,7 @@ export const requireAgentAccess = async (c: Ctx, next: Next) => {
 	const prisma = getPrisma((c.env as { DATABASE_URL: string }).DATABASE_URL);
 	const agent = await prisma.agent.findUnique({
 		where: { id: agentId },
-		select: { id: true, organizationId: true },
+		select: { id: true, organizationId: true, defaultProvider: true },
 	});
 	if (!agent) return c.json({ error: "Agent not found" }, 404);
 

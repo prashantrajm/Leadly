@@ -8,7 +8,7 @@
 
 import { WorkflowEntrypoint, type WorkflowStep } from "cloudflare:workers";
 import type { WorkflowEvent } from "cloudflare:workers";
-import type { LeadField } from "@leadly/schemas";
+import { type LeadField, LlmProvider } from "@leadly/schemas";
 import {
 	configureLangSmith,
 	flushLangSmithTraces,
@@ -49,6 +49,7 @@ export class ConversationSummarizeWorkflow extends WorkflowEntrypoint<
 			leadDetails: Record<string, string>;
 			agent: {
 				defaultModel: string;
+				defaultProvider: string;
 				leadCaptureEnabled: boolean;
 				leadFields: LeadField[];
 				captureNotableDetails: boolean;
@@ -62,6 +63,7 @@ export class ConversationSummarizeWorkflow extends WorkflowEntrypoint<
 					agent: {
 						select: {
 							defaultModel: true,
+							defaultProvider: true,
 							leadCaptureEnabled: true,
 							leadFields: true,
 							captureNotableDetails: true,
@@ -102,6 +104,7 @@ export class ConversationSummarizeWorkflow extends WorkflowEntrypoint<
 			const { model } = resolveChatModel(
 				this.env,
 				conv.agent.defaultModel,
+				LlmProvider.parse(conv.agent.defaultProvider),
 			);
 
 			const request = buildAnalysisRequest(

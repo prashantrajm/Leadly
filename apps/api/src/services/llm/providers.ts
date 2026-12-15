@@ -1,10 +1,11 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
+import { LlmProvider } from "@leadly/schemas";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { defaultSettingsMiddleware, wrapLanguageModel } from "ai";
 
 export const openRouter = {
-	id: "openrouter",
+	id: LlmProvider.enum.openrouter,
 	displayName: "OpenRouter",
 	envKey: "OPENROUTER_API_KEY",
 	defaultModel: "tencent/hy3-preview:free",
@@ -18,7 +19,7 @@ export const openRouter = {
 } as const;
 
 export const openAI = {
-	id: "openai",
+	id: LlmProvider.enum.openai,
 	displayName: "OpenAI",
 	envKey: "OPENAI_API_KEY",
 	defaultModel: "gpt-4.1-mini",
@@ -43,7 +44,7 @@ export const openAI = {
 } as const;
 
 export const anthropic = {
-	id: "anthropic",
+	id: LlmProvider.enum.anthropic,
 	displayName: "Anthropic",
 	envKey: "ANTHROPIC_API_KEY",
 	defaultModel: "claude-haiku-4-5",
@@ -59,6 +60,10 @@ export const providers = [openRouter, openAI, anthropic] as const;
 export type ProviderEnv = Partial<
 	Record<(typeof providers)[number]["envKey"], string>
 >;
+
+export function configuredProviders(env: ProviderEnv) {
+	return providers.filter((provider) => env[provider.envKey]?.trim());
+}
 
 export function embeddingWarning(env: ProviderEnv): string | null {
 	if (!env.ANTHROPIC_API_KEY?.trim()) return null;

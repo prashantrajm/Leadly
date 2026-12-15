@@ -34,6 +34,6 @@ export const TurnRole = z
 export type TurnRole = z.infer<typeof TurnRole>;
 
 export const LlmProvider = z
-	.enum(["openai", "anthropic", "google", "mistral", "groq", "openrouter", "other"])
+	.enum(["openrouter", "openai", "anthropic"])
 	.openapi("LlmProvider");
 export type LlmProvider = z.infer<typeof LlmProvider>;

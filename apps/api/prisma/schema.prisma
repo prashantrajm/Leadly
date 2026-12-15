@@ -61,13 +61,3 @@ enum TurnRole {
   tool
   system
 }
-
-enum LlmProvider {
-  openai
-  anthropic
-  google
-  mistral
-  groq
-  openrouter
-  other
-}
