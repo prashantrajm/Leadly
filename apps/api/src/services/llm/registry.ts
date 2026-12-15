@@ -1,5 +1,11 @@
 import { createProviderRegistry } from "ai";
-import { openRouter, type ProviderEnv, providers } from "./providers";
+import { openAI, openRouter, type ProviderEnv, providers } from "./providers";
+
+export function getEmbeddingSource(env: ProviderEnv) {
+	if (env[openRouter.envKey]?.trim()) return openRouter.id;
+	if (env[openAI.envKey]?.trim()) return openAI.id;
+	return null;
+}
 
 export function createRegistry(env: ProviderEnv) {
 	const configured = providers.flatMap((provider) => {
@@ -15,8 +21,11 @@ export function createRegistry(env: ProviderEnv) {
 	return createProviderRegistry(Object.fromEntries(configured));
 }
 
-export function resolveChatModel(env: ProviderEnv, modelId: string) {
-	const provider = openRouter.id;
+export function resolveChatModel(
+	env: ProviderEnv,
+	modelId: string,
+	provider: (typeof providers)[number]["id"] = openRouter.id,
+) {
 	const model = createRegistry(env).languageModel(`${provider}:${modelId}`);
 	return { provider, model };
 }

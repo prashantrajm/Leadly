@@ -18,6 +18,7 @@
     "studio": "dotenv -e .dev.vars -- bunx prisma studio"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^3",
     "@hono/zod-openapi": "^1.2.0",
     "@leadly/schemas": "workspace:*",
     "@leadly/utils": "workspace:*",
