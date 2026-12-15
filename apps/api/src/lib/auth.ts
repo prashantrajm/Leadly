@@ -15,6 +15,13 @@ type AuthEnv = {
 	LEADLY_ORG_NAME?: string;
 };
 
+export function isGoogleSignInEnabled(env: {
+	GOOGLE_CLIENT_ID?: string;
+	GOOGLE_CLIENT_SECRET?: string;
+}): boolean {
+	return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
 export const getAuth = (env: AuthEnv) => {
 	const prisma = getPrisma(env.DATABASE_URL);
 
@@ -48,15 +55,14 @@ export const getAuth = (env: AuthEnv) => {
 		emailAndPassword: {
 			enabled: true,
 		},
-		socialProviders:
-			env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
-				? {
-						google: {
-							clientId: env.GOOGLE_CLIENT_ID,
-							clientSecret: env.GOOGLE_CLIENT_SECRET,
-						},
-					}
-				: {},
+		socialProviders: isGoogleSignInEnabled(env)
+			? {
+					google: {
+						clientId: env.GOOGLE_CLIENT_ID as string,
+						clientSecret: env.GOOGLE_CLIENT_SECRET as string,
+					},
+				}
+			: {},
 		databaseHooks: {
 			user: {
 				create: {

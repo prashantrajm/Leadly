@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { SpinnerIcon } from "@/components/icons";
 import { useState } from "react";
@@ -15,6 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { api } from "@/lib/api";
 import { authClient, getCachedSession } from "@/lib/auth-client";
 import { postAuthPath } from "@/lib/dashboard-entry";
 
@@ -56,10 +58,6 @@ const signUpSchema = z.object({
 	email: z.string().email("Enter a valid email"),
 	password: z.string().min(8, "At least 8 characters"),
 });
-
-// Matches the API: Google sign-in only works when the API has
-// GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET set.
-const GOOGLE_SIGN_IN = import.meta.env.VITE_GOOGLE_SIGN_IN === "true";
 
 function AuthPage() {
 	return (
@@ -151,6 +149,12 @@ function ChatBubble({
 
 function FormPane() {
 	const [tab, setTab] = useState<"signin" | "signup">("signin");
+	// Google shows whenever the API has its credentials configured.
+	const providers = useQuery({
+		queryKey: ["auth-providers"],
+		queryFn: () => api.authProviders(),
+		staleTime: Number.POSITIVE_INFINITY,
+	});
 
 	return (
 		<div className="flex items-center justify-center px-4 py-12 sm:px-8 md:py-16">
@@ -177,7 +181,7 @@ function FormPane() {
 				</div>
 
 				<div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-					{GOOGLE_SIGN_IN && (
+					{providers.data?.google && (
 						<>
 							<GoogleButton />
 
