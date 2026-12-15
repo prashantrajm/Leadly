@@ -10,9 +10,12 @@ BETTER_AUTH_URL="http://localhost:8787"
 LEADLY_ADMIN_EMAIL="you@example.com"
 LEADLY_ORG_NAME="Acme"
 
-# OpenRouter — single LLM provider for chat + embeddings.
-# Get one at https://openrouter.ai/keys
-OPENROUTER_API_KEY="sk-or-..."
+# Set at least one provider key for chat and summaries. Leave unused keys empty.
+# KB embeddings use OpenRouter first, then OpenAI (text-embedding-3-small,
+# 1536 dimensions). Anthropic alone does not provide KB embeddings.
+OPENROUTER_API_KEY=""
+OPENAI_API_KEY=""
+ANTHROPIC_API_KEY=""
 
 # LangSmith AI SDK tracing. Set LANGCHAIN_TRACING="true" to enable.
 LANGCHAIN_TRACING="false"

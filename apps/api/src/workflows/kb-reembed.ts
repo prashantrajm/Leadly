@@ -71,9 +71,7 @@ export class KbReembedWorkflow extends WorkflowEntrypoint<
 		// 3-small handles up to ~2048 inputs per call; 50KB / 500-token chunks
 		// = ~25 chunks max per article, comfortably within that limit.
 		const embeddings = await step.do("embed", async () => {
-			const client = makeEmbeddingsClient({
-				OPENROUTER_API_KEY: this.env.OPENROUTER_API_KEY,
-			});
+			const client = makeEmbeddingsClient(this.env);
 			return client.embedBatch(chunks.map((c) => c.text));
 		});
 

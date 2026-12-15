@@ -25,7 +25,12 @@
   // `npx wrangler secret put GOOGLE_CLIENT_SECRET`
   // `npx wrangler secret put DATABASE_URL`
   // `npx wrangler secret put GOOGLE_CLIENT_ID` (already exists as secret)
+  // Set at least one LLM secret. KB embeddings use OpenRouter if configured,
+  // otherwise OpenAI (text-embedding-3-small, 1536 dimensions). Anthropic
+  // alone supports chat and summaries but not KB embeddings.
   // `npx wrangler secret put OPENROUTER_API_KEY`
+  // `npx wrangler secret put OPENAI_API_KEY`
+  // `npx wrangler secret put ANTHROPIC_API_KEY`
   // `npx wrangler secret put LANGCHAIN_API_KEY` (optional LangSmith tracing)
   //
   // Optional LangSmith tracing var:

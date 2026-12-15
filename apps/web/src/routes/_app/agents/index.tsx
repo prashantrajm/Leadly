@@ -221,7 +221,7 @@ function AgentRow({ agent, orgId }: { agent: Agent; orgId: string }) {
 					</ListItemDescription>
 				</ListItemContent>
 				<ListItemMeta className="max-sm:hidden">
-					<span className="font-mono">{agent.defaultModel}</span>
+					<span className="font-mono">{agent.defaultProvider} · {agent.defaultModel}</span>
 				</ListItemMeta>
 			</Link>
 			<DropdownMenu>

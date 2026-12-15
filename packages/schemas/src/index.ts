@@ -4,6 +4,7 @@
 // `z.infer<typeof X>` next to each schema — no separate types package.
 
 export * from "./agent.ts";
+export * from "./llm.ts";
 export * from "./analytics.ts";
 export * from "./auth.ts";
 export * from "./common.ts";

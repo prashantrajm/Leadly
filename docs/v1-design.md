@@ -329,25 +329,17 @@ v1 uses R2 for KB file uploads (`.md`/`.txt`). v2 voice will store audio recordi
 
 **No setIntervals, no in-process workers, no Redis.** Cloudflare's primitives cover the surface.
 
-### 5.8 BYOK credential storage
+### 5.8 Deployment credentials
 
-**Decision:** LLM provider keys are encrypted with **AES-256-GCM** using a per-org KEK and stored in **Postgres** alongside the org's other settings. The KEK itself is wrapped by an env-configured root key (`SECRETS_ENCRYPTION_KEY` set via `wrangler secret put`).
-
-**Rejected:** Workers KV (eventual consistency on a credential is wrong). Cloudflare Secrets Store directly per-key (no per-org isolation; doesn't scale to thousands of orgs). External secret manager (overkill for SMBs).
+Each self-hosted deployment has one workspace. The operator configures at least one Wrangler secret: `OPENROUTER_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`. Provider keys never go in Postgres, API responses, or dashboard forms. There are no workspace or agent key overrides.
 
 ### 5.9 LLM provider layer
 
-**Decision:** **Vercel AI SDK** as the abstraction. Runtime-agnostic — works fine on Workers.
+`apps/api/src/services/llm/providers.ts` defines the provider catalog: stable id, display name, secret name, suggested and default chat models, embedding capabilities and SDK factory. `registry.ts` builds an AI SDK v6 `createProviderRegistry` for the current environment, skipping providers without a key. Only the catalog imports provider packages.
 
-- **Tested + supported tier in v1:** OpenAI + Anthropic. Tool calls verified. Default model: `gpt-4o-mini`.
-- **Best-effort tier:** every other AI SDK provider (Google, Mistral, Groq, OpenRouter, …). Exposed in the dashboard; documented as "works via AI SDK, may have provider-specific quirks."
-- **Local models (Ollama / LM Studio):** dropped from v1 surface. The Cloudflare-only commitment means Workers can't reach a developer's local box, so this would only work for self-hosters running Workers + reachable local models — too narrow a slice to build UI for. Documented as "available via env override on self-host" only.
+OpenRouter, OpenAI and Anthropic handle chat and summaries. The registry combines the agent's provider id with its model slug at runtime, preserving suffixes like `:free`. Assistant turns record the selected provider and model separately. The dashboard gets available providers from the authenticated `GET /api/llm/providers` endpoint.
 
-**BYOK granularity:** per-org default key with per-agent override. Per-org covers solo SMBs; per-agent override covers small agencies.
-
-**BYOK + pricing:** see §7.2. BYOK doesn't change the platform fee; the customer just pays their LLM provider directly for tokens.
-
-**Rejected:** A homegrown provider abstraction (AI SDK already does it well). Single-provider v1 (the abstraction is only honest with ≥2 implementations).
+Retrieval and KB indexing use `text-embedding-3-small` (1536 dimensions) via OpenRouter when configured, otherwise direct OpenAI. Anthropic alone supports chat and summaries but not KB retrieval or indexing.
 
 ---
 
@@ -396,7 +388,7 @@ No email in v1 at all. Handoff notifications are **in-dashboard real-time only**
 7. **Inbox — live, with human reply.** Real-time transcript view; "take over" pauses the LLM; "release" resumes it. Visitor never sees that a human took over (same avatar, same name, same typing animation). Audit log records human turns separately.
 8. Leads (dedup'd list, contact info, custom fields, related conversations).
 9. Analytics (basic counts: conversations, leads captured, handoffs, avg turns, top KB articles cited; basic time series).
-10. Org Settings (members, BYOK API keys, billing).
+10. Org Settings (members).
 11. Account / Profile.
 
 **Per-agent settings v1 fields:** name, greeting message, accent color, identity policy, default LLM provider+model, custom system prompt overlay, max turns per conversation (default 50), fallback message when retrieval is empty.
@@ -428,8 +420,6 @@ No email in v1 at all. Handoff notifications are **in-dashboard real-time only**
 1. **Upfront onboarding fee.**
 2. **Monthly per-seat subscription.**
 3. **Usage-based overage** above an included quota (conversations or messages — exact unit TBD when first 10 customers exist).
-
-**BYOK:** customers who bring their own LLM keys still pay seats + upfront. Their LLM token cost is theirs. **BYOK is a marketing/positioning advantage for self-hosters and OSS users, not a hosted discount.**
 
 **Rejected:** Per-conversation pricing alone (unpredictable for buyers). Free during beta only (works as an interim, but the doc captures the intended model). Tiered SaaS without usage component (caps growth revenue).
 
@@ -482,7 +472,7 @@ A phased order that respects dependencies and produces a demo-able artifact at e
 6. **Widget app + loader.** `apps/widget/`, iframe doc, vanilla loader, `Leadly.identify()`, config endpoint cached in KV, install snippet in dashboard.
 7. **Inbox (live, with human reply).** Dashboard subscribes to org-scoped DO events, transcript view, take-over/release, paused-mode handling, in-dashboard handoff bell.
 8. **Leads + analytics.** Lead list, dedup, basic counts via daily Cron rollup, simple time series.
-9. **BYOK + provider expansion.** Per-org/per-agent key storage encrypted with AES-256-GCM, AI SDK provider switch.
+9. **Provider expansion.** Add OpenAI and Anthropic to the deployment-configured AI SDK registry.
 10. **Polish + onboarding wizard + sandbox preview.** Final pass before public release.
 
 ---

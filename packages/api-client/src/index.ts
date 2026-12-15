@@ -29,6 +29,7 @@ import type {
 	ConversationMode,
 	ConversationWithTurns,
 	CreateAgent,
+	LlmProviders,
 	CreateInvitation,
 	CreateKbArticle,
 	EndConversation,
@@ -182,6 +183,10 @@ export function createLeadlyClient(opts: ClientOptions) {
 			deletionPreview: () =>
 				request<AccountDeletionPreview>("GET", "/api/me/deletion-preview"),
 			delete: () => request<{ success: true }>("DELETE", "/api/me"),
+		},
+
+		llm: {
+			providers: () => request<LlmProviders>("GET", "/api/llm/providers"),
 		},
 
 		// ---------- agents ----------

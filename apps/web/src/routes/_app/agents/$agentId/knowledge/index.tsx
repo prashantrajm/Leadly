@@ -34,12 +34,14 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, LeadlyApiError } from "@/lib/api";
 import { useOrgPath } from "@/hooks/use-current-org";
+import { useLlmProviders } from "@/hooks/use-llm-providers";
 
 export const Route = createFileRoute("/_app/agents/$agentId/knowledge/")({
 	component: KnowledgeList,
 });
 
 function KnowledgeList() {
+	const { data: llm } = useLlmProviders();
 	const orgPath = useOrgPath();
 	const { agentId } = Route.useParams();
 
@@ -73,6 +75,11 @@ function KnowledgeList() {
 			</PageToolbar>
 
 			<PageContent width="flush">
+				{llm?.embeddingWarning && (
+					<p className="border-b bg-muted/50 px-5 py-3 text-sm">
+						{llm.embeddingWarning}
+					</p>
+				)}
 				{q.isLoading ? (
 					<div className="flex flex-col gap-1 p-2">
 						{[0, 1, 2].map((i) => (

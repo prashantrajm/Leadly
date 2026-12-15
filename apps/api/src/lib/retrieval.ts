@@ -6,6 +6,7 @@
 // `embedding <=> $vec` operator picks up the index automatically.
 
 import { getPrisma } from "./prisma";
+import type { ProviderEnv } from "../services/llm/providers";
 import { EMBEDDING_DIM, makeEmbeddingsClient } from "./embeddings";
 
 export type RetrievedChunk = {
@@ -73,14 +74,12 @@ export async function retrieveTopK(
 // in one call. The agent loop uses this on every turn (design §3.2 keeps the
 // retrieval query as the literal user message; LLM-rewrite is v1.5).
 export async function retrieveForQuery(
-	env: { DATABASE_URL: string; OPENROUTER_API_KEY: string },
+	env: { DATABASE_URL: string } & ProviderEnv,
 	agentId: string,
 	query: string,
 	k: number = DEFAULT_K,
 ): Promise<RetrievedChunk[]> {
-	const client = makeEmbeddingsClient({
-		OPENROUTER_API_KEY: env.OPENROUTER_API_KEY,
-	});
+	const client = makeEmbeddingsClient(env);
 	const vec = await client.embedOne(query);
 	return retrieveTopK(env.DATABASE_URL, agentId, vec, k);
 }

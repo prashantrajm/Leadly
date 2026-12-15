@@ -17,7 +17,7 @@
 
 ---
 
-Leadly is free and self-hosted: you deploy it to your own Cloudflare account with your own database and OpenRouter key, and each deployment runs one workspace for your organization. There is no paid tier.
+Leadly is free and self-hosted: you deploy it to your own Cloudflare account with your own database and at least one LLM provider key. Each deployment runs one workspace for your organization. There is no paid tier.
 
 ## Features
 
@@ -78,8 +78,8 @@ leadly/
 | Cron | wrangler `triggers.crons` (idle reaper, daily analytics) |
 | Blob | R2 (KB uploads) |
 | Auth | Better Auth: email/password + Google OAuth |
-| LLM | Vercel AI SDK v6, with OpenRouter as the single provider |
-| Embeddings | OpenRouter `openai/text-embedding-3-small` (1536-dim) |
+| LLM | Vercel AI SDK v6 with OpenRouter, OpenAI and Anthropic |
+| Embeddings | `text-embedding-3-small` (1536-dim) via OpenRouter if configured, otherwise OpenAI |
 | Tracing | LangSmith (optional) |
 | Dashboard | Vite, React 19, TanStack Router/Query, shadcn/ui, Tailwind |
 
@@ -87,7 +87,7 @@ leadly/
 
 - [Bun](https://bun.sh) (workspace package manager + test runner)
 - A Postgres instance with pgvector enabled (Prisma Accelerate URL)
-- An [OpenRouter](https://openrouter.ai/keys) API key
+- At least one [OpenRouter](https://openrouter.ai/keys), [OpenAI](https://platform.openai.com/api-keys) or [Anthropic](https://console.anthropic.com/settings/keys) API key. Knowledge-base search requires OpenRouter or OpenAI.
 - A [Cloudflare](https://dash.cloudflare.com) account (to deploy: Workers, Durable Objects, Workflows, KV, R2)
 
 ## Quick start
@@ -96,8 +96,9 @@ leadly/
 bun install
 
 # 1. API secrets: copy apps/api/.dev.vars.example → apps/api/.dev.vars and fill in
-#    Required: DATABASE_URL, BETTER_AUTH_SECRET, OPENROUTER_API_KEY,
+#    Required: DATABASE_URL, BETTER_AUTH_SECRET,
 #              LEADLY_ADMIN_EMAIL (you; the only email that can sign up without an invite)
+#    At least one: OPENROUTER_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY
 #    Optional: LEADLY_ORG_NAME (workspace name, default "Leadly")
 #    Optional: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google sign-in),
 #              LANGCHAIN_TRACING / LANGCHAIN_API_KEY (LangSmith tracing)
