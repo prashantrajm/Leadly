@@ -20,10 +20,12 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^3",
     "@ai-sdk/openai": "^3",
+    "@cfworker/json-schema": "^4.1.9",
     "@hono/zod-openapi": "^1.2.0",
     "@leadly/schemas": "workspace:*",
     "@leadly/utils": "workspace:*",
     "@leadly/wire": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@openrouter/ai-sdk-provider": "^2.9.0",
     "@prisma/client": "latest",
     "@prisma/client-runtime-utils": "^7.2.0",

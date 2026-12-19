@@ -32,6 +32,7 @@ Secrets (`bunx wrangler secret put <NAME>` from `apps/api`):
 | `OPENAI_API_KEY` | OpenAI chat, summaries and embeddings |
 | `ANTHROPIC_API_KEY` | Anthropic chat and summaries only |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional, for Google sign-in |
+| `MCP_SERVERS` | Optional JSON array of Streamable HTTP servers and credentials. See [MCP setup and tool grants](./mcp.md). |
 | `LANGCHAIN_API_KEY` | Optional, for LangSmith tracing |
 
 **Set at least one provider secret.** For example, run `bunx wrangler secret put OPENAI_API_KEY` and paste the key at the prompt. For local development, copy `apps/api/.dev.vars.example` to `apps/api/.dev.vars` and leave unused keys blank. If all keys are missing or blank, the first request that builds the LLM registry fails with `No LLM provider configured`. Keys belong only in deployment secrets, never in the database, dashboard or API responses.

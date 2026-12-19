@@ -11,7 +11,8 @@ A visitor on a customer's website clicks a chat bubble. A small iframe loads, op
 ## Hard architectural commits
 
 - **Cloudflare end-to-end.** Workers + Durable Objects + Workflows + R2 + KV. No portability layer; self-hosters use Cloudflare too.
-- **LLM providers:** `apps/api/src/services/llm/providers.ts` defines the catalog. `registry.ts` builds an AI SDK v6 registry from configured deployment secrets. Chat, summaries and embeddings use the registry. OpenRouter, OpenAI and Anthropic support chat and summaries. KB embeddings use OpenRouter if configured, otherwise OpenAI. No MCP.
+- **LLM providers:** `apps/api/src/services/llm/providers.ts` defines the catalog. `registry.ts` builds an AI SDK v6 registry from configured deployment secrets. Chat, summaries and embeddings use the registry. OpenRouter, OpenAI and Anthropic support chat and summaries. KB embeddings use OpenRouter if configured, otherwise OpenAI.
+- **MCP:** Optional Streamable HTTP client. Servers live in the `MCP_SERVERS` deployment secret, per-agent grants in `Tool` rows with `scope = customer`.
 - **One Durable Object per `Conversation`**, addressed by `conversationId`. WebSocket Hibernation. The DO owns the live history buffer; finalized turns persist to Postgres at boundaries.
 - **Postgres + pgvector via Prisma Accelerate.** 1536-dim embeddings, HNSW index, top-k=5 cosine retrieval. The HNSW index lives in raw migration SQL because Prisma can't express it; **every new Prisma migration must re-add the index** (drift detection drops it).
 - **Zod schemas in `packages/schemas` are the API contract.** Every Hono route validates with one; the typed client and dashboard forms reuse the exact same schemas. Types come from `z.infer`.
@@ -55,6 +56,7 @@ docs/
 | Adding a new REST route | `apps/api/src/routes/<resource>.ts` — copy a sibling, mount in `routes/index.ts` |
 | Changing the WS protocol | `packages/wire/src/index.ts` — update discriminated union + parser, then DO + widget |
 | Adding a tool the agent can call | `apps/api/src/services/system-tools.ts` (registry) + wire in `durable/conversation.ts` |
+| MCP servers and tool grants | `apps/api/src/services/mcp/`, `routes/mcp.ts`, `components/dashboard/mcp-tools-settings.tsx`, `docs/mcp.md` |
 | Changing the schema | `apps/api/prisma/domain.prisma` → `bun run --filter=api migrate` → **re-add HNSW index** |
 | Adding a Zod schema | `packages/schemas/src/<area>.ts` — mirror the route, type via `z.infer` |
 | Tweaking the live conversation logic | `apps/api/src/durable/conversation.ts` — `runUserTurn` is the per-turn flow |

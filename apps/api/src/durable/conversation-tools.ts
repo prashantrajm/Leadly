@@ -4,6 +4,7 @@
 
 import type { ServerFrame } from "@leadly/wire";
 import type { ToolSet } from "ai";
+import { buildMcpTools, type McpToolCache } from "../services/mcp";
 import {
 	SYSTEM_TOOLS,
 	type ToolExecCtx,
@@ -31,13 +32,31 @@ export type LiveToolHooks = {
 	) => Promise<void> | void;
 };
 
-export function buildLiveTools(opts: {
+export type LiveToolOptions = {
 	ctx: ToolExecCtx;
 	broadcast: (frame: ServerFrame) => void;
 	// The turn the call belongs to; changes as natural-messaging bubbles open.
 	turnId: () => string;
 	after?: LiveToolHooks;
-}): ToolSet {
+};
+
+export async function buildToolsWithMcp(
+	opts: LiveToolOptions,
+	env: { MCP_SERVERS?: string },
+	cache: McpToolCache,
+): Promise<ToolSet> {
+	const extra = await buildMcpTools({
+		env,
+		cache,
+		prisma: opts.ctx.prisma,
+		agentId: opts.ctx.agentId,
+		broadcast: opts.broadcast,
+		turnId: opts.turnId,
+	});
+	return { ...buildLiveTools(opts), ...extra };
+}
+
+export function buildLiveTools(opts: LiveToolOptions): ToolSet {
 	const bind = <K extends LiveToolName>(name: K) => {
 		const { spec, execute } = SYSTEM_TOOLS[name];
 		const run = execute as (

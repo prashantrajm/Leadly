@@ -18,6 +18,7 @@ export type Bindings = {
 	OPENROUTER_API_KEY?: string;
 	OPENAI_API_KEY?: string;
 	ANTHROPIC_API_KEY?: string;
+	MCP_SERVERS?: string;
 	LANGCHAIN_TRACING?: string;
 	LANGCHAIN_API_KEY?: string;
 	LEADLY_ADMIN_EMAIL?: string;

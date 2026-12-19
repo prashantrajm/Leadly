@@ -5,6 +5,7 @@
 
 export * from "./agent.ts";
 export * from "./llm.ts";
+export * from "./mcp.ts";
 export * from "./analytics.ts";
 export * from "./auth.ts";
 export * from "./common.ts";
