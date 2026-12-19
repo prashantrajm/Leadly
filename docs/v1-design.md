@@ -198,7 +198,7 @@ visible token in browser within ~400–800ms of send
 
 ### 4.3 System tools (v1)
 
-The `Tool` table has a `scope` enum (`system` | `customer`). v1 only uses `system`. Customer-defined tools (HTTP/OpenAPI/MCP) deferred (see §6.1).
+The `Tool` table has a `scope` enum (`system` | `customer`). Each per-agent MCP grant uses a `Tool` row with `scope = customer` (see §6.1).
 
 | Tool | Purpose |
 |---|---|
@@ -207,7 +207,7 @@ The `Tool` table has a `scope` enum (`system` | `customer`). v1 only uses `syste
 | `set_conversation_summary(summary, sentiment, tags[])` | Populates inbox card. Called deterministically by the actor post-`end_conversation`, not by the model. Tool exists so the schema is consistent. |
 | `end_conversation(resolution)` | Closes the WS, evicts the actor, fires summarization. |
 
-**Purpose:** Without tools, the agent is read-only against the KB and can't drive structured outcomes (capture leads, escalate, summarize). With customer-defined tools, you ship a 3-month integration platform. Four built-in tools are the minimum that makes the agent a *product*, not a chatbot demo.
+**Purpose:** Without tools, the agent is read-only against the KB and can't drive structured outcomes (capture leads, escalate, summarize). Four built-in tools are the minimum that makes the agent a *product*, not a chatbot demo.
 
 ---
 
@@ -325,7 +325,7 @@ v1 uses R2 for KB file uploads (`.md`/`.txt`). v2 voice will store audio recordi
 - **Cron Triggers** for periodic sweeps:
   - Idle-conversation reaper backstop (in case a DO alarm misfires).
   - Daily analytics rollup job for the dashboard's basic counts.
-- **Queues** — not used in v1. Reserved for fan-out work that emerges later (e.g., webhooks to external systems when customer-defined tools land in v2).
+- **Queues** — not used in v1. Reserved for fan-out work that emerges later (e.g., webhooks to external systems when form-defined HTTP tools land in v2).
 
 **No setIntervals, no in-process workers, no Redis.** Cloudflare's primitives cover the surface.
 
@@ -345,13 +345,13 @@ Retrieval and KB indexing use `text-embedding-3-small` (1536 dimensions) via Ope
 
 ## 6. Deferred (architecture-shaped to absorb)
 
-### 6.1 Customer-defined tools (v2)
+### 6.1 Form-defined HTTP tools (v2)
 
-**Architecture in v1:** `Tool.scope` enum already supports `customer`. v2 adds rows of that scope.
+**Architecture in v1:** An optional [MCP client](./mcp.md) connects over Streamable HTTP. The deployment operator sets server URLs and credentials in the `MCP_SERVERS` secret. Workspace owners and admins grant tools per agent. Each grant is a `Tool` row with `scope = customer` and `name = mcp:<serverId>:<toolName>`. Discovery alone grants nothing.
 
-**Planned shape (when built):** Form-defined HTTP tools (name, description, method, URL template with `{{param}}`, headers, params with JSON Schema, response mapping). 2–3 template integrations (Shopify, Cal.com) implemented as wrappers over the same custom-HTTP tool primitive. MCP transport layered later as `Tool.transport = 'mcp'`.
+**Purpose:** Self-hosters can wrap an existing API in an MCP server today. Leadly handles discovery, grants and argument validation. The upstream service enforces record-level access.
 
-**Rejected for v1:** Pre-built integration catalog only (covers ~30%, costs months); custom-HTTP-only with no templates (hostile to non-technical SMBs); MCP-first (most SMB backends don't run MCP servers yet).
+**Planned shape:** Form-defined HTTP tools (name, description, method, URL template with `{{param}}`, headers, params with JSON Schema, response mapping). 2–3 template integrations (Shopify, Cal.com) implemented as wrappers over the same custom-HTTP tool primitive.
 
 ### 6.2 Voice (v2)
 
@@ -383,7 +383,7 @@ No email in v1 at all. Handoff notifications are **in-dashboard real-time only**
 2. Agents list / Agent home.
 3. Agent → Knowledge Base (Markdown CRUD + `.md`/`.txt` upload; re-embed on save).
 4. Agent → Persona/Settings (see field list below).
-5. Agent → Tools (read-only catalog of system tools; v2 customer tools stub).
+5. Agent → Settings → MCP tools (per-agent grants for owners and admins).
 6. Agent → Install (copy script tag, sandbox preview).
 7. **Inbox — live, with human reply.** Real-time transcript view; "take over" pauses the LLM; "release" resumes it. Visitor never sees that a human took over (same avatar, same name, same typing animation). Audit log records human turns separately.
 8. Leads (dedup'd list, contact info, custom fields, related conversations).
@@ -488,6 +488,6 @@ These were raised, intentionally not resolved in v1, and listed here so they don
 - KB gap detection (surface unanswered visitor questions to customer) — highest-value v1.5 analytics feature.
 - LLM-rewrite of retrieval queries — v1.5 quality knob if retrieval feels off.
 - Auto-crawl, connectors (Notion, Drive, Confluence, Zendesk) — v2+.
-- Customer-defined tools (HTTP, OpenAPI import, MCP transport) — v2.
+- Form-defined HTTP tools and OpenAPI import — v2.
 - Voice (WebRTC, ASR, TTS, barge-in, NAT traversal) — v2.
 - Mid-market features (RBAC beyond owner/member, SSO, audit log UI) — when first mid-market customer demands them.

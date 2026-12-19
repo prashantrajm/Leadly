@@ -26,6 +26,7 @@ Leadly is free and self-hosted: you deploy it to your own Cloudflare account wit
 - Per-agent persona, greeting, model choice and identity-capture policy.
 - Natural messaging: replies stream as short chat bubbles instead of one long block.
 - Agent tools: capture contact details, save lead fields, request a human handoff, end the conversation.
+- [MCP tools](./docs/mcp.md) let you grant individual agents access to actions like checking an order or opening a ticket.
 
 **Leads**
 - Custom lead fields per agent, collected during the chat without re-asking returning visitors.
