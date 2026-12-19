@@ -5,6 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SaveIcon, SpinnerIcon } from "@/components/icons";
 import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
+import { McpToolsSettings } from "@/components/dashboard/mcp-tools-settings";
 import { ModelPicker } from "@/components/dashboard/model-picker";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -93,10 +94,11 @@ function AgentSettingsBody({
 		<Page>
 			<Tabs defaultValue="general" className="flex-1 gap-0">
 				<PageToolbar>
-					<TabsList>
+					<TabsList className="max-w-full justify-start overflow-x-auto">
 						<TabsTrigger value="general">General</TabsTrigger>
 						<TabsTrigger value="persona">Persona</TabsTrigger>
 						<TabsTrigger value="model">Model</TabsTrigger>
+						<TabsTrigger value="tools">Tools</TabsTrigger>
 						<TabsTrigger value="identity">Identity</TabsTrigger>
 						<TabsTrigger value="leads">Lead capture</TabsTrigger>
 					</TabsList>
@@ -113,6 +115,10 @@ function AgentSettingsBody({
 
 				<TabsContent value="model">
 					<ModelTab agent={agent} agentId={agentId} />
+				</TabsContent>
+
+				<TabsContent value="tools">
+					<McpToolsSettings key={agentId} agentId={agentId} />
 				</TabsContent>
 
 				<TabsContent value="identity">
