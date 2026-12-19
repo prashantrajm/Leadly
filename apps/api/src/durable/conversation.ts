@@ -33,7 +33,12 @@ import { getPrisma } from "../lib/prisma";
 import { configureLangSmith } from "../lib/langsmith";
 import { asStringRecord } from "../lib/json";
 import { parseLeadFields } from "../services/lead-capture";
-import { buildLiveTools } from "./conversation-tools";
+import type { McpToolCache } from "../services/mcp";
+import {
+	buildLiveTools,
+	buildToolsWithMcp,
+	type LiveToolOptions,
+} from "./conversation-tools";
 import type { Bindings } from "../types";
 
 type WsRole = "visitor" | "observer";
@@ -46,6 +51,8 @@ type EndedBy = "visitor" | "operator" | "agent" | "system";
 type EndResolution = "resolved" | "handed_off" | "abandoned" | "other";
 
 export class ConversationDO extends DurableObject<Bindings> {
+	private mcpCache?: McpToolCache;
+
 	override async fetch(request: Request): Promise<Response> {
 		const url = new URL(request.url);
 
@@ -501,7 +508,7 @@ export class ConversationDO extends DurableObject<Bindings> {
 			newId: newCuid,
 			emit: (frame) => this.broadcast(frame),
 		});
-		const tools = buildLiveTools({
+		const toolOptions: LiveToolOptions = {
 			ctx: {
 				conversationId,
 				agentId: loaded.agentId,
@@ -526,7 +533,10 @@ export class ConversationDO extends DurableObject<Bindings> {
 					await this.scheduleSummary(conversationId);
 				},
 			},
-		});
+		};
+		const tools = this.env.MCP_SERVERS?.trim()
+			? await buildToolsWithMcp(toolOptions, this.env, (this.mcpCache ??= new Map()))
+			: buildLiveTools(toolOptions);
 
 		// 5. Run the turn. Stream tokens to all attached WS as agent_token
 		//    frames; on completion, persist the agent Turn row and emit
