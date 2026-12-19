@@ -19,6 +19,7 @@
 import type {
 	AccountDeletionPreview,
 	Agent,
+	AgentMcpAccess,
 	AnalyticsSummary,
 	AnalyticsTimeseries,
 	AuthProviders,
@@ -49,6 +50,7 @@ import type {
 	StartWidgetSessionResponse,
 	TakeOverResponse,
 	UpdateAgent,
+	UpdateAgentMcpGrants,
 	UpdateKbArticle,
 	UpdateLead,
 	UpdateMemberRole,
@@ -201,6 +203,14 @@ export function createLeadlyClient(opts: ClientOptions) {
 				request<Agent>("PATCH", `/api/agents/${agentId}`, body),
 			delete: (agentId: string) =>
 				request<{ success: true }>("DELETE", `/api/agents/${agentId}`),
+		},
+
+		// ---------- MCP ----------
+		mcp: {
+			get: (agentId: string) =>
+				request<AgentMcpAccess>("GET", `/api/agents/${agentId}/mcp`),
+			updateGrants: (agentId: string, body: UpdateAgentMcpGrants) =>
+				request<AgentMcpAccess>("PUT", `/api/agents/${agentId}/mcp/grants`, body),
 		},
 
 		// ---------- kb ----------
@@ -468,6 +478,7 @@ export type LeadlyClient = ReturnType<typeof createLeadlyClient>;
 // narrower for the typical "list + form" page.
 export type {
 	Agent,
+	AgentMcpAccess,
 	AnalyticsSummary,
 	AnalyticsTimeseries,
 	CaptureLead,
@@ -483,5 +494,6 @@ export type {
 	Organization,
 	OrganizationWithMembers,
 	UpdateAgent,
+	UpdateAgentMcpGrants,
 	Visitor,
 };
