@@ -20,3 +20,6 @@ ANTHROPIC_API_KEY=""
 # LangSmith AI SDK tracing. Set LANGCHAIN_TRACING="true" to enable.
 LANGCHAIN_TRACING="false"
 LANGCHAIN_API_KEY="lsv2_pt_..."
+
+# Optional deployment secret. Only explicitly granted tools are available to agents.
+# MCP_SERVERS='[{"id":"orders","name":"Order service","url":"https://mcp.example.com/mcp","headers":{"Authorization":"Bearer replace-me"},"timeoutMs":10000}]'
