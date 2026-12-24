@@ -24,37 +24,14 @@ short-lived JWT, and receives the same `agent_token`, `agent_turn_end`,
 `tool_call`, `mode_change` frames the visitor sees. Live token-by-token
 streaming, no polling, every dashboard tab in sync.
 
-**Why deferred:** the API side is half-built. The protocol exists in
-`packages/wire` (`ObserverHelloFrame`, `ObserverTakeOverFrame`,
-`ObserverReleaseFrame`, `ObserverHumanMsgFrame`), and `ConversationDO`
-already accepts `role=observer` upgrades and routes the inbound frames. But
-the **observer token isn't real yet** — the take-over route mints
-`stub-${conversationId}` instead of a signed JWT. See
-`apps/api/src/routes/conversations.ts` around line 179:
+**Why deferred:** the API side is ready but the dashboard isn't wired to it.
+`POST /:id/take-over` returns a signed observer token (5 minutes, bound to the
+operator and conversation), and `GET /:id/ws?role=observer&token=…` verifies it
+before the upgrade.
 
-```ts
-// Observer token minting belongs to Phase 10 (widget/observer JWT
-// signing). For Phase 8 we just return a deterministic placeholder…
-return c.json({ observerToken: `stub-${id}` }, 200);
-```
-
-The DO accepts the stub in dev because it doesn't verify it; in production
-this would be a security hole. So the dashboard never actually got wired to
-the WS — REST polling was the safe stand-in.
-
-**Fix shape (backend, ~half a day):**
-
-1. Add a real signing path for observer tokens. The widget-token signer in
-   `apps/api/src/lib/widget-token.ts` is the right template — same
-   `BETTER_AUTH_SECRET`, same JWT shape, just bound to
-   `(conversationId, userId, organizationId)` instead of
-   `(visitorId, agentId)`.
-2. Update `POST /api/conversations/:id/take-over` and add a sibling
-   `POST /api/conversations/:id/observe` (read-only — no take-over) so the
-   dashboard can subscribe without flipping `mode = paused`.
-3. Verify the observer token in `ConversationDO.fetch()` — replace the
-   `attachment.role === "observer"` accept-everything branch with a real
-   `verifyObserverToken()` call that mirrors `verifyWidgetToken`.
+**Fix shape (backend):** add `POST /api/conversations/:id/observe` (read-only, no
+take-over) so the dashboard can subscribe without flipping `mode = paused`. Its
+token must not be allowed to send operator frames.
 
 **Fix shape (frontend, ~1–2 hours):**
 

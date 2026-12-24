@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import type { AuthUser } from "../middleware/auth";
 import { getPrisma } from "../lib/prisma";
+import { verifyObserverToken } from "../lib/widget-token";
 import type { AppEnv } from "../types";
 import {
 	agentConversationsApp,
@@ -20,6 +21,8 @@ import {
 const DATABASE_URL = process.env.DATABASE_URL;
 if (!DATABASE_URL) throw new Error("DATABASE_URL not set");
 const prisma = getPrisma(DATABASE_URL);
+
+const SECRET = "inbox-route-test-secret";
 
 // In-memory DO namespace stand-in. Records every fetch the route makes
 // and returns the canned response we feed it.
@@ -51,7 +54,11 @@ function makeApp(user: AuthUser | null, doNs: ReturnType<typeof makeFakeDoNamesp
 	const app = new OpenAPIHono<AppEnv>();
 	app.use("*", async (c, next) => {
 		// biome-ignore lint/suspicious/noExplicitAny: shoehorning a partial env for the test
-		(c as any).env = { DATABASE_URL, CONVERSATION: doNs };
+		(c as any).env = {
+			DATABASE_URL,
+			CONVERSATION: doNs,
+			BETTER_AUTH_SECRET: SECRET,
+		};
 		if (user) c.set("user", user);
 		else return c.json({ error: "Unauthorized" }, 401);
 		return next();
@@ -157,7 +164,11 @@ describe("POST /conversations/:id/take-over", () => {
 		);
 		expect(res.status).toBe(200);
 		const body = (await res.json()) as { observerToken: string };
-		expect(body.observerToken).toBeDefined();
+		const verified = await verifyObserverToken(SECRET, body.observerToken);
+		expect(verified.ok && verified.payload).toMatchObject({
+			o: owner.id,
+			c: conversationId,
+		});
 		expect(fake.calls).toHaveLength(1);
 		expect(fake.calls[0].method).toBe("POST");
 		expect((fake.calls[0].body as { action: string }).action).toBe("take_over");

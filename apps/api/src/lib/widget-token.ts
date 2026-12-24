@@ -17,6 +17,8 @@
 // KV-backed denylist; not needed for v1.
 
 const TOKEN_TTL_SECONDS = 24 * 60 * 60;
+// Only checked when the socket opens, so it just has to outlive the connect.
+const OBSERVER_TOKEN_TTL_SECONDS = 5 * 60;
 
 export type WidgetTokenPayload = {
 	v: string; // visitorId
@@ -36,20 +38,96 @@ export async function signWidgetToken(
 		...(payload.conversationId ? { c: payload.conversationId } : {}),
 		exp: Math.floor(now() / 1000) + TOKEN_TTL_SECONDS,
 	};
-	const encoded = base64UrlEncode(new TextEncoder().encode(JSON.stringify(body)));
-	const sig = await hmacSha256(secret, encoded);
-	return `${encoded}.${sig}`;
+	return signPayload(secret, body);
 }
+
+export type ObserverTokenPayload = {
+	o: string; // operator's user id
+	c: string; // conversationId
+	exp: number;
+};
+
+export async function signObserverToken(
+	secret: string,
+	payload: { userId: string; conversationId: string },
+	now: () => number = Date.now,
+): Promise<string> {
+	const body: ObserverTokenPayload = {
+		o: payload.userId,
+		c: payload.conversationId,
+		exp: Math.floor(now() / 1000) + OBSERVER_TOKEN_TTL_SECONDS,
+	};
+	return signPayload(secret, body);
+}
+
+type VerifyFailure = {
+	ok: false;
+	reason: "malformed" | "bad_signature" | "expired";
+};
 
 export type VerifyResult =
 	| { ok: true; payload: WidgetTokenPayload }
-	| { ok: false; reason: "malformed" | "bad_signature" | "expired" };
+	| VerifyFailure;
+
+export type ObserverVerifyResult =
+	| { ok: true; payload: ObserverTokenPayload }
+	| VerifyFailure;
 
 export async function verifyWidgetToken(
 	secret: string,
 	token: string,
 	now: () => number = Date.now,
 ): Promise<VerifyResult> {
+	const result = await verifySignature(secret, token);
+	if (!result.ok) return result;
+	const payload = result.payload as WidgetTokenPayload;
+	if (
+		typeof payload.v !== "string" ||
+		typeof payload.a !== "string" ||
+		(payload.c !== undefined && typeof payload.c !== "string") ||
+		typeof payload.exp !== "number"
+	) {
+		return { ok: false, reason: "malformed" };
+	}
+	if (Math.floor(now() / 1000) >= payload.exp) {
+		return { ok: false, reason: "expired" };
+	}
+	return { ok: true, payload };
+}
+
+export async function verifyObserverToken(
+	secret: string,
+	token: string,
+	now: () => number = Date.now,
+): Promise<ObserverVerifyResult> {
+	const result = await verifySignature(secret, token);
+	if (!result.ok) return result;
+	const payload = result.payload as ObserverTokenPayload;
+	if (
+		typeof payload.o !== "string" ||
+		typeof payload.c !== "string" ||
+		typeof payload.exp !== "number"
+	) {
+		return { ok: false, reason: "malformed" };
+	}
+	if (Math.floor(now() / 1000) >= payload.exp) {
+		return { ok: false, reason: "expired" };
+	}
+	return { ok: true, payload };
+}
+
+// ---------- helpers ----------
+
+async function signPayload(secret: string, body: object): Promise<string> {
+	const encoded = base64UrlEncode(new TextEncoder().encode(JSON.stringify(body)));
+	const sig = await hmacSha256(secret, encoded);
+	return `${encoded}.${sig}`;
+}
+
+async function verifySignature(
+	secret: string,
+	token: string,
+): Promise<{ ok: true; payload: object } | VerifyFailure> {
 	const parts = token.split(".");
 	if (parts.length !== 2) return { ok: false, reason: "malformed" };
 	const [encoded, sig] = parts;
@@ -59,29 +137,18 @@ export async function verifyWidgetToken(
 		return { ok: false, reason: "bad_signature" };
 	}
 
-	let payload: WidgetTokenPayload;
 	try {
-		const decoded = new TextDecoder().decode(base64UrlDecode(encoded));
-		payload = JSON.parse(decoded) as WidgetTokenPayload;
+		const payload: unknown = JSON.parse(
+			new TextDecoder().decode(base64UrlDecode(encoded)),
+		);
+		if (typeof payload !== "object" || payload === null) {
+			return { ok: false, reason: "malformed" };
+		}
+		return { ok: true, payload };
 	} catch {
 		return { ok: false, reason: "malformed" };
 	}
-	if (
-		typeof payload.v !== "string" ||
-		typeof payload.a !== "string" ||
-		(payload.c !== undefined && typeof payload.c !== "string") ||
-		typeof payload.exp !== "number"
-	) {
-		return { ok: false, reason: "malformed" };
-	}
-
-	if (Math.floor(now() / 1000) >= payload.exp) {
-		return { ok: false, reason: "expired" };
-	}
-	return { ok: true, payload };
 }
-
-// ---------- helpers ----------
 
 async function hmacSha256(secret: string, data: string): Promise<string> {
 	const key = await crypto.subtle.importKey(

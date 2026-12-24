@@ -63,7 +63,7 @@ All routes return JSON (or 101 for the WS upgrade). Auth is Better Auth session-
 | GET | `/api/widget/config?agentId=…` | KV-cached 60s |
 | POST | `/api/widget/visitor?agentId=…` | upsert Visitor → returns widget token |
 | POST | `/api/widget/conversation` | Bearer widget token → creates Conversation |
-| GET | `/api/conversations/:id/ws?token=…` | WS upgrade (visitor or `?role=observer`) |
+| GET | `/api/conversations/:id/ws?token=…` | WS upgrade with a widget token, or `?role=observer` with the token from take-over |
 
 ### Authed (Better Auth session)
 
