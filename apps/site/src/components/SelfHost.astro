@@ -1,0 +1,95 @@
+---
+import { GUIDE_URL, REPO_URL } from "../lib/links";
+import Pinned from "./Pinned.astro";
+
+const commands = `# after creating KV + R2 and setting secrets
+bun install
+
+# database and API
+cd apps/api
+bunx prisma migrate deploy
+bunx wrangler deploy --minify
+
+# dashboard and widget
+cd ../web
+bun run build
+bunx wrangler deploy`;
+---
+
+<Pinned
+	id="deploy"
+	title="Self-hosted"
+	subtitle="Your account, your keys, your database"
+	label="Self-host"
+>
+	<pre
+		slot="visual"
+		tabindex="0"
+		aria-label="Deployment commands">{commands.split("\n").map((line) => <span class:list={{ note: line.startsWith("#") }}>{line}{"\n"}</span>)}</pre>
+	<Fragment slot="actions">
+		<a class="btn btn-blue" href={GUIDE_URL}>Full guide</a>
+		<a class="btn btn-line" href={`${REPO_URL}/issues`}>Get help</a>
+	</Fragment>
+
+	<div class="card">
+		<p class="big">
+			It runs on your Cloudflare account and nothing phones home. You pay your
+			providers directly, and pay us nothing.
+		</p>
+	</div>
+	<div class="card">
+		<p class="label dim">What you need</p>
+		<ul>
+			<li>
+				<h3>A Cloudflare account</h3>
+				<p class="dim">Workers, Durable Objects, Workflows, KV and R2.</p>
+			</li>
+			<li>
+				<h3>A Postgres database</h3>
+				<p class="dim">With pgvector, reached through Prisma Accelerate.</p>
+			</li>
+			<li>
+				<h3>One model key</h3>
+				<p class="dim">
+					OpenRouter, OpenAI or Anthropic. Searching your docs needs OpenRouter
+					or OpenAI.
+				</p>
+			</li>
+		</ul>
+	</div>
+	<div class="card">
+		<p class="label dim">Then add it to your site</p>
+		<p class="big add">
+			Create an agent, copy its script tag and paste it in. There are snippets
+			for HTML, React, Shopify and WordPress.
+		</p>
+	</div>
+</Pinned>
+
+<style>
+	pre {
+		background: #0b0b0b;
+		color: #eee;
+		font: 13.5px/1.95 var(--mono);
+		height: 100%;
+		letter-spacing: 0;
+		overflow: auto;
+		padding: 34px;
+	}
+
+	.note {
+		color: #9a9a9a;
+	}
+
+	.add {
+		margin-top: 22px;
+	}
+
+	@media (max-width: 820px) {
+		pre {
+			font-size: 11px;
+			line-height: 1.8;
+			padding: 18px;
+		}
+	}
+</style>

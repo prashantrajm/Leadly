@@ -1,0 +1,483 @@
+---
+import { Image } from "astro:assets";
+import dusk from "../assets/shop-dusk.webp";
+import morning from "../assets/shop-morning.webp";
+import night from "../assets/shop-night.webp";
+
+const photos = [morning, dusk, night];
+
+const captions = [
+	"Your hands are full.",
+	"They still are.",
+	"You head home.",
+	"You're asleep.",
+];
+
+// `at` is how far through the scroll each line arrives, from 0 to 1.
+const chat = [
+	{ at: 0, who: "note from", text: "10:40 AM, Sam" },
+	{ at: 0, who: "visitor", text: "Could you make 40 bowls for my café?" },
+	{
+		at: 0,
+		who: "agent",
+		text: "Happy to pass that on. What's the best email for you?",
+	},
+	{ at: 0, who: "visitor", text: "sam@example.com" },
+	{ at: 0.07, who: "note", text: "Lead saved" },
+	{ at: 0.48, who: "note from", text: "6:05 PM, Priya" },
+	{ at: 0.48, who: "visitor", text: "Is the blue mug dishwasher safe?" },
+	{ at: 0.52, who: "agent", text: "Yes, all our glazes are." },
+	{ at: 0.56, who: "note", text: "Answered from Care guide" },
+	{ at: 0.88, who: "note from", text: "2:14 AM, Leo" },
+	{ at: 0.88, who: "visitor", text: "Do you ship to Canada?" },
+	{
+		at: 0.92,
+		who: "agent",
+		text: "Yes, 3 to 5 business days. It's $12 flat.",
+	},
+	{ at: 0.95, who: "note", text: "Answered from Shipping policy" },
+];
+---
+
+<div id="day">
+	<section class="frame hero" id="hero" data-scene="0">
+		{
+			photos.map((photo, i) => (
+				<Image
+					src={photo}
+					alt={
+						i === 0
+							? "A potter at the wheel in a small shop, both hands in clay"
+							: ""
+					}
+					class="scene"
+					widths={[828, 1280, photo.width]}
+					sizes="(max-width: 820px) 230vw, 100vw"
+					loading={i === 0 ? "eager" : "lazy"}
+					fetchpriority={i === 0 ? "high" : "low"}
+				/>
+			))
+		}
+		<canvas aria-hidden="true"></canvas>
+		<div class="title">
+			<p class="eyebrow">Open-source AI support chat</p>
+			<h1>Support that's there when you're not</h1>
+		</div>
+		<div class="lower">
+			<div class="moment">
+				<p class="clock">10:40 AM</p>
+				<div class="captions">
+					{captions.map((caption) => <p class="swap">{caption}</p>)}
+				</div>
+				<a class="btn btn-white" href="#deploy">Deploy your own</a>
+			</div>
+			<div class="chat">
+				<div class="feed">
+					<div class="lines">
+						{
+							chat.map(({ at, who, text }) => (
+								<p class:list={[who, { later: at > 0 }]} data-at={at}>
+									{text}
+								</p>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style>
+	#day {
+		height: 420vh;
+	}
+
+	canvas {
+		height: 100%;
+		inset: 0;
+		position: absolute;
+		width: 100%;
+		z-index: -1;
+	}
+
+	canvas.ready {
+		opacity: 1;
+	}
+
+	.hero {
+		background: var(--midnight);
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		height: calc(100svh - 99px);
+		justify-content: space-between;
+		min-height: 520px;
+		padding: 34px 40px 36px;
+		position: sticky;
+		top: 79px;
+	}
+
+	.hero::after {
+		background: linear-gradient(
+			rgb(0 0 0 / 0.62),
+			rgb(0 0 0 / 0.1) 38%,
+			rgb(0 0 0 / 0.1) 50%,
+			rgb(0 0 0 / 0.72)
+		);
+		content: "";
+		inset: 0;
+		position: absolute;
+		z-index: -1;
+	}
+
+	canvas {
+		opacity: 0;
+	}
+
+	/* The later photos only stand in when the film can't play. */
+	.scene + .scene {
+		display: none;
+	}
+
+	.plain .scene + .scene {
+		display: block;
+		opacity: 0;
+	}
+
+	.title {
+		text-align: center;
+	}
+
+	.eyebrow {
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		font-size: clamp(38px, 4.2vw, 64px);
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 1.08;
+		margin-top: 8px;
+	}
+
+	.lower {
+		align-items: end;
+		display: flex;
+		gap: 30px;
+		justify-content: space-between;
+		margin-top: auto;
+	}
+
+	.clock {
+		font-size: clamp(38px, 4.4vw, 64px);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.05em;
+		line-height: 1;
+	}
+
+	.captions {
+		display: grid;
+		font-size: 22px;
+		letter-spacing: -0.03em;
+		margin: 8px 0 20px;
+	}
+
+	.swap {
+		grid-area: 1 / 1;
+		opacity: 0;
+		transform: translateY(8px);
+		transition:
+			opacity 0.35s,
+			transform 0.5s var(--ease),
+			visibility 0.35s;
+		visibility: hidden;
+	}
+
+	[data-scene="0"] .swap:nth-child(1),
+	[data-scene="1"] .swap:nth-child(2),
+	[data-scene="2"] .swap:nth-child(3),
+	[data-scene="3"] .swap:nth-child(4) {
+		opacity: 1;
+		transform: none;
+		visibility: visible;
+	}
+
+	.chat {
+		backdrop-filter: blur(20px);
+		background: rgb(18 18 20 / 0.55);
+		border-radius: 18px;
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		flex: none;
+		font-size: 14px;
+		height: 214px;
+		overflow: hidden;
+		position: relative;
+		width: 340px;
+	}
+
+	/* Separate from .chat so the fade doesn't eat the glass behind it. */
+	.feed {
+		inset: 0;
+		mask-image: linear-gradient(transparent 6px, #000 44px);
+		position: absolute;
+	}
+
+	.lines {
+		display: flex;
+		flex-direction: column;
+		gap: 7px;
+		inset: 0 0 auto;
+		padding: 14px;
+		position: absolute;
+		transition: transform 0.7s var(--ease);
+	}
+
+	.lines p {
+		align-self: flex-start;
+		background: #fff;
+		border-radius: 14px;
+		color: #000;
+		max-width: 86%;
+		padding: 8px 12px;
+		transition:
+			opacity 0.4s,
+			transform 0.6s var(--ease);
+	}
+
+	.lines .visitor {
+		align-self: flex-end;
+		background: rgb(255 255 255 / 0.2);
+		color: #fff;
+	}
+
+	.lines .note {
+		background: none;
+		color: rgb(255 255 255 / 0.8);
+		font-size: 12px;
+		padding: 3px 2px 0;
+	}
+
+	.lines .from:not(:first-child) {
+		margin-top: 14px;
+	}
+
+	.lines .later {
+		opacity: 0;
+		transform: translateY(14px) scale(0.97);
+	}
+
+	@media (max-width: 820px) {
+		/* Keeps the pot above the chat card. */
+		.hero .scene,
+		canvas {
+			height: 64%;
+			inset: 5% 0 auto;
+			mask-image: linear-gradient(
+				transparent,
+				#000 14%,
+				#000 82%,
+				transparent
+			);
+		}
+
+		.hero {
+			padding: 26px 18px 16px;
+		}
+
+		h1 {
+			font-size: min(38px, 9.4vw);
+		}
+
+		.lower {
+			align-items: stretch;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.moment {
+			display: grid;
+			grid-template-columns: 1fr auto;
+		}
+
+		.captions {
+			font-size: 17px;
+			margin: 4px 0 0;
+		}
+
+		.moment .btn {
+			align-self: center;
+			grid-area: 1 / 2 / 3 / 3;
+			min-width: 0;
+			padding: 0 18px;
+		}
+
+		.chat {
+			height: 196px;
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#day {
+			height: auto;
+		}
+
+		.hero {
+			position: relative;
+			top: 0;
+		}
+	}
+</style>
+
+<script>
+	import { createRoom, type RoomView } from "../lib/room";
+
+	const track = document.querySelector<HTMLElement>("#day");
+	const hero = track?.querySelector<HTMLElement>("#hero");
+	const canvas = track?.querySelector("canvas");
+	const clock = track?.querySelector(".clock");
+	const lines = track?.querySelector<HTMLElement>(".lines");
+	const moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (track && hero && canvas && clock && lines && moving) {
+		const photos = [...hero.querySelectorAll<HTMLImageElement>(".scene")];
+		const messages = [...lines.querySelectorAll<HTMLElement>("p")];
+		let draw: ((view: RoomView) => void) | null = null;
+
+		// Scroll position against minutes since midnight.
+		const DAY = [
+			[0, 640],
+			[0.48, 1085],
+			[0.77, 1260],
+			[0.88, 1574],
+		];
+		const SCENES = [0.3, 0.64, 0.82];
+		const ramp = (from: number, to: number, value: number) =>
+			Math.min(1, Math.max(0, (value - from) / (to - from)));
+
+		let progress = 0;
+		let look: [number, number] = [0, 0];
+		let pointer: [number, number] = [0, 0];
+		let shown = 0;
+		let queued = false;
+		let last = 0;
+
+		function scrolled() {
+			const box = track!.getBoundingClientRect();
+			return ramp(0, box.height - window.innerHeight, -box.top);
+		}
+
+		function showLines(count: number) {
+			shown = count;
+			messages.forEach((line, i) => {
+				line.classList.toggle("later", i >= count);
+			});
+			const newest = messages[count - 1];
+			const end = newest.offsetTop + newest.offsetHeight + 14;
+			const room = lines!.parentElement!.clientHeight;
+			lines!.style.transform = `translateY(${room - end}px)`;
+		}
+
+		function render() {
+			const next = DAY.findIndex(([at]) => at > progress);
+			const leg = next < 0 ? DAY.length - 2 : next - 1;
+			const [from, start] = DAY[leg];
+			const [to, end] = DAY[leg + 1];
+			const now = Math.round(start + (end - start) * ramp(from, to, progress));
+			const hour = Math.floor(now / 60) % 24;
+			clock!.textContent = `${hour % 12 || 12}:${String(now % 60).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
+			hero!.dataset.scene = String(
+				SCENES.filter((start) => start <= progress).length,
+			);
+
+			const count = messages.filter(
+				(line) => Number(line.dataset.at) <= progress + 0.001,
+			).length;
+			if (count !== shown) showLines(count);
+
+			// The first half of the film is the day's work, the second is closing up.
+			const work = ramp(0.02, 0.48, progress);
+			const leave = ramp(0.5, 0.84, progress);
+			if (draw) {
+				draw({ time: (work + leave) / 2, camera: progress, look });
+			} else {
+				// Quick dissolves: a slow one would show two poses at once.
+				photos[1].style.opacity = String(ramp(0.3, 0.36, progress));
+				photos[2].style.opacity = String(ramp(0.74, 0.8, progress));
+			}
+		}
+
+		// Eases towards the scroll position so a mouse wheel's jumps read as motion.
+		function tick(time: number) {
+			// A frame's timestamp can predate the event that queued it.
+			const elapsed = Math.min(Math.max(time - last, 0), 50);
+			const ease = 1 - Math.exp(-elapsed / 110);
+			last = time;
+			const goal = scrolled();
+			progress += (goal - progress) * ease;
+			look = [
+				look[0] + (pointer[0] - look[0]) * ease * 0.5,
+				look[1] + (pointer[1] - look[1]) * ease * 0.5,
+			];
+			const settled =
+				Math.abs(goal - progress) < 0.0004 &&
+				Math.hypot(pointer[0] - look[0], pointer[1] - look[1]) < 0.004;
+			if (settled) progress = goal;
+			render();
+			if (settled) queued = false;
+			else requestAnimationFrame(tick);
+		}
+
+		function wake() {
+			if (queued) return;
+			queued = true;
+			last = performance.now();
+			requestAnimationFrame(tick);
+		}
+
+		window.addEventListener("scroll", wake, { passive: true });
+		window.addEventListener("resize", () => {
+			showLines(shown);
+			wake();
+		});
+		hero.addEventListener("pointermove", (event) => {
+			if (event.pointerType !== "mouse") return;
+			const box = hero.getBoundingClientRect();
+			pointer = [
+				((event.clientX - box.left) / box.width) * 2 - 1,
+				1 - ((event.clientY - box.top) / box.height) * 2,
+			];
+			wake();
+		});
+		hero.addEventListener("pointerleave", () => {
+			pointer = [0, 0];
+			wake();
+		});
+
+		progress = scrolled();
+		render();
+		document.fonts.ready.then(() => showLines(shown));
+
+		function usePhotos() {
+			draw = null;
+			canvas!.classList.remove("ready");
+			hero!.classList.add("plain");
+			render();
+		}
+
+		canvas.addEventListener("webglcontextlost", usePhotos);
+		const small = window.matchMedia("(max-width: 820px)").matches;
+		createRoom(canvas, small ? "/shop-film-small.mp4" : "/shop-film.mp4")
+			.then((ready) => {
+				if (!ready) return usePhotos();
+				draw = ready;
+				render();
+				canvas.classList.add("ready");
+			})
+			.catch(usePhotos);
+	}
+</script>

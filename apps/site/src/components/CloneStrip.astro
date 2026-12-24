@@ -1,0 +1,107 @@
+---
+import { GUIDE_URL, REPO_URL } from "../lib/links";
+---
+
+<div class="strip">
+	<strong>The whole thing is on GitHub.</strong>
+	<div class="pill">
+		<code tabindex="0" id="clone">git clone <span>{REPO_URL}.git</span></code>
+		<button type="button" id="copy" aria-live="polite">Copy</button>
+	</div>
+	<a href={GUIDE_URL}>Read the guide ↗</a>
+</div>
+
+<style>
+	.strip {
+		align-items: center;
+		display: flex;
+		gap: 18px;
+		justify-content: center;
+		padding: 20px;
+	}
+
+	strong {
+		font-weight: 500;
+		letter-spacing: -0.03em;
+	}
+
+	.pill {
+		align-items: center;
+		background: #f5f7fb;
+		border: 1px solid var(--line);
+		border-radius: 50px;
+		display: flex;
+		gap: 14px;
+		height: 38px;
+		min-width: 0;
+		padding: 0 6px 0 18px;
+	}
+
+	code {
+		font: 13px var(--mono);
+		letter-spacing: 0;
+		overflow: auto;
+		scrollbar-width: none;
+		white-space: nowrap;
+	}
+
+	code span {
+		color: var(--blue);
+	}
+
+	button {
+		border-radius: 50px;
+		font-size: 12px;
+		height: 28px;
+		padding: 0 12px;
+	}
+
+	button:hover {
+		background: #e3e8f4;
+	}
+
+	a {
+		font-size: 13px;
+		white-space: nowrap;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 820px) {
+		.strip {
+			flex-wrap: wrap;
+		}
+
+		.pill {
+			height: 48px;
+			order: 3;
+			width: 100%;
+		}
+
+		code {
+			flex: 1;
+		}
+
+		button {
+			height: 38px;
+		}
+	}
+</style>
+
+<script>
+	const code = document.querySelector("#clone");
+	const button = document.querySelector("#copy");
+	button?.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(code?.textContent ?? "");
+			button.textContent = "Copied";
+		} catch {
+			button.textContent = "Copy failed";
+		}
+		setTimeout(() => {
+			button.textContent = "Copy";
+		}, 1600);
+	});
+</script>

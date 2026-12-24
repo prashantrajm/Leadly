@@ -1,0 +1,103 @@
+---
+import { REPO_URL } from "../lib/links";
+import Logo from "./Logo.astro";
+---
+
+<div class="bar">
+	Free, open source and MIT licensed <a href={REPO_URL}>View on GitHub</a>
+</div>
+<header id="nav">
+	<div class="inner">
+		<nav aria-label="Main">
+			<a href="#inside">What's inside</a>
+			<a href="#takeover">Takeover</a>
+			<a href="#deploy">Self-host</a>
+			<a href="#faq">FAQ</a>
+		</nav>
+		<Logo />
+		<a class="btn btn-blue cta" href="#deploy">Deploy your own</a>
+	</div>
+</header>
+
+<style>
+	.bar {
+		background: #000;
+		color: #fff;
+		font-size: 12px;
+		line-height: 32px;
+		text-align: center;
+	}
+
+	.bar a {
+		margin-left: 8px;
+		text-decoration: underline;
+	}
+
+	header {
+		height: 57px;
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+
+	.inner {
+		align-items: center;
+		background: #fff;
+		border-radius: 50px;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		inset: 0;
+		margin: auto;
+		max-width: 1440px;
+		padding: 0 48px;
+		position: absolute;
+		transition:
+			max-width 0.4s var(--ease),
+			transform 0.4s var(--ease),
+			padding 0.4s var(--ease),
+			background-color 0.4s,
+			box-shadow 0.4s;
+	}
+
+	.floating .inner {
+		backdrop-filter: blur(16px) saturate(1.4);
+		background: rgb(255 255 255 / 0.93);
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+		max-width: min(1280px, calc(100% - 24px));
+		padding: 0 10px 0 28px;
+		transform: translateY(12px);
+	}
+
+	nav {
+		display: flex;
+		font-size: 14px;
+		gap: 36px;
+	}
+
+	nav a:hover {
+		color: var(--soft);
+	}
+
+	.cta {
+		justify-self: end;
+	}
+
+	@media (max-width: 820px) {
+		nav {
+			display: none;
+		}
+
+		.inner,
+		.floating .inner {
+			grid-template-columns: 1fr auto;
+			padding: 0 7px 0 20px;
+		}
+	}
+</style>
+
+<script>
+	const nav = document.querySelector("#nav");
+	const update = () => nav?.classList.toggle("floating", window.scrollY > 60);
+	window.addEventListener("scroll", update, { passive: true });
+	update();
+</script>

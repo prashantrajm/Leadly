@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import macro from "../assets/macro.webp";
+import { widgetSizeKb } from "../lib/widget";
+---
+
+<section id="weight" data-kb={widgetSizeKb}>
+	<div class="pin">
+		<p class="line">
+			<span>THE WIDGET SCRIPT IS</span>
+			<strong>{widgetSizeKb} KB</strong>
+			<span>GZIPPED</span>
+		</p>
+		<svg viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+			<defs>
+				<linearGradient id="arc-color">
+					<stop stop-color="#2a59da" stop-opacity="0"></stop>
+					<stop offset=".2" stop-color="#2a59da"></stop>
+					<stop offset=".5" stop-color="#6f95ff"></stop>
+					<stop offset=".8" stop-color="#2a59da"></stop>
+					<stop offset="1" stop-color="#2a59da" stop-opacity="0"></stop>
+				</linearGradient>
+			</defs>
+			<path
+				d="M0 170Q720 -60 1440 170"
+				fill="none"
+				stroke="url(#arc-color)"
+				stroke-width="52"
+				pathLength="1"
+				stroke-dasharray="1"></path>
+		</svg>
+		<Image src={macro} alt="" widths={[828, 1280, macro.width]} sizes="100vw" />
+	</div>
+</section>
+
+<style>
+	section {
+		height: 190vh;
+	}
+
+	.pin {
+		background: #fff;
+		height: 100svh;
+		overflow: hidden;
+		position: sticky;
+		top: 0;
+	}
+
+	.line {
+		align-items: center;
+		color: var(--soft);
+		display: grid;
+		gap: 44px;
+		grid-template-columns: 1fr auto 1fr;
+		inset: 15% 0 auto;
+		position: absolute;
+	}
+
+	.line span:first-child {
+		text-align: right;
+	}
+
+	strong {
+		color: #000;
+		font-size: clamp(46px, 5vw, 72px);
+		font-variant-numeric: tabular-nums;
+		font-weight: 500;
+		letter-spacing: -0.06em;
+		min-width: 3.1em;
+		text-align: center;
+	}
+
+	svg {
+		height: 34%;
+		left: 0;
+		position: absolute;
+		top: 27%;
+		width: 100%;
+	}
+
+	img {
+		bottom: 0;
+		height: 64%;
+		left: 0;
+		mix-blend-mode: multiply;
+		object-fit: cover;
+		object-position: top;
+		position: absolute;
+		width: 100%;
+	}
+
+	@media (max-width: 820px) {
+		.line {
+			font-size: 12px;
+			gap: 14px;
+			padding: 0 10px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		section {
+			height: auto;
+		}
+
+		.pin {
+			position: relative;
+		}
+	}
+</style>
+
+<script>
+	import { onScroll } from "../lib/scroll";
+
+	const section = document.querySelector<HTMLElement>("#weight");
+	const label = section?.querySelector("strong");
+	const arc = section?.querySelector("path");
+	if (section && label && arc) {
+		const total = Number(section.dataset.kb);
+		onScroll(() => {
+			const top = section.getBoundingClientRect().top;
+			const vh = window.innerHeight;
+			const progress = Math.min(1, Math.max(0, (vh * 0.6 - top) / (vh * 1.1)));
+			arc.style.strokeDashoffset = String(1 - progress);
+			label.textContent = `${(total * progress).toFixed(progress < 1 ? 1 : 0)} KB`;
+		});
+	}
+</script>
