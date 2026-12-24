@@ -56,6 +56,7 @@ leadly/
 ├── apps/
 │   ├── api/              Cloudflare Worker — Hono + Durable Objects + Prisma
 │   ├── web/              Dashboard + widget loader — Vite + React 19 + TanStack Router/Query
+│   ├── site/             Project landing page — Astro, static (not needed to self-host)
 │   └── native/           Expo (out of v1 scope, kept)
 ├── packages/
 │   ├── schemas/          Zod schemas — single source of truth for API contracts
@@ -113,6 +114,7 @@ bun run --filter=api migrate
 # 4. Run the dev servers
 bun dev:api      # wrangler dev on :8787
 bun dev:web      # Vite on :3000
+bun dev:site     # optional: landing page on :4321
 ```
 
 Open http://localhost:3000, sign up with your `LEADLY_ADMIN_EMAIL`, and create your first agent.

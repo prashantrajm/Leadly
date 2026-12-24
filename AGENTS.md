@@ -37,6 +37,8 @@ apps/api/             Cloudflare Worker — the backend
 
 apps/web/             Dashboard — Vite + React + TanStack Router/Query
 
+apps/site/            Landing page — Astro, static. Separate so self-hosters' `/` is their dashboard
+
 packages/schemas/     Zod schemas — single source of truth
 packages/wire/        WS envelope (3 discriminated unions + parsers)
 packages/api-client/  createLeadlyClient(opts) — typed fetch wrapper
@@ -61,6 +63,7 @@ docs/
 | Adding a workflow | `apps/api/src/workflows/<name>.ts`, export from `src/index.ts`, register in `wrangler.jsonc` |
 | Adding a cron | `apps/api/src/crons/<name>.ts`, dispatch in `src/index.ts` `scheduled()`, add to `triggers.crons` |
 | Touching auth | `apps/api/src/lib/auth.ts` (Better Auth config) + `apps/api/src/lib/instance.ts` (invite-only sign-up, admin claims the single workspace) |
+| Editing the landing page | `apps/site/src/components/` — one file per section, order in `src/pages/index.astro` |
 | Adding a dashboard page | `apps/web/src/routes/_app/` — a pathless layout, so the app lives at the root (`/inbox`, `/agents/…`) |
 
 ## Tests, in one place

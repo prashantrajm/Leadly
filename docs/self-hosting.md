@@ -70,6 +70,8 @@ bunx wrangler deploy
 
 The sign-in page shows "Continue with Google" automatically when the API has `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` set.
 
+`apps/site` is Leadly's own landing page. You don't need to deploy it.
+
 ## 5. Claim your workspace
 
 Open the dashboard and **sign up with `LEADLY_ADMIN_EMAIL` right away**. Until that account exists, anyone who knows the address could claim it, because Leadly doesn't send verification emails yet.

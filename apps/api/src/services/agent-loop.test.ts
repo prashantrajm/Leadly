@@ -287,6 +287,26 @@ describe("buildHistory", () => {
 			{ role: "user", content: "A CRM" },
 		]);
 	});
+
+	it("keeps operator replies from a takeover as the assistant's side", () => {
+		expect(
+			buildHistory([
+				{ role: "user", text: "Where is my order?" },
+				{ role: "agent", text: "Let me get someone." },
+				{ role: "human", text: "Your replacement ships on Friday" },
+				{ role: "user", text: "Thanks" },
+				{ role: "human", text: "Any time" },
+			]),
+		).toEqual([
+			{ role: "user", content: "Where is my order?" },
+			{
+				role: "assistant",
+				content: "Let me get someone.\n\nYour replacement ships on Friday",
+			},
+			{ role: "user", content: "Thanks" },
+			{ role: "assistant", content: "Any time" },
+		]);
+	});
 });
 
 describe("runTurn", () => {

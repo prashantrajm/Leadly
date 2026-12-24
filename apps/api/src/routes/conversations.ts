@@ -31,7 +31,11 @@ import {
 import { decodeCursor, encodeCursor } from "../lib/cursor";
 import { getPrisma } from "../lib/prisma";
 import { asStringRecord } from "../lib/json";
-import { verifyWidgetToken } from "../lib/widget-token";
+import {
+	signObserverToken,
+	verifyObserverToken,
+	verifyWidgetToken,
+} from "../lib/widget-token";
 import { requireAgentAccess, requireOrgMember } from "../middleware/org";
 import type { AppEnv } from "../types";
 
@@ -42,13 +46,12 @@ export const orgConversationsApp = new OpenAPIHono<AppEnv>();
 
 // GET /api/conversations/:id/ws
 //
-// Two roles share this path. ?role=observer puts the WS on the dashboard
-// side (validated against the observer token from /take-over — Phase 10
-// scope). Default visitor role requires ?token=<widgetToken>.
+// Two roles share this path, and both require ?token=…: the visitor role
+// takes a widget token, ?role=observer the token issued by /take-over.
 //
 // We accept the token via query string because browsers' WebSocket API
-// can't attach arbitrary headers on Upgrade. The token is short-lived
-// and bound to (visitorId, agentId, exp), so leaking it in a URL log
+// can't attach arbitrary headers on Upgrade. Tokens are short-lived and
+// bound to a visitor and agent, or to an operator and conversation, so leaking it in a URL log
 // has minimal blast radius.
 conversationsApp.get("/:id/ws", async (c) => {
 	const conversationId = c.req.param("id");
@@ -59,10 +62,18 @@ conversationsApp.get("/:id/ws", async (c) => {
 	const url = new URL(c.req.url);
 	const role = url.searchParams.get("role") === "observer" ? "observer" : "visitor";
 
-	if (role === "visitor") {
-		const token = url.searchParams.get("token");
-		if (!token) return c.text("Missing widget token", 401);
+	const token = url.searchParams.get("token");
+	if (!token) return c.text(`Missing ${role} token`, 401);
 
+	if (role === "observer") {
+		const verified = await verifyObserverToken(c.env.BETTER_AUTH_SECRET, token);
+		if (!verified.ok) {
+			return c.text(`Invalid observer token (${verified.reason})`, 401);
+		}
+		if (verified.payload.c !== conversationId) {
+			return c.text("Token does not match conversation", 403);
+		}
+	} else {
 		const verified = await verifyWidgetToken(c.env.BETTER_AUTH_SECRET, token);
 		if (!verified.ok) {
 			return c.text(`Invalid widget token (${verified.reason})`, 401);
@@ -189,11 +200,11 @@ conversationsInboxApp.openapi(takeOverRoute, async (c) => {
 	const res = await callDoControl(c.env, id, { action: "take_over" });
 	if (!res.ok) return c.json({ error: "DO control failed" }, 404);
 
-	// Observer token minting belongs to Phase 10 (widget/observer JWT
-	// signing). For v1 we return a stub token; the dashboard will use it
-	// to connect to the WS in observer role once Phase 10 wires the
-	// verifier. Until then the WS path doesn't enforce it.
-	return c.json({ observerToken: `stub-${id}` }, 200);
+	const observerToken = await signObserverToken(c.env.BETTER_AUTH_SECRET, {
+		userId: c.get("user").id,
+		conversationId: id,
+	});
+	return c.json({ observerToken }, 200);
 });
 
 // POST /api/conversations/:id/release

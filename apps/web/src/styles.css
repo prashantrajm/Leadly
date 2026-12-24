@@ -86,7 +86,7 @@ code {
   /* Top-lit sheen layered over solid fills. */
   --sheen: linear-gradient(to bottom, oklch(1 0 0 / 0.12), oklch(1 0 0 / 0));
 
-  /* Single accent — used sparingly on landing (hero keyword, primary CTAs, highlighted pricing tier) */
+  /* Single accent — used sparingly for primary actions and highlights */
   --accent-blue: #2a59da;
   --accent-blue-foreground: oklch(0.9800 0 0);
 }

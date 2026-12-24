@@ -1,0 +1,40 @@
+---
+import Cases from "../components/Cases.astro";
+import CloneStrip from "../components/CloneStrip.astro";
+import Close from "../components/Close.astro";
+import Docs from "../components/Docs.astro";
+import Elsewhere from "../components/Elsewhere.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Inside from "../components/Inside.astro";
+import OpenSource from "../components/OpenSource.astro";
+import SelfHost from "../components/SelfHost.astro";
+import Takeover from "../components/Takeover.astro";
+import Weight from "../components/Weight.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Leadly: open-source support chat that's there when you're not"
+	description="An AI support chat that answers from your docs, saves leads and hands over to your team. Free, MIT licensed and self-hosted on your own Cloudflare account."
+>
+	<span id="top"></span>
+	<Header />
+	<main>
+		<Hero />
+		<CloneStrip />
+		<Elsewhere />
+		<Docs />
+		<Weight />
+		<Cases />
+		<Inside />
+		<Takeover />
+		<SelfHost />
+		<OpenSource />
+		<Faq />
+		<Close />
+	</main>
+	<Footer />
+</Base>

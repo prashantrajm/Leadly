@@ -1,0 +1,120 @@
+---
+import { REPO_URL, repoFile } from "../lib/links";
+import Pinned from "./Pinned.astro";
+import Stack from "./Stack.astro";
+
+const parts = [
+	{
+		name: "The widget",
+		text: "One script tag. It stores no visitor ID until someone opens the chat.",
+		file: "apps/web/public/loader.js",
+	},
+	{
+		name: "The live session",
+		text: "Each chat gets its own Durable Object, which sleeps when nobody is typing.",
+		file: "apps/api/src/durable/conversation.ts",
+	},
+	{
+		name: "The agent",
+		text: "Runs on OpenRouter, OpenAI or Anthropic. You choose the model per agent.",
+		file: "apps/api/src/services/agent-loop.ts",
+	},
+	{
+		name: "Your docs",
+		text: "Articles and files are split into passages and searched by meaning.",
+		file: "apps/api/src/lib/retrieval.ts",
+	},
+	{
+		name: "Your database",
+		text: "Articles, chats and leads sit in your own Postgres.",
+		file: "apps/api/prisma/domain.prisma",
+	},
+];
+---
+
+<Pinned
+	dark
+	id="inside"
+	title="Take it apart"
+	subtitle="Every part has a file you can open"
+	label="Leadly"
+>
+	<Stack slot="visual" />
+	<Fragment slot="actions">
+		<a class="btn btn-blue" href="#deploy">Deploy it</a>
+		<a class="btn btn-line" href={REPO_URL}>Source</a>
+	</Fragment>
+
+	<div class="card">
+		<p class="big">
+			Most support tools ask you to trust the box. This one comes with the lid
+			off.
+		</p>
+	</div>
+	<div class="card stat">
+		<p class="dim">SEARCHES EVERY ARTICLE FOR THE</p>
+		<strong>Top 5</strong>
+		<p>passages that match the question</p>
+		<svg viewBox="0 0 400 130" fill="none" stroke-width="5" aria-hidden="true">
+			<ellipse
+				cx="200" cy="65" rx="190" ry="58" stroke="#6f95ff" stroke-dasharray="2 13"
+			></ellipse>
+			<ellipse
+				cx="200" cy="58" rx="125" ry="34" stroke="#2a59da" stroke-dasharray="2 13"
+			></ellipse>
+		</svg>
+	</div>
+	<div class="card">
+		<p class="label dim">A closer look</p>
+		<ul>
+			{
+				parts.map((part) => (
+					<li>
+						<h3>{part.name}</h3>
+						<p class="dim">{part.text}</p>
+						<a class="file" href={repoFile(part.file)}>
+							{part.file}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</Pinned>
+
+<style>
+	.stat {
+		align-items: center;
+		display: flex;
+		flex-direction: column;
+		font-size: 20px;
+		justify-content: center;
+		text-align: center;
+		text-wrap: balance;
+	}
+
+	.stat strong {
+		font-size: clamp(68px, 6.2vw, 88px);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	.stat svg {
+		margin-top: 22px;
+		width: 78%;
+	}
+
+	.file {
+		color: var(--blue-light);
+		display: inline-block;
+		font: 12px var(--mono);
+		letter-spacing: 0;
+		overflow-wrap: anywhere;
+		padding-top: 9px;
+	}
+
+	.file:hover {
+		text-decoration: underline;
+	}
+</style>

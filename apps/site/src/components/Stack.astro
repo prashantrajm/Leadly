@@ -1,0 +1,184 @@
+---
+// Leadly's own layers drawn as tilted sheets, top to bottom. `data-open` on
+// the root lifts everything above that sheet so it can be read.
+---
+
+<div
+	class="stack"
+	data-open="0"
+	role="img"
+	aria-label="Leadly pulled apart into five layers: the chat widget, the live session, the agent's prompt, passages from your docs and your database"
+>
+	<div class="sheets" aria-hidden="true">
+		<div class="sheet db">
+			<b>lead</b>
+			<code>email &nbsp; sam@example.com</code>
+			<code>intent &nbsp;buying</code>
+			<code>score &nbsp; 86</code>
+		</div>
+		<div class="sheet docs">
+			<b>Closest passages</b>
+			<span>Shipping policy <i style="width: 88%"></i></span>
+			<span>Returns <i style="width: 52%"></i></span>
+			<span>Care guide <i style="width: 34%"></i></span>
+		</div>
+		<div class="sheet agent">
+			<b>Prompt</b>
+			<code>Knowledge base context</code>
+			<code>[1] From: Shipping policy</code>
+			<code>Canada takes 3 to 5 business days</code>
+		</div>
+		<div class="sheet session">
+			<b>Live session</b>
+			<code>{`{ "type": "user_msg" }`}</code>
+			<code>{`{ "type": "agent_token" }`}</code>
+			<code>{`{ "type": "agent_turn_end" }`}</code>
+		</div>
+		<div class="sheet widget">
+			<b>Ask us anything.</b>
+			<p class="q">Do you ship to Canada?</p>
+			<p>Yes, 3 to 5 business days.</p>
+		</div>
+	</div>
+</div>
+
+<style>
+	.stack {
+		background: radial-gradient(circle at 50% 45%, #14203f, #07080c 70%);
+		display: grid;
+		height: 100%;
+		overflow: hidden;
+		place-items: center;
+	}
+
+	.sheets {
+		height: 220px;
+		transform: translateY(64px) rotateX(54deg) rotateZ(-34deg);
+		transform-style: preserve-3d;
+		width: 350px;
+	}
+
+	.sheet {
+		--lift: 0px;
+		background: #15171d;
+		border-radius: 16px;
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.16),
+			-14px 18px 30px rgb(0 0 0 / 0.45);
+		color: rgb(255 255 255 / 0.62);
+		display: flex;
+		flex-direction: column;
+		font-size: 15px;
+		gap: 9px;
+		inset: 0;
+		padding: 20px;
+		position: absolute;
+		transform: translateZ(calc(var(--level) * 42px + var(--lift)));
+		transition:
+			transform 0.7s var(--ease),
+			background-color 0.4s,
+			color 0.4s;
+	}
+
+	.db {
+		--level: 0;
+	}
+
+	.docs {
+		--level: 1;
+	}
+
+	.agent {
+		--level: 2;
+	}
+
+	.session {
+		--level: 3;
+	}
+
+	.widget {
+		--level: 4;
+	}
+
+	[data-open="1"] .widget,
+	[data-open="2"] :is(.widget, .session),
+	[data-open="3"] :is(.widget, .session, .agent),
+	[data-open="4"] :is(.widget, .session, .agent, .docs) {
+		--lift: 130px;
+	}
+
+	[data-open="0"] .widget,
+	[data-open="1"] .session,
+	[data-open="2"] .agent,
+	[data-open="3"] .docs,
+	[data-open="4"] .db {
+		background: var(--blue);
+		color: #fff;
+	}
+
+	b {
+		color: #fff;
+		font-weight: 500;
+	}
+
+	code {
+		font: 13px var(--mono);
+		letter-spacing: 0;
+		white-space: nowrap;
+	}
+
+	span {
+		align-items: center;
+		display: grid;
+		gap: 10px;
+		grid-template-columns: 120px 1fr;
+	}
+
+	i {
+		background: currentcolor;
+		border-radius: 9px;
+		height: 6px;
+	}
+
+	.widget p {
+		align-self: flex-start;
+		background: #fff;
+		border-radius: 14px;
+		color: #000;
+		padding: 8px 13px;
+	}
+
+	.widget .q {
+		align-self: flex-end;
+		background: rgb(255 255 255 / 0.24);
+		color: #fff;
+	}
+
+	@media (max-width: 1020px) {
+		.sheets {
+			transform: translateY(44px) scale(0.72) rotateX(54deg) rotateZ(-34deg);
+		}
+	}
+</style>
+
+<script>
+	const stack = document.querySelector<HTMLElement>("#inside .stack");
+	const parts = [...document.querySelectorAll("#inside li")];
+	if (stack && parts.length) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					stack.dataset.open = String(parts.indexOf(entry.target));
+				}
+			},
+			{ rootMargin: "-45% 0px -45% 0px" },
+		);
+		for (const part of parts) {
+			observer.observe(part);
+			part.addEventListener("pointerenter", () => {
+				stack.dataset.open = String(parts.indexOf(part));
+			});
+		}
+	}
+</script>

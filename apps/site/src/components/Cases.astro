@@ -1,0 +1,299 @@
+---
+import { Image } from "astro:assets";
+import parcels from "../assets/parcels.webp";
+import evening from "../assets/shop-evening.webp";
+import studio from "../assets/studio.webp";
+import workshop from "../assets/workshop.webp";
+
+const cases = [
+	{
+		tab: "Answers",
+		image: studio,
+		alt: "Hands wrapping a ceramic bowl at a packing bench",
+		title: "It answers",
+		text: "Replies stream in as short messages, written from your own articles and files.",
+		card: "Example chat",
+		chat: [
+			"Is the blue bowl dishwasher safe?",
+			"Yes. Our care guide says to avoid sudden heat changes.",
+		],
+	},
+	{
+		tab: "Leads",
+		image: workshop,
+		alt: "A mechanic's hands truing a bicycle wheel",
+		title: "It saves the lead",
+		text: "Pick the details you want. The agent collects them in the chat, then scores the lead when it ends.",
+		card: "Example lead",
+		rows: [
+			["name", "Maya"],
+			["budget", "$2k"],
+			["intent", "buying"],
+		],
+	},
+	{
+		tab: "Handoff",
+		image: evening,
+		alt: "The shop owner replying to a customer on their phone",
+		title: "It knows when to stop",
+		text: "Refunds, complaints or “can I talk to a person?” pause the agent and hand the chat to your team.",
+		card: "Handoff requested",
+		rows: [
+			["reason", "refund"],
+			["urgency", "high"],
+			["mode", "paused"],
+		],
+	},
+	{
+		tab: "Tools",
+		image: parcels,
+		alt: "Hands placing a parcel on a shelf of orders",
+		title: "It uses your tools",
+		text: "Connect an MCP server and choose which tools each agent gets. New ones start switched off.",
+		card: "Tools for this agent",
+		rows: [
+			["lookup_order", "on"],
+			["create_ticket", "off"],
+		],
+	},
+];
+---
+
+<section class="dark" id="cases">
+	<h2>One chat, start to finish</h2>
+	<p class="dim">What the agent does while you do the actual work.</p>
+	<div class="picker" role="group" aria-label="Show what the agent does">
+		{
+			cases.map(({ tab }, i) => (
+				<button type="button" aria-pressed={i === 0 ? "true" : "false"}>
+					{tab}
+				</button>
+			))
+		}
+	</div>
+	<div class="viewport">
+		<div class="track">
+			{
+				cases.map((item, i) => (
+					<article class:list={["case", { on: i === 0 }]}>
+						<div class="pic">
+							<Image
+								src={item.image}
+								alt={item.alt}
+								widths={[640, 1080, item.image.width]}
+								sizes="(max-width: 820px) 150vw, 770px"
+							/>
+							<div class="glass">
+								<p class="card-title">{item.card}</p>
+								{item.chat?.map((line) => <p class="chat">{line}</p>)}
+								{item.rows && (
+									<dl>
+										{item.rows.map(([key, value]) => (
+											<>
+												<dt>{key}</dt>
+												<dd>{value}</dd>
+											</>
+										))}
+									</dl>
+								)}
+							</div>
+						</div>
+						<h3>{item.title}</h3>
+						<p>{item.text}</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<noscript>
+	<style is:inline>
+		#cases .viewport {
+			overflow-x: auto;
+		}
+	</style>
+</noscript>
+
+<style>
+	section {
+		padding: 140px 0 110px;
+		text-align: center;
+	}
+
+	h2 + p {
+		font-size: 15px;
+		margin-top: 10px;
+	}
+
+	.picker {
+		display: flex;
+		justify-content: center;
+		margin: 64px 0 40px;
+	}
+
+	.picker button {
+		border-radius: 50px;
+		color: var(--night-soft);
+		font-size: 13px;
+		height: 38px;
+		min-width: 150px;
+		transition:
+			background-color 0.22s,
+			color 0.22s;
+	}
+
+	.picker button:hover {
+		color: #fff;
+	}
+
+	.picker button[aria-pressed="true"] {
+		background: #262626;
+		color: #fff;
+	}
+
+	.viewport {
+		overflow: hidden;
+	}
+
+	.track {
+		--card: min(770px, 84vw);
+		display: flex;
+		gap: 40px;
+		padding-left: calc(50% - var(--card) / 2);
+		text-align: left;
+		transition: transform 0.7s var(--ease);
+	}
+
+	.case {
+		flex: 0 0 var(--card);
+		opacity: 0.55;
+		transition: opacity 0.5s;
+	}
+
+	.case.on {
+		opacity: 1;
+	}
+
+	.pic {
+		aspect-ratio: 16 / 9;
+		background: #111;
+		border-radius: 12px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.pic img {
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+
+	.case h3 {
+		font-size: 24px;
+		letter-spacing: -0.042em;
+		margin: 22px 0 8px;
+	}
+
+	.case > p {
+		color: var(--night-soft);
+		font-size: 15px;
+		max-width: 500px;
+	}
+
+	.glass {
+		backdrop-filter: blur(20px);
+		background: rgb(20 20 20 / 0.55);
+		border-radius: 14px;
+		bottom: 8%;
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+		font-size: 13px;
+		padding: 16px;
+		position: absolute;
+		right: 5%;
+		width: min(320px, 62%);
+	}
+
+	.card-title {
+		border-bottom: 1px solid rgb(255 255 255 / 0.2);
+		font-weight: 500;
+		margin-bottom: 10px;
+		padding-bottom: 9px;
+	}
+
+	.chat + .chat {
+		color: rgb(255 255 255 / 0.8);
+		margin-top: 8px;
+	}
+
+	dl {
+		display: grid;
+		font: 12px var(--mono);
+		gap: 5px 16px;
+		grid-template-columns: auto 1fr;
+		letter-spacing: 0;
+	}
+
+	dt {
+		color: rgb(255 255 255 / 0.75);
+	}
+
+	dd {
+		text-align: right;
+	}
+
+	@media (max-width: 820px) {
+		section {
+			padding: 90px 0;
+		}
+
+		.picker button {
+			height: 44px;
+			min-width: 0;
+			padding: 0 16px;
+		}
+
+		.track {
+			gap: 16px;
+		}
+
+		.pic {
+			aspect-ratio: 4 / 5;
+		}
+
+		.glass {
+			bottom: 5%;
+			left: 5%;
+			width: auto;
+		}
+	}
+</style>
+
+<script>
+	const track = document.querySelector<HTMLElement>("#cases .track");
+	const cases = [...document.querySelectorAll<HTMLElement>("#cases .case")];
+	const buttons = [...document.querySelectorAll("#cases .picker button")];
+	let current = 0;
+
+	function show(index: number) {
+		current = index;
+		if (track) {
+			const x = cases[0].offsetLeft - cases[index].offsetLeft;
+			track.style.transform = `translateX(${x}px)`;
+		}
+		cases.forEach((item, i) => {
+			item.classList.toggle("on", i === index);
+		});
+		buttons.forEach((button, i) => {
+			button.setAttribute("aria-pressed", String(i === index));
+		});
+	}
+
+	buttons.forEach((button, i) => {
+		button.addEventListener("click", () => show(i));
+	});
+	cases.forEach((item, i) => {
+		item.addEventListener("click", () => show(i));
+	});
+	window.addEventListener("resize", () => show(current));
+</script>

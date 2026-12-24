@@ -1,0 +1,139 @@
+---
+import { repoFile } from "../lib/links";
+---
+
+<section id="docs">
+	<div class="center">
+		<h2>Every reply starts in your docs.</h2>
+		<p class="dim">Each message pulls the five closest passages first.</p>
+		<a class="btn btn-black" href={repoFile("apps/api/src/lib/retrieval.ts")}>
+			Read the retrieval code
+		</a>
+	</div>
+	<article class="sheet" data-speed="0.16" style="left: 7%; top: 14%">
+		<h3>Shipping policy</h3>
+		<p>
+			Orders leave within two days. <mark>Canada takes 3 to 5 business days</mark>{" "}
+			and costs $12.
+		</p>
+	</article>
+	<article class="sheet blue" data-speed="0.35" style="left: 19%; top: 31%">
+		<p>Do you ship to Canada?</p>
+	</article>
+	<article class="sheet ink" data-speed="0.26" style="right: 8%; top: 12%">
+		<h3>Returns</h3>
+		<p>Send it back within 30 days. We refund the original payment method.</p>
+	</article>
+	<article class="sheet" data-speed="0.32" style="left: 9%; bottom: 14%">
+		<h3>Care guide</h3>
+		<p>Dishwasher safe. Avoid sudden heat changes with glazed pieces.</p>
+	</article>
+	<article class="sheet" data-speed="0.19" style="right: 15%; bottom: 22%">
+		<h3>Bundles</h3>
+		<p>Any two pieces from the same range ship in one box.</p>
+	</article>
+	<article class="sheet blue" data-speed="0.42" style="right: 6%; bottom: 11%">
+		<p>Yes, 3 to 5 business days. It's $12 flat.</p>
+	</article>
+</section>
+
+<style>
+	section {
+		display: grid;
+		min-height: 900px;
+		overflow: clip;
+		place-items: center;
+		position: relative;
+		text-align: center;
+	}
+
+	.center p {
+		margin: 10px 0 24px;
+	}
+
+	.sheet {
+		background: #fff;
+		border-radius: 12px;
+		box-shadow:
+			0 0 0 1px rgb(0 0 0 / 0.07),
+			0 16px 40px rgb(0 0 0 / 0.08);
+		font-size: 13px;
+		padding: 18px;
+		position: absolute;
+		text-align: left;
+		width: 250px;
+	}
+
+	.sheet h3 {
+		font-size: 15px;
+		font-weight: 500;
+		margin-bottom: 8px;
+	}
+
+	.sheet p {
+		color: var(--soft);
+		line-height: 1.5;
+	}
+
+	mark {
+		background: #d9e3ff;
+		border-radius: 3px;
+		color: #000;
+		padding: 1px 2px;
+	}
+
+	.ink {
+		background: #0b0b0b;
+		color: #fff;
+	}
+
+	.ink p {
+		color: var(--night-soft);
+	}
+
+	.blue {
+		background: var(--blue);
+		width: 220px;
+	}
+
+	.blue p {
+		color: #fff;
+	}
+
+	@media (max-width: 1020px) {
+		section {
+			display: block;
+			min-height: 0;
+			padding: 110px 20px;
+		}
+
+		.center {
+			margin-bottom: 44px;
+		}
+
+		.sheet {
+			margin: 12px auto 0;
+			position: static;
+			transform: none !important;
+			width: min(480px, 100%);
+		}
+	}
+</style>
+
+<script>
+	import { onScroll } from "../lib/scroll";
+
+	const section = document.querySelector<HTMLElement>("#docs");
+	const sheets = document.querySelectorAll<HTMLElement>("#docs .sheet");
+	if (section) {
+		onScroll(() => {
+			const box = section.getBoundingClientRect();
+			if (box.bottom < 0 || box.top > window.innerHeight) return;
+			const offset = box.top + box.height / 2 - window.innerHeight / 2;
+			for (const sheet of sheets) {
+				const y = offset * Number(sheet.dataset.speed);
+				sheet.style.transform = `translateY(${y}px)`;
+			}
+		});
+	}
+</script>
