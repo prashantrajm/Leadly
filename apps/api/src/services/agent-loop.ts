@@ -63,7 +63,7 @@ export function buildHistory(
 ): ConversationMessage[] {
 	const history: ConversationMessage[] = [];
 	for (const t of turns) {
-		if (t.role !== "user" && t.role !== "agent") continue;
+		if (t.role !== "user" && t.role !== "agent" && t.role !== "human") continue;
 		const role = t.role === "user" ? "user" : "assistant";
 		const last = history[history.length - 1];
 		if (role === "assistant" && last?.role === "assistant") {
